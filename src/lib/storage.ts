@@ -1,10 +1,27 @@
-import type { AppState, DailyLog } from '../types';
+import type { ActiveTrainingPlan, AppState, DailyLog } from '../types';
 import { createInitialAppState, getEnvStravaDefaults } from './demoData';
 
 const STORAGE_KEY = 'runfuel_state_v1';
 
 function isValidNumericClientId(val: string | undefined): boolean {
   return Boolean(val && /^\d+$/.test(val.trim()));
+}
+
+function normalizeActivePlan(plan: ActiveTrainingPlan | null | undefined): ActiveTrainingPlan | null {
+  if (!plan || !plan.planId) return null;
+  const keyDays = plan.trainingWeekdays || [2, 4, 0];
+  return {
+    ...plan,
+    trainingWeekdays: keyDays,
+    daysPerWeek: plan.daysPerWeek ?? 3 + (plan.extraRunWeekdays?.length || 0),
+    longRunWeekday: plan.longRunWeekday ?? keyDays[2],
+    extraRunWeekdays: Array.isArray(plan.extraRunWeekdays) ? plan.extraRunWeekdays : [],
+    strengthWeekdays:
+      Array.isArray(plan.strengthWeekdays) && plan.strengthWeekdays.length > 0
+        ? plan.strengthWeekdays
+        : [keyDays[0], keyDays[1]],
+    completedKeys: Array.isArray(plan.completedKeys) ? plan.completedKeys : []
+  };
 }
 
 export function loadAppState(): AppState {
@@ -44,7 +61,7 @@ export function loadAppState(): AppState {
         : fallback.favoriteFoodIds,
       recentFoodIds: Array.isArray(parsed.recentFoodIds) ? parsed.recentFoodIds : [],
       customRecipes: Array.isArray(parsed.customRecipes) ? parsed.customRecipes : [],
-      activePlan: parsed.activePlan ?? null
+      activePlan: normalizeActivePlan(parsed.activePlan)
     };
   } catch {
     return fallback;
@@ -97,6 +114,6 @@ export function importStateJson(jsonText: string): AppState {
       : fallback.favoriteFoodIds,
     recentFoodIds: Array.isArray(parsed.recentFoodIds) ? parsed.recentFoodIds : [],
     customRecipes: Array.isArray(parsed.customRecipes) ? parsed.customRecipes : [],
-    activePlan: parsed.activePlan ?? null
+    activePlan: normalizeActivePlan(parsed.activePlan)
   };
 }

@@ -119,6 +119,7 @@ export const NutritionTab: React.FC<NutritionTabProps> = ({
   onSetClearUrine,
   onSetWeight
 }) => {
+  const uid = React.useId();
   const [subView, setSubView] = React.useState<'meals' | 'body' | 'micros'>('meals');
   const [modalCategory, setModalCategory] = React.useState<MealCategory | null>(null);
   const [modalMode, setModalMode] = React.useState<'search' | 'recipes' | 'quick'>('search');
@@ -128,6 +129,18 @@ export const NutritionTab: React.FC<NutritionTabProps> = ({
 
   // Edit Meal Modal state
   const [editingMeal, setEditingMeal] = React.useState<MealEntry | null>(null);
+
+  React.useEffect(() => {
+    if (!modalCategory && !editingMeal) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        if (editingMeal) setEditingMeal(null);
+        else if (modalCategory) setModalCategory(null);
+      }
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [modalCategory, editingMeal]);
   const [editGrams, setEditGrams] = React.useState('100');
   const [editCategory, setEditCategory] = React.useState<MealCategory>('comida');
 
@@ -424,83 +437,89 @@ export const NutritionTab: React.FC<NutritionTabProps> = ({
   return (
     <div className="space-y-4">
       {/* 3-way Segmented Control */}
-      <div className="grid grid-cols-3 rounded-2xl bg-[#131A26] p-1 border border-white/5">
+      <div className="grid grid-cols-3 rounded-2xl bg-paper-2 p-1 border border-rule">
         <button
           type="button"
           onClick={() => setSubView('meals')}
-          className={`flex items-center justify-center gap-1 rounded-xl py-2 text-xs font-semibold transition-colors ${
-            subView === 'meals' ? 'bg-emerald-500 text-slate-950' : 'text-slate-300'
+          className={`flex items-center justify-center gap-1.5 rounded-xl py-2 text-xs font-semibold whitespace-nowrap transition-colors ${
+            subView === 'meals' ? 'bg-ok text-ok-ink' : 'text-ink-2 hover:text-ink'
           }`}
         >
-          <Utensils className="w-3.5 h-3.5" />
+          <Utensils className="w-3.5 h-3.5" aria-hidden="true" />
           Comidas
         </button>
         <button
           type="button"
           onClick={() => setSubView('body')}
-          className={`flex items-center justify-center gap-1 rounded-xl py-2 text-xs font-semibold transition-colors ${
-            subView === 'body' ? 'bg-sky-500 text-slate-950' : 'text-slate-300'
+          className={`flex items-center justify-center gap-1.5 rounded-xl py-2 text-xs font-semibold whitespace-nowrap transition-colors ${
+            subView === 'body' ? 'bg-info text-info-ink' : 'text-ink-2 hover:text-ink'
           }`}
         >
-          <Scale className="w-3.5 h-3.5" />
+          <Scale className="w-3.5 h-3.5" aria-hidden="true" />
           Peso/Agua
         </button>
         <button
           type="button"
           onClick={() => setSubView('micros')}
-          className={`flex items-center justify-center gap-1 rounded-xl py-2 text-xs font-semibold transition-colors ${
-            subView === 'micros' ? 'bg-amber-400 text-slate-950' : 'text-slate-300'
+          className={`flex items-center justify-center gap-1.5 rounded-xl py-2 text-xs font-semibold whitespace-nowrap transition-colors ${
+            subView === 'micros' ? 'bg-warn text-warn-ink' : 'text-ink-2 hover:text-ink'
           }`}
         >
-          <Pill className="w-3.5 h-3.5" />
-          Micros/Supl
+          <Pill className="w-3.5 h-3.5" aria-hidden="true" />
+          Nutrientes
         </button>
       </div>
 
       {/* VIEW 1: MEALS */}
       {subView === 'meals' && (
         <>
-          <div className="rounded-3xl bg-[#131A26] p-4 border border-white/5 space-y-2.5">
+          <section className="rounded-2xl bg-paper-2 p-4 border border-rule space-y-3">
             <div className="flex items-baseline justify-between gap-2">
               <div>
-                <span className="text-2xl font-bold text-white">{summary.kcal}</span>
-                <span className="text-xs text-slate-400"> / {targets.targetKcal} kcal</span>
+                <span className="num text-2xl font-bold text-ink">{summary.kcal}</span>
+                <span className="num text-xs text-muted"> / {targets.targetKcal} kcal</span>
               </div>
-              <span className="text-xs font-semibold text-emerald-300">
-                {targets.targetKcal - summary.kcal >= 0
-                  ? `Quedan ${targets.targetKcal - summary.kcal}`
-                  : `Exceso ${Math.abs(targets.targetKcal - summary.kcal)}`}
+              <span className="text-xs font-semibold text-ok">
+                {targets.targetKcal - summary.kcal >= 0 ? (
+                  <>
+                    Quedan <span className="num">{targets.targetKcal - summary.kcal}</span>
+                  </>
+                ) : (
+                  <>
+                    Exceso <span className="num">{Math.abs(targets.targetKcal - summary.kcal)}</span>
+                  </>
+                )}
               </span>
             </div>
 
             {targets.cyclingLabel && (
-              <p className="text-[11px] font-semibold text-amber-300">
-                Ciclado activo: {targets.cyclingLabel}
+              <p className="text-[11px] font-semibold text-warn">
+                Ajuste del día: {targets.cyclingLabel}
               </p>
             )}
 
             <div className="grid grid-cols-4 gap-2 text-center text-xs">
-              <div className="rounded-xl bg-[#0B0F17] py-1.5">
-                <p className="text-[10px] text-slate-400">Prot</p>
-                <p className="font-semibold text-emerald-300">
+              <div className="rounded-xl bg-paper-3 py-2">
+                <p className="text-[11px] text-muted">Proteína</p>
+                <p className="num font-semibold text-ok">
                   {Math.round(summary.protein)}/{targets.proteinG}g
                 </p>
               </div>
-              <div className="rounded-xl bg-[#0B0F17] py-1.5">
-                <p className="text-[10px] text-slate-400">HC</p>
-                <p className="font-semibold text-amber-300">
+              <div className="rounded-xl bg-paper-3 py-2">
+                <p className="text-[11px] text-muted">Carbos</p>
+                <p className="num font-semibold text-warn">
                   {Math.round(summary.carbs)}/{targets.carbsG}g
                 </p>
               </div>
-              <div className="rounded-xl bg-[#0B0F17] py-1.5">
-                <p className="text-[10px] text-slate-400">Grasas</p>
-                <p className="font-semibold text-sky-300">
+              <div className="rounded-xl bg-paper-3 py-2">
+                <p className="text-[11px] text-muted">Grasas</p>
+                <p className="num font-semibold text-info">
                   {Math.round(summary.fat)}/{targets.fatG}g
                 </p>
               </div>
-              <div className="rounded-xl bg-[#0B0F17] py-1.5">
-                <p className="text-[10px] text-slate-400">Fibra</p>
-                <p className="font-semibold text-slate-200">
+              <div className="rounded-xl bg-paper-3 py-2">
+                <p className="text-[11px] text-muted">Fibra</p>
+                <p className="num font-semibold text-ink-2">
                   {Math.round(summary.fiber)}/{targets.fiberG}g
                 </p>
               </div>
@@ -510,13 +529,13 @@ export const NutritionTab: React.FC<NutritionTabProps> = ({
               <button
                 type="button"
                 onClick={() => onCopyFromDate(yesterdayKey)}
-                className="w-full inline-flex items-center justify-center gap-1.5 rounded-xl bg-white/5 py-2 text-xs font-semibold text-slate-200 hover:bg-white/10"
+                className="w-full inline-flex items-center justify-center gap-1.5 rounded-xl bg-paper-3 py-2 text-xs font-semibold text-ink-2 hover:text-ink whitespace-nowrap transition-colors"
               >
-                <Copy className="w-3.5 h-3.5 text-emerald-400" />
-                Copiar todas las comidas de ayer
+                <Copy className="w-3.5 h-3.5 text-ok" aria-hidden="true" />
+                Copiar ayer
               </button>
             )}
-          </div>
+          </section>
 
           {MEAL_SECTIONS.map((sec) => {
             const items = dailyLog.meals.filter((m) => m.category === sec.id);
@@ -525,76 +544,87 @@ export const NutritionTab: React.FC<NutritionTabProps> = ({
               ? yesterdayLog.meals.filter((m) => m.category === sec.id).length
               : 0;
             return (
-              <div
+              <section
                 key={sec.id}
-                className="rounded-3xl bg-[#131A26] p-4 border border-white/5 space-y-2.5"
+                className="rounded-2xl bg-paper-2 p-4 border border-rule space-y-2.5"
               >
                 <div className="flex items-center justify-between gap-2">
                   <div>
-                    <h3 className="text-sm font-bold text-white">{sec.label}</h3>
-                    <p className="text-[11px] text-slate-400">{secKcal} kcal</p>
+                    <h3 className="text-sm font-bold text-ink">{sec.label}</h3>
+                    <p className="num text-[11px] text-muted">{secKcal} kcal</p>
                   </div>
                   <div className="flex items-center gap-1.5">
                     {yesterdaySecCount > 0 && (
                       <button
                         type="button"
                         onClick={() => onCopyFromDate(yesterdayKey, sec.id)}
-                        className="inline-flex items-center gap-1 rounded-xl bg-white/5 px-2.5 py-1.5 text-[11px] font-semibold text-slate-300"
+                        className="inline-flex items-center gap-1 rounded-xl bg-paper-3 px-2.5 py-1.5 text-[11px] font-semibold text-ink-2 hover:text-ink whitespace-nowrap transition-colors"
                         title="Copiar esta franja de ayer"
                       >
-                        <Copy className="w-3 h-3" /> Ayer
+                        <Copy className="w-3 h-3" aria-hidden="true" /> Ayer
                       </button>
                     )}
                     <button
                       type="button"
                       onClick={() => openAddFood(sec.id)}
-                      className="inline-flex items-center gap-1 rounded-xl bg-emerald-500/15 px-3 py-1.5 text-xs font-semibold text-emerald-300 active:scale-95"
+                      className="inline-flex items-center gap-1 rounded-xl bg-ok-soft px-3 py-1.5 text-xs font-semibold text-ok whitespace-nowrap transition-colors"
                     >
-                      <Plus className="w-3.5 h-3.5" />
+                      <Plus className="w-3.5 h-3.5" aria-hidden="true" />
                       Añadir
                     </button>
                   </div>
                 </div>
 
                 {items.length > 0 && (
-                  <div className="space-y-1.5 pt-1 border-t border-white/5">
+                  <div className="space-y-1.5 pt-2 border-t border-rule">
                     {items.map((item) => (
                       <div
                         key={item.id}
-                        className="flex items-center justify-between gap-2 rounded-xl bg-[#0B0F17] px-3 py-2"
+                        className="flex items-center justify-between gap-2 rounded-xl bg-paper-3 px-3 py-2"
                       >
-                        <button
-                          type="button"
-                          onClick={() => openEditMeal(item)}
-                          className="min-w-0 text-left flex-1"
-                        >
-                          <p className="text-xs font-medium text-white truncate flex items-center gap-1">
+                        <div className="min-w-0 flex-1">
+                          <p className="text-xs font-medium text-ink truncate">
                             {item.name}
                             {item.grams ? (
-                              <span className="text-slate-400"> · {item.grams} g</span>
+                              <span className="num text-muted"> ({item.grams} g)</span>
                             ) : null}
-                            <Pencil className="w-2.5 h-2.5 text-slate-500 inline shrink-0" />
                           </p>
-                          <p className="text-[10px] text-slate-400">
-                            P {item.protein}g · HC {item.carbs}g · G {item.fat}g
-                          </p>
-                        </button>
-                        <div className="flex items-center gap-2 shrink-0">
-                          <span className="text-xs font-bold text-slate-200">{item.kcal} kcal</span>
+                          <div className="flex flex-wrap gap-x-2.5 gap-y-0.5 text-[11px] text-muted mt-0.5">
+                            <span>
+                              Prot. <span className="num">{item.protein}g</span>
+                            </span>
+                            <span>
+                              Carbos <span className="num">{item.carbs}g</span>
+                            </span>
+                            <span>
+                              Grasas <span className="num">{item.fat}g</span>
+                            </span>
+                          </div>
+                        </div>
+                        <div className="flex items-center gap-1.5 shrink-0">
+                          <span className="num text-xs font-bold text-ink-2">{item.kcal} kcal</span>
+                          <button
+                            type="button"
+                            onClick={() => openEditMeal(item)}
+                            className="p-1.5 rounded-lg bg-paper-2 text-muted hover:text-ink transition-colors"
+                            aria-label={`Editar ${item.name}`}
+                          >
+                            <Pencil className="w-3.5 h-3.5" aria-hidden="true" />
+                          </button>
                           <button
                             type="button"
                             onClick={() => onDeleteMeal(item.id)}
-                            className="p-1 text-slate-500 hover:text-red-400"
+                            className="p-1.5 rounded-lg text-muted hover:text-danger transition-colors"
                             aria-label={`Eliminar ${item.name}`}
                           >
-                            <Trash2 className="w-3.5 h-3.5" />
+                            <Trash2 className="w-3.5 h-3.5" aria-hidden="true" />
                           </button>
                         </div>
                       </div>
                     ))}
                   </div>
                 )}
-              </div>
+              </section>
             );
           })}
         </>
@@ -603,15 +633,15 @@ export const NutritionTab: React.FC<NutritionTabProps> = ({
       {/* VIEW 2: WEIGHT & HYDRATION */}
       {subView === 'body' && (
         <>
-          <div className="rounded-3xl bg-[#131A26] p-4 border border-white/5 space-y-3">
+          <section className="rounded-2xl bg-paper-2 p-4 border border-rule space-y-3">
             <div className="flex items-center justify-between">
-              <div className="flex items-center gap-2 text-violet-400">
-                <Scale className="w-4 h-4" />
-                <h3 className="text-sm font-bold text-white">Peso diario y tendencia</h3>
+              <div className="flex items-center gap-2 text-plum">
+                <Scale className="w-4 h-4" aria-hidden="true" />
+                <h3 className="text-sm font-bold text-ink">Peso diario y tendencia</h3>
               </div>
               {weightTrend.currentWeekAvg && (
-                <span className="text-xs font-semibold text-violet-300">
-                  Media sem: {weightTrend.currentWeekAvg.toFixed(1)} kg
+                <span className="text-xs font-semibold text-plum">
+                  Media sem: <span className="num">{weightTrend.currentWeekAvg.toFixed(1)} kg</span>
                 </span>
               )}
             </div>
@@ -623,8 +653,9 @@ export const NutritionTab: React.FC<NutritionTabProps> = ({
                 inputMode="decimal"
                 value={weightInput}
                 onChange={(e) => setWeightInput(e.target.value)}
-                className="flex-1 rounded-xl bg-[#0B0F17] border border-white/10 px-3 py-2 text-sm text-white"
+                className="num flex-1 rounded-xl bg-paper-3 border border-rule-strong px-3 py-2 text-sm text-ink"
                 placeholder="Ej. 74.2"
+                aria-label="Peso diario en kg"
               />
               <button
                 type="button"
@@ -634,56 +665,70 @@ export const NutritionTab: React.FC<NutritionTabProps> = ({
                     onSetWeight(Math.round(val * 10) / 10);
                   }
                 }}
-                className="rounded-xl bg-violet-500 px-4 py-2 text-xs font-bold text-slate-950 active:scale-95"
+                className="rounded-xl bg-plum px-4 py-2 text-xs font-bold text-plum-ink whitespace-nowrap transition-colors"
               >
                 Guardar peso
               </button>
             </div>
 
             {chartSvg && (
-              <div className="rounded-2xl bg-[#0B0F17] p-3 border border-white/5">
-                <svg viewBox={`0 0 ${chartSvg.w} ${chartSvg.h}`} className="w-full h-24">
+              <div className="rounded-xl bg-paper-3 p-3">
+                <svg
+                  viewBox={`0 0 ${chartSvg.w} ${chartSvg.h}`}
+                  className="w-full h-24"
+                  role="img"
+                  aria-label="Tendencia semanal de peso corporal"
+                >
                   <polyline
                     fill="none"
-                    stroke="#A78BFA"
+                    stroke="var(--color-plum)"
                     strokeWidth="2.5"
                     strokeLinecap="round"
                     strokeLinejoin="round"
                     points={chartSvg.polyline}
                   />
                   {chartSvg.coords.map((pt) => (
-                    <circle key={pt.date} cx={pt.x} cy={pt.y} r="3" fill="#C4B5FD" />
+                    <circle key={pt.date} cx={pt.x} cy={pt.y} r="3" fill="var(--color-ink)" />
                   ))}
                 </svg>
-                <div className="flex justify-between text-[10px] text-slate-500 mt-1">
-                  <span>{chartPoints[0].date.slice(5)}</span>
-                  <span>Últimos {chartPoints.length} registros</span>
-                  <span>{chartPoints[chartPoints.length - 1].date.slice(5)}</span>
+                <div className="flex justify-between text-[11px] text-muted mt-1">
+                  <span className="num">{chartPoints[0].date.slice(5)}</span>
+                  <span>
+                    Últimos <span className="num">{chartPoints.length}</span> registros
+                  </span>
+                  <span className="num">{chartPoints[chartPoints.length - 1].date.slice(5)}</span>
                 </div>
               </div>
             )}
 
-            <div className="rounded-2xl bg-[#0B0F17] p-3 border border-white/5 space-y-1">
-              <p className="text-xs font-semibold text-white">{weightTrend.headline}</p>
-              <p className="text-xs text-slate-400 leading-relaxed">{weightTrend.advice}</p>
+            <div className="rounded-xl bg-paper-3 p-3 space-y-1">
+              <p className="text-xs font-semibold text-ink">{weightTrend.headline}</p>
+              <p className="text-xs text-muted leading-relaxed">{weightTrend.advice}</p>
             </div>
-          </div>
+          </section>
 
-          <div className="rounded-3xl bg-[#131A26] p-4 border border-white/5 space-y-3">
+          <section className="rounded-2xl bg-paper-2 p-4 border border-rule space-y-3">
             <div className="flex items-center justify-between">
-              <div className="flex items-center gap-2 text-sky-400">
-                <Droplets className="w-4 h-4" />
-                <h3 className="text-sm font-bold text-white">Hidratación diaria</h3>
+              <div className="flex items-center gap-2 text-info">
+                <Droplets className="w-4 h-4" aria-hidden="true" />
+                <h3 className="text-sm font-bold text-ink">Hidratación diaria</h3>
               </div>
-              <span className="text-xs font-bold text-sky-300">
+              <span className="num text-xs font-bold text-info">
                 {dailyLog.waterMl} / {profile.waterTargetMl} ml
               </span>
             </div>
 
-            <div className="h-2.5 w-full rounded-full bg-white/10 overflow-hidden">
+            <div
+              className="h-2.5 w-full rounded-full bg-paper-3 overflow-hidden"
+              role="progressbar"
+              aria-valuenow={hydration.pct}
+              aria-valuemin={0}
+              aria-valuemax={100}
+              aria-label="Progreso de hidratación diaria"
+            >
               <div
-                className="h-full rounded-full bg-sky-400 transition-all"
-                style={{ width: `${hydration.pct}%` }}
+                className="h-full w-full origin-left rounded-full bg-info transition-transform duration-300 ease-out"
+                style={{ transform: `scaleX(${Math.max(0.01, hydration.pct / 100)})` }}
               />
             </div>
 
@@ -691,32 +736,32 @@ export const NutritionTab: React.FC<NutritionTabProps> = ({
               <button
                 type="button"
                 onClick={() => onQuickWater(-250)}
-                className="rounded-xl bg-white/5 py-2 text-xs font-semibold text-slate-300 active:scale-95"
+                className="num rounded-xl bg-paper-3 py-2 text-xs font-semibold text-ink-2 hover:text-ink whitespace-nowrap transition-colors"
               >
                 -250 ml
               </button>
               <button
                 type="button"
                 onClick={() => onQuickWater(250)}
-                className="rounded-xl bg-sky-500/20 py-2 text-xs font-semibold text-sky-300 active:scale-95"
+                className="num rounded-xl bg-info-soft py-2 text-xs font-semibold text-info whitespace-nowrap transition-colors"
               >
                 +250 ml (Vaso)
               </button>
               <button
                 type="button"
                 onClick={() => onQuickWater(500)}
-                className="rounded-xl bg-sky-500/30 py-2 text-xs font-semibold text-sky-200 active:scale-95"
+                className="num rounded-xl bg-info py-2 text-xs font-bold text-info-ink whitespace-nowrap transition-colors"
               >
-                +500 ml (Botella)
+                +500 ml
               </button>
             </div>
 
-            <div className="pt-2 border-t border-white/5 space-y-2">
+            <div className="pt-2.5 border-t border-rule space-y-2">
               <div className="flex items-center justify-between text-xs">
-                <span className="text-slate-300 font-medium">
-                  Protocolo orina clara (objetivo 5×/día)
+                <span className="text-ink-2 font-medium">
+                  Protocolo orina clara (objetivo 5 veces al día)
                 </span>
-                <span className="text-sky-300 font-bold">{dailyLog.clearUrineCount}/5</span>
+                <span className="num text-info font-bold">{dailyLog.clearUrineCount}/5</span>
               </div>
               <div className="grid grid-cols-5 gap-2">
                 {[1, 2, 3, 4, 5].map((n) => (
@@ -724,39 +769,39 @@ export const NutritionTab: React.FC<NutritionTabProps> = ({
                     key={n}
                     type="button"
                     onClick={() => onSetClearUrine(dailyLog.clearUrineCount === n ? n - 1 : n)}
-                    className={`rounded-xl py-2 text-xs font-bold border transition-colors ${
+                    className={`num rounded-xl py-2 text-xs font-bold border transition-colors ${
                       n <= dailyLog.clearUrineCount
-                        ? 'bg-sky-400/20 border-sky-400 text-sky-200'
-                        : 'bg-[#0B0F17] border-white/10 text-slate-500'
+                        ? 'bg-info-soft border-info text-info'
+                        : 'bg-paper-3 border-transparent text-muted hover:text-ink'
                     }`}
                   >
                     #{n}
                   </button>
                 ))}
               </div>
-              <p className="text-[11px] text-slate-400 leading-relaxed">
+              <p className="text-[11px] text-muted leading-relaxed">
                 {hydration.statusLabel}. Pauta de tus libros: busca orina clara hacia el mediodía,
                 bebe según sed en carrera (evita sobrehidratarte) y reduce al final de la tarde para
                 no interrumpir el sueño.
               </p>
             </div>
-          </div>
+          </section>
         </>
       )}
 
       {/* VIEW 3: MICRONUTRIENTS & SUPPLEMENTS */}
       {subView === 'micros' && (
         <div className="space-y-4">
-          <div className="rounded-3xl bg-[#131A26] p-4 border border-white/5 space-y-3">
+          <section className="rounded-2xl bg-paper-2 p-4 border border-rule space-y-3">
             <div>
-              <h2 className="text-sm font-bold text-white">Micronutrientes clave hoy</h2>
-              <p className="text-[11px] text-slate-400">
+              <h2 className="text-sm font-bold text-ink">Micronutrientes clave hoy</h2>
+              <p className="text-[11px] text-muted mt-0.5">
                 Calculado automáticamente desde tus alimentos registrados del Excel.
               </p>
             </div>
 
             {profile.goal === 'fat_loss' && (
-              <p className="text-[11px] text-amber-200 bg-amber-500/10 rounded-xl px-3 py-2">
+              <p className="text-[11px] text-warn bg-warn-soft rounded-xl px-3 py-2">
                 En definición aumenta el riesgo de déficit en Hierro, Calcio, Magnesio, Zinc y Vitamina D.
               </p>
             )}
@@ -768,53 +813,53 @@ export const NutritionTab: React.FC<NutritionTabProps> = ({
                 return (
                   <div key={item.key}>
                     <div className="flex justify-between text-xs mb-1">
-                      <span className="text-slate-200">
+                      <span className="text-ink-2">
                         {item.label}{' '}
                         {item.deficitRisk && profile.goal === 'fat_loss' && (
-                          <span className="text-[10px] text-amber-300">• clave</span>
+                          <span className="text-[11px] text-warn">(clave)</span>
                         )}
                       </span>
-                      <span className="text-slate-300 font-semibold">
+                      <span className="num text-ink-2 font-semibold">
                         {val} / {item.target} {item.unit} ({pct}%)
                       </span>
                     </div>
-                    <div className="h-1.5 w-full rounded-full bg-white/10 overflow-hidden">
+                    <div className="h-1.5 w-full rounded-full bg-paper-3 overflow-hidden">
                       <div
-                        className={`h-full rounded-full ${
-                          pct >= 80 ? 'bg-emerald-400' : pct >= 40 ? 'bg-amber-400' : 'bg-sky-400'
+                        className={`h-full w-full origin-left rounded-full transition-transform duration-300 ease-out ${
+                          pct >= 80 ? 'bg-ok' : pct >= 40 ? 'bg-warn' : 'bg-info'
                         }`}
-                        style={{ width: `${pct}%` }}
+                        style={{ transform: `scaleX(${Math.max(0.01, pct / 100)})` }}
                       />
                     </div>
                   </div>
                 );
               })}
             </div>
-          </div>
+          </section>
 
-          <div className="rounded-3xl bg-[#131A26] p-4 border border-white/5 space-y-3">
+          <section className="rounded-2xl bg-paper-2 p-4 border border-rule space-y-3">
             <div className="flex items-center gap-2">
-              <BookOpen className="w-4 h-4 text-amber-400" />
-              <h2 className="text-sm font-bold text-white">Guía de suplementación (evidencia)</h2>
+              <BookOpen className="w-4 h-4 text-warn" aria-hidden="true" />
+              <h2 className="text-sm font-bold text-ink">Guía de suplementación (evidencia)</h2>
             </div>
 
             <div className="flex gap-1.5 overflow-x-auto pb-1">
               {(
                 [
                   { id: 'all', label: 'Todos' },
-                  { id: 'beneficial', label: 'Evidencia A' },
-                  { id: 'conditionally_beneficial', label: 'Condicional B' },
-                  { id: 'not_recommended', label: 'No recom. C' }
+                  { id: 'beneficial', label: 'Con evidencia' },
+                  { id: 'conditionally_beneficial', label: 'Según caso' },
+                  { id: 'not_recommended', label: 'No recomendados' }
                 ] as const
               ).map((f) => (
                 <button
                   key={f.id}
                   type="button"
                   onClick={() => setSuppFilter(f.id)}
-                  className={`shrink-0 rounded-full px-3 py-1 text-[11px] font-semibold ${
+                  className={`shrink-0 rounded-full px-3 py-1 text-[11px] font-semibold whitespace-nowrap transition-colors ${
                     suppFilter === f.id
-                      ? 'bg-amber-400 text-slate-950'
-                      : 'bg-[#0B0F17] text-slate-300 border border-white/5'
+                      ? 'bg-warn text-warn-ink'
+                      : 'bg-paper-3 text-ink-2 hover:text-ink'
                   }`}
                 >
                   {f.label}
@@ -827,97 +872,103 @@ export const NutritionTab: React.FC<NutritionTabProps> = ({
                 const open = expandedSuppId === s.id;
                 const badgeColor =
                   s.evidence_level === 'beneficial'
-                    ? 'bg-emerald-500/20 text-emerald-300'
+                    ? 'bg-ok-soft text-ok'
                     : s.evidence_level === 'conditionally_beneficial'
-                      ? 'bg-amber-500/20 text-amber-300'
-                      : 'bg-red-500/20 text-red-300';
+                      ? 'bg-warn-soft text-warn'
+                      : 'bg-danger-soft text-danger';
                 const badgeLabel =
                   s.evidence_level === 'beneficial'
-                    ? 'A · Útil'
+                    ? 'Útil'
                     : s.evidence_level === 'conditionally_beneficial'
-                      ? 'B · Condicional'
-                      : 'C · Evitar';
+                      ? 'Según caso'
+                      : 'Evitar';
                 return (
-                  <button
-                    key={s.id}
-                    type="button"
-                    onClick={() => setExpandedSuppId(open ? null : s.id)}
-                    className="w-full text-left rounded-2xl bg-[#0B0F17] p-3 border border-white/5 space-y-1.5"
-                  >
-                    <div className="flex items-center justify-between gap-2">
-                      <span className="text-xs font-bold text-white">{s.name_es}</span>
-                      <span className={`text-[10px] font-semibold px-2 py-0.5 rounded-full ${badgeColor}`}>
+                  <article key={s.id} className="rounded-xl bg-paper-3 p-3 space-y-1.5">
+                    <button
+                      type="button"
+                      aria-expanded={open}
+                      onClick={() => setExpandedSuppId(open ? null : s.id)}
+                      className="w-full flex items-center justify-between gap-2 text-left whitespace-nowrap"
+                    >
+                      <span className="text-xs font-bold text-ink truncate">{s.name_es}</span>
+                      <span
+                        className={`text-[11px] font-semibold px-2 py-0.5 rounded-full shrink-0 ${badgeColor}`}
+                      >
                         {badgeLabel}
                       </span>
-                    </div>
-                    <p className="text-[11px] text-slate-400">{s.purpose}</p>
+                    </button>
+                    <p className="text-[11px] text-muted">{s.purpose}</p>
                     {open && (
-                      <div className="pt-2 border-t border-white/5 space-y-1 text-[11px] text-slate-300">
+                      <div className="pt-2 border-t border-rule space-y-1 text-[11px] text-ink-2">
                         <p>
-                          <strong className="text-emerald-300">Dosis:</strong> {s.dosage}
+                          <strong className="text-ok">Dosis:</strong> {s.dosage}
                         </p>
                         <p>
-                          <strong className="text-sky-300">Timing:</strong> {s.timing}
+                          <strong className="text-info">Timing:</strong> {s.timing}
                         </p>
                         {s.cautions && (
-                          <p className="text-amber-200">
+                          <p className="text-warn">
                             <strong>Precaución:</strong> {s.cautions}
                           </p>
                         )}
                       </div>
                     )}
-                  </button>
+                  </article>
                 );
               })}
             </div>
-          </div>
+          </section>
         </div>
       )}
 
       {/* ADD FOOD / RECIPES / QUICK MODAL */}
       {modalCategory && (
         <div
-          className="fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-end justify-center"
+          className="fixed inset-0 z-50 bg-scrim flex items-end justify-center"
           onClick={() => setModalCategory(null)}
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby={`${uid}-add-title`}
         >
           <div
             onClick={(e) => e.stopPropagation()}
-            className="w-full max-w-md rounded-t-3xl bg-[#131A26] border-t border-white/10 p-5 space-y-3.5 max-h-[88vh] flex flex-col safe-bottom"
+            className="w-full max-w-md rounded-t-3xl bg-paper-2 border-t border-rule-strong p-5 space-y-3.5 max-h-[88vh] flex flex-col safe-bottom"
           >
             <div className="flex items-center justify-between">
-              <h3 className="text-base font-bold text-white capitalize">
+              <h3 id={`${uid}-add-title`} className="text-base font-bold text-ink capitalize">
                 Añadir a {modalCategory}
               </h3>
               <button
                 type="button"
                 onClick={() => setModalCategory(null)}
-                className="p-2 rounded-full bg-white/5 text-slate-300"
+                aria-label="Cerrar añadir comida"
+                className="p-2 rounded-full bg-paper-3 text-ink-2 hover:text-ink"
               >
-                <X className="w-4 h-4" />
+                <X className="w-4 h-4" aria-hidden="true" />
               </button>
             </div>
 
-            <div className="grid grid-cols-3 rounded-xl bg-[#0B0F17] p-1">
+            <div className="grid grid-cols-3 rounded-xl bg-paper-3 p-1">
               <button
                 type="button"
                 onClick={() => {
                   setModalMode('search');
                   setBuildingRecipe(false);
                 }}
-                className={`rounded-lg py-1.5 text-xs font-semibold ${
-                  modalMode === 'search' ? 'bg-emerald-500 text-slate-950' : 'text-slate-300'
+                className={`rounded-lg py-1.5 text-xs font-semibold whitespace-nowrap transition-colors ${
+                  modalMode === 'search' ? 'bg-ok text-ok-ink' : 'text-ink-2 hover:text-ink'
                 }`}
               >
-                Tabla ({FOODS.length})
+                Tabla (<span className="num">{FOODS.length}</span>)
               </button>
               <button
                 type="button"
                 onClick={() => setModalMode('recipes')}
-                className={`rounded-lg py-1.5 text-xs font-semibold ${
-                  modalMode === 'recipes' ? 'bg-emerald-500 text-slate-950' : 'text-slate-300'
+                className={`rounded-lg py-1.5 text-xs font-semibold whitespace-nowrap transition-colors ${
+                  modalMode === 'recipes' ? 'bg-ok text-ok-ink' : 'text-ink-2 hover:text-ink'
                 }`}
               >
-                Mis Platos ({customRecipes.length})
+                Mis Platos (<span className="num">{customRecipes.length}</span>)
               </button>
               <button
                 type="button"
@@ -925,8 +976,8 @@ export const NutritionTab: React.FC<NutritionTabProps> = ({
                   setModalMode('quick');
                   setBuildingRecipe(false);
                 }}
-                className={`rounded-lg py-1.5 text-xs font-semibold ${
-                  modalMode === 'quick' ? 'bg-emerald-500 text-slate-950' : 'text-slate-300'
+                className={`rounded-lg py-1.5 text-xs font-semibold whitespace-nowrap transition-colors ${
+                  modalMode === 'quick' ? 'bg-ok text-ok-ink' : 'text-ink-2 hover:text-ink'
                 }`}
               >
                 Rápida
@@ -936,45 +987,59 @@ export const NutritionTab: React.FC<NutritionTabProps> = ({
             {/* TAB 1: SEARCH FOODS */}
             {modalMode === 'search' && (
               pickedFood ? (
-                <div className="space-y-3">
-                  <div className="rounded-2xl bg-[#0B0F17] p-3.5 border border-white/10">
+                <div className="space-y-3 overflow-y-auto flex-1 pr-0.5">
+                  <div className="rounded-xl bg-paper-3 p-3.5">
                     <div className="flex items-center justify-between">
-                      <h4 className="text-sm font-bold text-white">{pickedFood.name}</h4>
+                      <h4 className="text-sm font-bold text-ink">{pickedFood.name}</h4>
                       <button
                         type="button"
                         onClick={() => setPickedFood(null)}
-                        className="text-xs text-emerald-400"
+                        className="text-xs font-semibold text-ok whitespace-nowrap"
                       >
                         Cambiar
                       </button>
                     </div>
-                    <p className="text-[11px] text-slate-400 mt-1">
-                      Por 100 g: {pickedFood.kcal} kcal · P {pickedFood.protein}g · HC{' '}
-                      {pickedFood.carbs}g · G {pickedFood.fat}g
-                    </p>
+                    <div className="flex flex-wrap gap-x-3 gap-y-0.5 text-[11px] text-muted mt-1">
+                      <span>Por 100 g:</span>
+                      <span>
+                        <span className="num">{pickedFood.kcal}</span> kcal
+                      </span>
+                      <span>
+                        Prot. <span className="num">{pickedFood.protein}g</span>
+                      </span>
+                      <span>
+                        Carbos <span className="num">{pickedFood.carbs}g</span>
+                      </span>
+                      <span>
+                        Grasas <span className="num">{pickedFood.fat}g</span>
+                      </span>
+                    </div>
                   </div>
 
                   <div>
-                    <label className="block text-xs text-slate-400 mb-1">Cantidad (gramos)</label>
+                    <label htmlFor={`${uid}-grams`} className="block text-xs text-muted mb-1">
+                      Cantidad (gramos)
+                    </label>
                     <div className="flex gap-2">
                       <input
+                        id={`${uid}-grams`}
                         type="number"
                         inputMode="decimal"
                         value={gramsInput}
                         onChange={(e) => setGramsInput(e.target.value)}
-                        className="flex-1 rounded-xl bg-[#0B0F17] border border-white/10 px-3 py-2 text-sm text-white"
+                        className="num flex-1 rounded-xl bg-paper-3 border border-rule-strong px-3 py-2 text-sm text-ink"
                       />
                       <button
                         type="button"
                         onClick={() => setGramsInput(String(pickedFood.servingG))}
-                        className="rounded-xl bg-white/10 px-3 py-2 text-xs font-semibold text-slate-200"
+                        className="rounded-xl bg-paper-3 px-3 py-2 text-xs font-semibold text-ink-2 hover:text-ink whitespace-nowrap"
                       >
-                        1 ración ({pickedFood.servingG}g)
+                        1 ración (<span className="num">{pickedFood.servingG}g</span>)
                       </button>
                       <button
                         type="button"
                         onClick={() => setGramsInput('100')}
-                        className="rounded-xl bg-white/10 px-3 py-2 text-xs font-semibold text-slate-200"
+                        className="num rounded-xl bg-paper-3 px-3 py-2 text-xs font-semibold text-ink-2 hover:text-ink whitespace-nowrap"
                       >
                         100g
                       </button>
@@ -985,26 +1050,26 @@ export const NutritionTab: React.FC<NutritionTabProps> = ({
                     const g = Math.max(0, parseFloat(gramsInput.replace(',', '.')) || 0);
                     const f = g / 100;
                     return (
-                      <div className="grid grid-cols-4 gap-2 text-center rounded-2xl bg-[#0B0F17] p-3 text-xs">
+                      <div className="grid grid-cols-4 gap-2 text-center rounded-xl bg-paper-3 p-3 text-xs">
                         <div>
-                          <p className="text-[10px] text-slate-400">Kcal</p>
-                          <p className="font-bold text-white">{Math.round(pickedFood.kcal * f)}</p>
+                          <p className="text-[11px] text-muted">Kcal</p>
+                          <p className="num font-bold text-ink">{Math.round(pickedFood.kcal * f)}</p>
                         </div>
                         <div>
-                          <p className="text-[10px] text-slate-400">Prot</p>
-                          <p className="font-bold text-emerald-300">
+                          <p className="text-[11px] text-muted">Proteína</p>
+                          <p className="num font-bold text-ok">
                             {(pickedFood.protein * f).toFixed(1)}g
                           </p>
                         </div>
                         <div>
-                          <p className="text-[10px] text-slate-400">HC</p>
-                          <p className="font-bold text-amber-300">
+                          <p className="text-[11px] text-muted">Carbos</p>
+                          <p className="num font-bold text-warn">
                             {(pickedFood.carbs * f).toFixed(1)}g
                           </p>
                         </div>
                         <div>
-                          <p className="text-[10px] text-slate-400">Grasas</p>
-                          <p className="font-bold text-sky-300">
+                          <p className="text-[11px] text-muted">Grasas</p>
+                          <p className="num font-bold text-info">
                             {(pickedFood.fat * f).toFixed(1)}g
                           </p>
                         </div>
@@ -1015,7 +1080,7 @@ export const NutritionTab: React.FC<NutritionTabProps> = ({
                   <button
                     type="button"
                     onClick={handleConfirmFood}
-                    className="w-full rounded-2xl bg-emerald-500 py-3 text-sm font-bold text-slate-950 active:scale-[0.99]"
+                    className="w-full rounded-xl bg-ok py-3 text-sm font-bold text-ok-ink whitespace-nowrap transition-colors"
                   >
                     Añadir alimento
                   </button>
@@ -1023,45 +1088,60 @@ export const NutritionTab: React.FC<NutritionTabProps> = ({
               ) : (
                 <>
                   <div className="relative">
-                    <Search className="w-4 h-4 text-slate-400 absolute left-3 top-2.5" />
+                    <Search
+                      className="w-4 h-4 text-muted absolute left-3 top-2.5"
+                      aria-hidden="true"
+                    />
                     <input
                       type="text"
                       value={query}
                       onChange={(e) => setQuery(e.target.value)}
                       placeholder="Buscar alimento (arroz, pollo, plátano...)"
-                      className="w-full rounded-xl bg-[#0B0F17] border border-white/10 pl-9 pr-3 py-2 text-sm text-white"
+                      aria-label="Buscar alimento"
+                      className="w-full rounded-xl bg-paper-3 border border-rule-strong pl-9 pr-3 py-2 text-sm text-ink"
                       autoFocus
                     />
                   </div>
                   <div className="overflow-y-auto space-y-1.5 pr-1 flex-1 min-h-[220px]">
                     {!query.trim() && favoriteFoods.length > 0 && (
                       <>
-                        <p className="text-[10px] font-bold uppercase tracking-wider text-amber-300 px-1 pt-1">
-                          Favoritos
-                        </p>
+                        <p className="text-xs font-semibold text-warn px-1 pt-1">Favoritos</p>
                         {favoriteFoods.map((food) => (
                           <div
                             key={`fav-${food.id}`}
-                            className="rounded-xl bg-[#0B0F17] px-3 py-2 border border-amber-400/20 flex items-center justify-between gap-2"
+                            className="rounded-xl bg-paper-3 px-3 py-2 flex items-center justify-between gap-2"
                           >
-                            <button
-                              type="button"
-                              onClick={() => handleSelectFood(food)}
-                              className="min-w-0 text-left flex-1"
-                            >
-                              <p className="text-xs font-semibold text-white truncate">{food.name}</p>
-                              <p className="text-[10px] text-slate-400">
-                                {food.kcal} kcal · P {food.protein}g · HC {food.carbs}g
-                              </p>
-                            </button>
-                            <button
-                              type="button"
-                              onClick={() => onToggleFavoriteFood(food.id)}
-                              className="p-1 text-amber-400"
-                              aria-label="Quitar favorito"
-                            >
-                              <Star className="w-4 h-4 fill-amber-400" />
-                            </button>
+                            <div className="min-w-0 flex-1">
+                              <p className="text-xs font-semibold text-ink truncate">{food.name}</p>
+                              <div className="flex flex-wrap gap-x-2.5 text-[11px] text-muted mt-0.5">
+                                <span>
+                                  <span className="num">{food.kcal}</span> kcal
+                                </span>
+                                <span>
+                                  Prot. <span className="num">{food.protein}g</span>
+                                </span>
+                                <span>
+                                  Carbos <span className="num">{food.carbs}g</span>
+                                </span>
+                              </div>
+                            </div>
+                            <div className="flex items-center gap-1 shrink-0">
+                              <button
+                                type="button"
+                                onClick={() => handleSelectFood(food)}
+                                className="rounded-lg bg-ok-soft px-2.5 py-1 text-xs font-semibold text-ok whitespace-nowrap"
+                              >
+                                Elegir
+                              </button>
+                              <button
+                                type="button"
+                                onClick={() => onToggleFavoriteFood(food.id)}
+                                className="p-1.5 text-warn"
+                                aria-label="Quitar favorito"
+                              >
+                                <Star className="w-4 h-4 fill-warn" aria-hidden="true" />
+                              </button>
+                            </div>
                           </div>
                         ))}
                       </>
@@ -1069,38 +1149,49 @@ export const NutritionTab: React.FC<NutritionTabProps> = ({
 
                     {!query.trim() && recentFoods.length > 0 && (
                       <>
-                        <p className="text-[10px] font-bold uppercase tracking-wider text-sky-300 px-1 pt-2">
-                          Recientes
-                        </p>
+                        <p className="text-xs font-semibold text-info px-1 pt-2">Recientes</p>
                         {recentFoods.map((food) => (
                           <div
                             key={`rec-${food.id}`}
-                            className="rounded-xl bg-[#0B0F17] px-3 py-2 border border-white/5 flex items-center justify-between gap-2"
+                            className="rounded-xl bg-paper-3 px-3 py-2 flex items-center justify-between gap-2"
                           >
-                            <button
-                              type="button"
-                              onClick={() => handleSelectFood(food)}
-                              className="min-w-0 text-left flex-1"
-                            >
-                              <p className="text-xs font-semibold text-white truncate">{food.name}</p>
-                              <p className="text-[10px] text-slate-400">
-                                {food.kcal} kcal · P {food.protein}g · HC {food.carbs}g
-                              </p>
-                            </button>
-                            <button
-                              type="button"
-                              onClick={() => onToggleFavoriteFood(food.id)}
-                              className="p-1 text-slate-500"
-                              aria-label="Marcar favorito"
-                            >
-                              <Star className="w-4 h-4" />
-                            </button>
+                            <div className="min-w-0 flex-1">
+                              <p className="text-xs font-semibold text-ink truncate">{food.name}</p>
+                              <div className="flex flex-wrap gap-x-2.5 text-[11px] text-muted mt-0.5">
+                                <span>
+                                  <span className="num">{food.kcal}</span> kcal
+                                </span>
+                                <span>
+                                  Prot. <span className="num">{food.protein}g</span>
+                                </span>
+                                <span>
+                                  Carbos <span className="num">{food.carbs}g</span>
+                                </span>
+                              </div>
+                            </div>
+                            <div className="flex items-center gap-1 shrink-0">
+                              <button
+                                type="button"
+                                onClick={() => handleSelectFood(food)}
+                                className="rounded-lg bg-ok-soft px-2.5 py-1 text-xs font-semibold text-ok whitespace-nowrap"
+                              >
+                                Elegir
+                              </button>
+                              <button
+                                type="button"
+                                onClick={() => onToggleFavoriteFood(food.id)}
+                                className="p-1.5 text-muted hover:text-warn"
+                                aria-label="Marcar favorito"
+                              >
+                                <Star className="w-4 h-4" aria-hidden="true" />
+                              </button>
+                            </div>
                           </div>
                         ))}
                       </>
                     )}
 
-                    <p className="text-[10px] font-bold uppercase tracking-wider text-slate-400 px-1 pt-2">
+                    <p className="text-xs font-semibold text-muted px-1 pt-2">
                       {query.trim() ? 'Resultados' : 'Catálogo'}
                     </p>
                     {filteredFoods.map((food) => {
@@ -1108,26 +1199,45 @@ export const NutritionTab: React.FC<NutritionTabProps> = ({
                       return (
                         <div
                           key={food.id}
-                          className="rounded-xl bg-[#0B0F17] px-3 py-2.5 border border-white/5 hover:border-emerald-500/40 flex items-center justify-between gap-2"
+                          className="rounded-xl bg-paper-3 px-3 py-2.5 flex items-center justify-between gap-2"
                         >
-                          <button
-                            type="button"
-                            onClick={() => handleSelectFood(food)}
-                            className="min-w-0 text-left flex-1"
-                          >
-                            <p className="text-xs font-semibold text-white truncate">{food.name}</p>
-                            <p className="text-[10px] text-slate-400">
-                              {food.kcal} kcal · P {food.protein}g · HC {food.carbs}g · G {food.fat}g
-                            </p>
-                          </button>
-                          <button
-                            type="button"
-                            onClick={() => onToggleFavoriteFood(food.id)}
-                            className={`p-1 ${isFav ? 'text-amber-400' : 'text-slate-500'}`}
-                            aria-label="Favorito"
-                          >
-                            <Star className={`w-4 h-4 ${isFav ? 'fill-amber-400' : ''}`} />
-                          </button>
+                          <div className="min-w-0 flex-1">
+                            <p className="text-xs font-semibold text-ink truncate">{food.name}</p>
+                            <div className="flex flex-wrap gap-x-2.5 text-[11px] text-muted mt-0.5">
+                              <span>
+                                <span className="num">{food.kcal}</span> kcal
+                              </span>
+                              <span>
+                                Prot. <span className="num">{food.protein}g</span>
+                              </span>
+                              <span>
+                                Carbos <span className="num">{food.carbs}g</span>
+                              </span>
+                              <span>
+                                Grasas <span className="num">{food.fat}g</span>
+                              </span>
+                            </div>
+                          </div>
+                          <div className="flex items-center gap-1 shrink-0">
+                            <button
+                              type="button"
+                              onClick={() => handleSelectFood(food)}
+                              className="rounded-lg bg-ok-soft px-2.5 py-1 text-xs font-semibold text-ok whitespace-nowrap"
+                            >
+                              Elegir
+                            </button>
+                            <button
+                              type="button"
+                              onClick={() => onToggleFavoriteFood(food.id)}
+                              className={`p-1.5 ${isFav ? 'text-warn' : 'text-muted hover:text-warn'}`}
+                              aria-label="Favorito"
+                            >
+                              <Star
+                                className={`w-4 h-4 ${isFav ? 'fill-warn' : ''}`}
+                                aria-hidden="true"
+                              />
+                            </button>
+                          </div>
                         </div>
                       );
                     })}
@@ -1149,35 +1259,44 @@ export const NutritionTab: React.FC<NutritionTabProps> = ({
                         setRecipeIngredients([]);
                         setRecipeDraftFood(null);
                       }}
-                      className="w-full inline-flex items-center justify-center gap-1.5 rounded-xl bg-emerald-500/20 py-2.5 text-xs font-bold text-emerald-300"
+                      className="w-full inline-flex items-center justify-center gap-1.5 rounded-xl bg-ok-soft py-2.5 text-xs font-bold text-ok whitespace-nowrap transition-colors"
                     >
-                      <ChefHat className="w-4 h-4" />
-                      + Crear nuevo plato / receta
+                      <ChefHat className="w-4 h-4" aria-hidden="true" />
+                      Nuevo plato
                     </button>
 
                     {customRecipes.length === 0 ? (
-                      <p className="text-xs text-slate-400 text-center py-6">
+                      <p className="text-xs text-muted text-center py-6">
                         Aún no has creado platos propios. Guarda tus desayunos o bowls habituales para añadirlos en 1 toque.
                       </p>
                     ) : (
                       customRecipes.map((rec) => (
-                        <div
-                          key={rec.id}
-                          className="rounded-2xl bg-[#0B0F17] p-3 border border-white/5 space-y-2"
-                        >
+                        <div key={rec.id} className="rounded-xl bg-paper-3 p-3 space-y-2">
                           <div className="flex items-start justify-between gap-2">
                             <div>
-                              <p className="text-xs font-bold text-white">{rec.name}</p>
-                              <p className="text-[10px] text-slate-400">
-                                {rec.kcal} kcal · P {rec.protein}g · HC {rec.carbs}g · G {rec.fat}g
-                              </p>
+                              <p className="text-xs font-bold text-ink">{rec.name}</p>
+                              <div className="flex flex-wrap gap-x-2.5 text-[11px] text-muted mt-0.5">
+                                <span>
+                                  <span className="num">{rec.kcal}</span> kcal
+                                </span>
+                                <span>
+                                  Prot. <span className="num">{rec.protein}g</span>
+                                </span>
+                                <span>
+                                  Carbos <span className="num">{rec.carbs}g</span>
+                                </span>
+                                <span>
+                                  Grasas <span className="num">{rec.fat}g</span>
+                                </span>
+                              </div>
                             </div>
                             <button
                               type="button"
                               onClick={() => onDeleteRecipe(rec.id)}
-                              className="p-1 text-slate-500 hover:text-red-400"
+                              aria-label={`Eliminar plato ${rec.name}`}
+                              className="p-1 text-muted hover:text-danger"
                             >
-                              <Trash2 className="w-3.5 h-3.5" />
+                              <Trash2 className="w-3.5 h-3.5" aria-hidden="true" />
                             </button>
                           </div>
                           <div className="grid grid-cols-3 gap-1.5">
@@ -1186,9 +1305,9 @@ export const NutritionTab: React.FC<NutritionTabProps> = ({
                                 key={mult}
                                 type="button"
                                 onClick={() => handleAddRecipeToMeal(rec, mult)}
-                                className="rounded-xl bg-emerald-500/15 py-1.5 text-[11px] font-bold text-emerald-300"
+                                className="rounded-xl bg-ok-soft py-1.5 text-[11px] font-bold text-ok whitespace-nowrap"
                               >
-                                Añadir {mult}×
+                                Añadir <span className="num">{mult}×</span>
                               </button>
                             ))}
                           </div>
@@ -1199,11 +1318,11 @@ export const NutritionTab: React.FC<NutritionTabProps> = ({
                 ) : (
                   <div className="space-y-3">
                     <div className="flex items-center justify-between">
-                      <span className="text-xs font-bold text-white">Nuevo plato propio</span>
+                      <span className="text-xs font-bold text-ink">Nuevo plato propio</span>
                       <button
                         type="button"
                         onClick={() => setBuildingRecipe(false)}
-                        className="text-xs text-slate-400"
+                        className="text-xs text-muted hover:text-ink whitespace-nowrap"
                       >
                         Volver
                       </button>
@@ -1213,30 +1332,31 @@ export const NutritionTab: React.FC<NutritionTabProps> = ({
                       value={recipeName}
                       onChange={(e) => setRecipeName(e.target.value)}
                       placeholder="Nombre (ej. Porridge post-entreno)"
-                      className="w-full rounded-xl bg-[#0B0F17] border border-white/10 px-3 py-2 text-xs text-white"
+                      aria-label="Nombre del plato"
+                      className="w-full rounded-xl bg-paper-3 border border-rule-strong px-3 py-2 text-xs text-ink"
                     />
 
                     {recipeIngredients.length > 0 && (
-                      <div className="rounded-2xl bg-[#0B0F17] p-2.5 space-y-1">
+                      <div className="rounded-xl bg-paper-3 p-2.5 space-y-1">
                         {recipeIngredients.map((ing, i) => (
-                          <div key={i} className="flex justify-between text-[11px] text-slate-300">
+                          <div key={i} className="flex justify-between text-[11px] text-ink-2">
                             <span>
-                              {ing.name} ({ing.grams}g)
+                              {ing.name} (<span className="num">{ing.grams}g</span>)
                             </span>
-                            <span>{ing.kcal} kcal</span>
+                            <span className="num">{ing.kcal} kcal</span>
                           </div>
                         ))}
                       </div>
                     )}
 
                     {recipeDraftFood ? (
-                      <div className="rounded-2xl bg-[#0B0F17] p-3 space-y-2 border border-emerald-500/30">
+                      <div className="rounded-xl bg-paper-3 p-3 space-y-2 border border-ok/35">
                         <div className="flex justify-between text-xs">
-                          <span className="font-bold text-white">{recipeDraftFood.name}</span>
+                          <span className="font-bold text-ink">{recipeDraftFood.name}</span>
                           <button
                             type="button"
                             onClick={() => setRecipeDraftFood(null)}
-                            className="text-slate-400"
+                            className="text-muted hover:text-ink whitespace-nowrap"
                           >
                             Cancelar
                           </button>
@@ -1246,15 +1366,16 @@ export const NutritionTab: React.FC<NutritionTabProps> = ({
                             type="number"
                             value={recipeDraftGrams}
                             onChange={(e) => setRecipeDraftGrams(e.target.value)}
-                            className="flex-1 rounded-xl bg-[#131A26] border border-white/10 px-3 py-1.5 text-xs text-white"
+                            className="num flex-1 rounded-xl bg-paper-2 border border-rule-strong px-3 py-1.5 text-xs text-ink"
                             placeholder="gramos"
+                            aria-label="Gramos del ingrediente"
                           />
                           <button
                             type="button"
                             onClick={handleAddIngredientToRecipe}
-                            className="rounded-xl bg-emerald-500 px-3 py-1.5 text-xs font-bold text-slate-950"
+                            className="rounded-xl bg-ok px-3 py-1.5 text-xs font-bold text-ok-ink whitespace-nowrap"
                           >
-                            Sumar ingrediente
+                            Sumar
                           </button>
                         </div>
                       </div>
@@ -1265,7 +1386,8 @@ export const NutritionTab: React.FC<NutritionTabProps> = ({
                           value={recipeQuery}
                           onChange={(e) => setRecipeQuery(e.target.value)}
                           placeholder="Buscar ingrediente para añadir..."
-                          className="w-full rounded-xl bg-[#0B0F17] border border-white/10 px-3 py-2 text-xs text-white"
+                          aria-label="Buscar ingrediente"
+                          className="w-full rounded-xl bg-paper-3 border border-rule-strong px-3 py-2 text-xs text-ink"
                         />
                         <div className="max-h-36 overflow-y-auto space-y-1">
                           {recipeSearchResults.map((f) => (
@@ -1276,10 +1398,10 @@ export const NutritionTab: React.FC<NutritionTabProps> = ({
                                 setRecipeDraftFood(f);
                                 setRecipeDraftGrams(String(f.servingG));
                               }}
-                              className="w-full text-left rounded-xl bg-[#0B0F17] px-3 py-1.5 text-xs text-slate-200 flex justify-between"
+                              className="w-full text-left rounded-xl bg-paper-3 px-3 py-1.5 text-xs text-ink-2 hover:text-ink flex justify-between gap-2 whitespace-nowrap"
                             >
                               <span className="truncate">{f.name}</span>
-                              <span className="text-emerald-300 shrink-0">{f.kcal} kcal</span>
+                              <span className="num text-ok shrink-0">{f.kcal} kcal</span>
                             </button>
                           ))}
                         </div>
@@ -1290,9 +1412,13 @@ export const NutritionTab: React.FC<NutritionTabProps> = ({
                       type="button"
                       onClick={handleSaveNewRecipe}
                       disabled={!recipeName.trim() || recipeIngredients.length === 0}
-                      className="w-full rounded-2xl bg-emerald-500 py-2.5 text-xs font-bold text-slate-950 disabled:opacity-40"
+                      className="w-full rounded-xl bg-ok py-2.5 text-xs font-bold text-ok-ink whitespace-nowrap disabled:opacity-40"
                     >
-                      Guardar plato ({Math.round(recipeIngredients.reduce((s, i) => s + i.kcal, 0))} kcal)
+                      Guardar plato (
+                      <span className="num">
+                        {Math.round(recipeIngredients.reduce((s, i) => s + i.kcal, 0))} kcal
+                      </span>
+                      )
                     </button>
                   </div>
                 )}
@@ -1301,67 +1427,82 @@ export const NutritionTab: React.FC<NutritionTabProps> = ({
 
             {/* TAB 3: QUICK ENTRY */}
             {modalMode === 'quick' && (
-              <form onSubmit={handleConfirmQuick} className="space-y-3">
+              <form onSubmit={handleConfirmQuick} className="space-y-3 overflow-y-auto flex-1 pr-0.5">
                 <div>
-                  <label className="block text-xs text-slate-400 mb-1">Nombre</label>
+                  <label htmlFor={`${uid}-q-name`} className="block text-xs text-muted mb-1">
+                    Nombre
+                  </label>
                   <input
+                    id={`${uid}-q-name`}
                     type="text"
                     required
                     value={quickName}
                     onChange={(e) => setQuickName(e.target.value)}
                     placeholder="Ej. Menú del día / Gel energético"
-                    className="w-full rounded-xl bg-[#0B0F17] border border-white/10 px-3 py-2 text-sm text-white"
+                    className="w-full rounded-xl bg-paper-3 border border-rule-strong px-3 py-2 text-sm text-ink"
                   />
                 </div>
                 <div className="grid grid-cols-2 gap-2.5">
                   <div>
-                    <label className="block text-xs text-slate-400 mb-1">Calorías (kcal)*</label>
+                    <label htmlFor={`${uid}-q-kcal`} className="block text-xs text-muted mb-1">
+                      Calorías (kcal)*
+                    </label>
                     <input
+                      id={`${uid}-q-kcal`}
                       type="number"
                       required
                       inputMode="numeric"
                       value={quickKcal}
                       onChange={(e) => setQuickKcal(e.target.value)}
-                      className="w-full rounded-xl bg-[#0B0F17] border border-white/10 px-3 py-2 text-sm text-white"
+                      className="num w-full rounded-xl bg-paper-3 border border-rule-strong px-3 py-2 text-sm text-ink"
                     />
                   </div>
                   <div>
-                    <label className="block text-xs text-slate-400 mb-1">Proteína (g)</label>
+                    <label htmlFor={`${uid}-q-prot`} className="block text-xs text-muted mb-1">
+                      Proteína (g)
+                    </label>
                     <input
+                      id={`${uid}-q-prot`}
                       type="number"
                       step="0.1"
                       inputMode="decimal"
                       value={quickProtein}
                       onChange={(e) => setQuickProtein(e.target.value)}
-                      className="w-full rounded-xl bg-[#0B0F17] border border-white/10 px-3 py-2 text-sm text-white"
+                      className="num w-full rounded-xl bg-paper-3 border border-rule-strong px-3 py-2 text-sm text-ink"
                     />
                   </div>
                   <div>
-                    <label className="block text-xs text-slate-400 mb-1">Carbos (g)</label>
+                    <label htmlFor={`${uid}-q-carb`} className="block text-xs text-muted mb-1">
+                      Carbos (g)
+                    </label>
                     <input
+                      id={`${uid}-q-carb`}
                       type="number"
                       step="0.1"
                       inputMode="decimal"
                       value={quickCarbs}
                       onChange={(e) => setQuickCarbs(e.target.value)}
-                      className="w-full rounded-xl bg-[#0B0F17] border border-white/10 px-3 py-2 text-sm text-white"
+                      className="num w-full rounded-xl bg-paper-3 border border-rule-strong px-3 py-2 text-sm text-ink"
                     />
                   </div>
                   <div>
-                    <label className="block text-xs text-slate-400 mb-1">Grasas (g)</label>
+                    <label htmlFor={`${uid}-q-fat`} className="block text-xs text-muted mb-1">
+                      Grasas (g)
+                    </label>
                     <input
+                      id={`${uid}-q-fat`}
                       type="number"
                       step="0.1"
                       inputMode="decimal"
                       value={quickFat}
                       onChange={(e) => setQuickFat(e.target.value)}
-                      className="w-full rounded-xl bg-[#0B0F17] border border-white/10 px-3 py-2 text-sm text-white"
+                      className="num w-full rounded-xl bg-paper-3 border border-rule-strong px-3 py-2 text-sm text-ink"
                     />
                   </div>
                 </div>
                 <button
                   type="submit"
-                  className="w-full rounded-2xl bg-emerald-500 py-3 text-sm font-bold text-slate-950"
+                  className="w-full rounded-xl bg-ok py-3 text-sm font-bold text-ok-ink whitespace-nowrap"
                 >
                   Guardar comida rápida
                 </button>
@@ -1374,43 +1515,55 @@ export const NutritionTab: React.FC<NutritionTabProps> = ({
       {/* EDIT LOGGED MEAL MODAL */}
       {editingMeal && (
         <div
-          className="fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-end justify-center"
+          className="fixed inset-0 z-50 bg-scrim flex items-end justify-center"
           onClick={() => setEditingMeal(null)}
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby={`${uid}-edit-title`}
         >
           <div
             onClick={(e) => e.stopPropagation()}
-            className="w-full max-w-md rounded-t-3xl bg-[#131A26] border-t border-white/10 p-5 space-y-3.5 safe-bottom"
+            className="w-full max-w-md rounded-t-3xl bg-paper-2 border-t border-rule-strong p-5 space-y-3.5 max-h-[85vh] overflow-y-auto safe-bottom"
           >
             <div className="flex items-center justify-between">
-              <h3 className="text-base font-bold text-white truncate">{editingMeal.name}</h3>
+              <h3 id={`${uid}-edit-title`} className="text-base font-bold text-ink truncate">
+                {editingMeal.name}
+              </h3>
               <button
                 type="button"
                 onClick={() => setEditingMeal(null)}
-                className="p-2 rounded-full bg-white/5 text-slate-300"
+                aria-label="Cerrar edición"
+                className="p-2 rounded-full bg-paper-3 text-ink-2 hover:text-ink"
               >
-                <X className="w-4 h-4" />
+                <X className="w-4 h-4" aria-hidden="true" />
               </button>
             </div>
 
             {editingMeal.grams !== undefined && (
               <div>
-                <label className="block text-xs text-slate-400 mb-1">Gramos</label>
+                <label htmlFor={`${uid}-edit-grams`} className="block text-xs text-muted mb-1">
+                  Gramos
+                </label>
                 <input
+                  id={`${uid}-edit-grams`}
                   type="number"
                   inputMode="decimal"
                   value={editGrams}
                   onChange={(e) => setEditGrams(e.target.value)}
-                  className="w-full rounded-xl bg-[#0B0F17] border border-white/10 px-3 py-2 text-sm text-white"
+                  className="num w-full rounded-xl bg-paper-3 border border-rule-strong px-3 py-2 text-sm text-ink"
                 />
               </div>
             )}
 
             <div>
-              <label className="block text-xs text-slate-400 mb-1">Comida</label>
+              <label htmlFor={`${uid}-edit-cat`} className="block text-xs text-muted mb-1">
+                Comida
+              </label>
               <select
+                id={`${uid}-edit-cat`}
                 value={editCategory}
                 onChange={(e) => setEditCategory(e.target.value as MealCategory)}
-                className="w-full rounded-xl bg-[#0B0F17] border border-white/10 px-3 py-2 text-sm text-white"
+                className="w-full rounded-xl bg-paper-3 border border-rule-strong px-3 py-2 text-sm text-ink"
               >
                 {MEAL_SECTIONS.map((s) => (
                   <option key={s.id} value={s.id}>
@@ -1427,14 +1580,14 @@ export const NutritionTab: React.FC<NutritionTabProps> = ({
                   onDeleteMeal(editingMeal.id);
                   setEditingMeal(null);
                 }}
-                className="rounded-2xl bg-red-500/15 px-4 py-3 text-xs font-bold text-red-300"
+                className="rounded-xl bg-danger-soft px-4 py-3 text-xs font-bold text-danger whitespace-nowrap"
               >
                 Eliminar
               </button>
               <button
                 type="button"
                 onClick={handleSaveEditedMeal}
-                className="flex-1 rounded-2xl bg-emerald-500 py-3 text-sm font-bold text-slate-950"
+                className="flex-1 rounded-xl bg-ok py-3 text-sm font-bold text-ok-ink whitespace-nowrap"
               >
                 Guardar cambios
               </button>

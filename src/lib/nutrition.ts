@@ -486,7 +486,7 @@ export function calculateCycledTargets(
       activeFatG = trainMacros.fatG;
       activeCarbsG = trainMacros.carbsG;
       cyclingLabel =
-        dayType === 'long_run' ? 'Tirada larga (+HC energía)' : 'Día entreno (+HC)';
+        dayType === 'long_run' ? 'Tirada larga (+carbos)' : 'Día entreno (+carbos)';
     }
     if (stravaBonus > 0) {
       activeCarbsG = roundTo5(activeCarbsG + stravaBonus / 4);
@@ -504,8 +504,8 @@ export function calculateCycledTargets(
     const postPro = Math.round(profile.weightKg * 0.3);
     periWorkoutTip =
       dayType === 'long_run'
-        ? `Tirada larga: come 2–3 h antes; si supera 90 min ingiere 30–60 g CHO/h y post-entreno (<2 h) ~${postCho} g CHO + ${postPro} g prot.`
-        : `Día de carrera: comida pre-entreno 2–3 h antes y recuperación (<2 h) con ~${postCho} g CHO + ${postPro} g proteína.`;
+        ? `Tirada larga: come 2–3 h antes; si supera 90 min toma 30–60 g de carbohidratos/h y tras acabar (<2 h) ~${postCho} g carbos + ${postPro} g proteína.`
+        : `Día de carrera: come 2–3 h antes y recupera (<2 h) con ~${postCho} g carbohidratos + ${postPro} g proteína.`;
   }
 
   return {

@@ -1,0 +1,75 @@
+@theme static {
+  /* Cool slate-tinted dark surface ladder (hue 250, C >= 0.008) */
+  --color-paper: oklch(14.5% 0.014 250);
+  --color-paper-2: oklch(19.5% 0.015 250);
+  --color-paper-3: oklch(24.5% 0.016 250);
+  --color-scrim: oklch(8% 0.014 250 / 0.84);
+  --color-illustration: oklch(98% 0.004 250);
+
+  /* Ink & hairlines */
+  --color-ink: oklch(94.5% 0.008 250);
+  --color-ink-2: oklch(80% 0.012 250);
+  --color-muted: oklch(68% 0.014 250);
+  --color-rule: oklch(31% 0.016 250);
+  --color-rule-strong: oklch(42% 0.018 250);
+
+  /* Primary athletic vermilion accent */
+  --color-accent: oklch(72% 0.175 38);
+  --color-accent-hover: oklch(76% 0.165 38);
+  --color-accent-ink: oklch(14% 0.014 250);
+  --color-accent-soft: oklch(72% 0.175 38 / 0.16);
+  --color-focus: oklch(80% 0.15 48);
+
+  /* Semantic telemetry & status tokens */
+  --color-ok: oklch(74% 0.155 156);
+  --color-ok-ink: oklch(14% 0.014 250);
+  --color-ok-soft: oklch(74% 0.155 156 / 0.15);
+
+  --color-warn: oklch(79% 0.155 82);
+  --color-warn-ink: oklch(14% 0.014 250);
+  --color-warn-soft: oklch(79% 0.155 82 / 0.15);
+
+  --color-info: oklch(74% 0.13 232);
+  --color-info-ink: oklch(14% 0.014 250);
+  --color-info-soft: oklch(74% 0.13 232 / 0.15);
+
+  --color-danger: oklch(69% 0.185 22);
+  --color-danger-ink: oklch(14% 0.014 250);
+  --color-danger-soft: oklch(69% 0.185 22 / 0.16);
+
+  --color-plum: oklch(73% 0.145 298);
+  --color-plum-ink: oklch(14% 0.014 250);
+  --color-plum-soft: oklch(73% 0.145 298 / 0.16);
+
+  /* Heart rate & intensity zone palette */
+  --color-zone-1: oklch(74% 0.13 232);
+  --color-zone-2: oklch(74% 0.155 156);
+  --color-zone-3: oklch(79% 0.155 82);
+  --color-zone-4: oklch(72% 0.175 38);
+  --color-zone-5: oklch(69% 0.185 22);
+
+  /* Curated typography */
+  --font-sans: "Archivo", ui-sans-serif, sans-serif;
+  --font-display: "Archivo", ui-sans-serif, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, monospace;
+
+  /* Geometry & motion */
+  --radius-sm: 0.5rem;
+  --radius-md: 0.75rem;
+  --radius-lg: 1rem;
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+:root {
+  color-scheme: dark;
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.25rem;
+  --space-6: 1.5rem;
+  --dur-fast: 140ms;
+  --dur-base: 220ms;
+  --z-nav: 30;
+  --z-modal: 50;
+}

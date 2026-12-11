@@ -22,6 +22,7 @@ def main() -> None:
         doc_running / "data" / "tecnica_y_rutina.json",
         doc_running / "data" / "planificacion_fuerza.json",
         doc_running / "data" / "lesiones.json",
+        doc_running / "data" / "tipos_sesion.json",
         nutr_dir / "data" / "nutricion" / "timing_y_ciclado.json",
         nutr_dir / "data" / "nutricion" / "suplementos.json",
     ]

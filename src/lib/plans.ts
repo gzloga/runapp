@@ -56,35 +56,35 @@ export function resolveIntensityPaceLabel(intensity: string | null | undefined, 
   const lt = Math.max(160, Math.min(540, ltSec || 300));
   switch (intensity) {
     case 'E':
-      return `@ E (${formatPace(lt * 1.2)}+/km)`;
+      return `a ritmo suave (${formatPace(lt * 1.2)}+/km)`;
     case 'S':
-      return `@ Sostenido`;
+      return `a ritmo sostenido`;
     case 'LT':
-      return `@ LT (${formatPace(lt)}/km)`;
+      return `a ritmo umbral (${formatPace(lt)}/km)`;
     case 'MP':
-      return `@ MP (${formatPace(lt * 1.1)}/km)`;
+      return `a ritmo de maratón (${formatPace(lt * 1.1)}/km)`;
     case 'HMP':
-      return `@ HMP (${formatPace(lt * 1.05)}/km)`;
+      return `a ritmo de media maratón (${formatPace(lt * 1.05)}/km)`;
     case '10km':
-      return `@ 10K (${formatPace(lt * 0.97)}/km)`;
+      return `a ritmo de 10 km (${formatPace(lt * 0.97)}/km)`;
     case '5km':
-      return `@ 5K (${formatPace(lt * 0.94)}/km)`;
+      return `a ritmo de 5 km (${formatPace(lt * 0.94)}/km)`;
     case '3km':
-      return `@ 3K (${formatPace(lt * 0.9)}/km)`;
+      return `a ritmo de 3 km (${formatPace(lt * 0.9)}/km)`;
     case '1500m':
-      return `@ 1500m (${formatPace(lt * 0.85)}/km)`;
+      return `a ritmo de 1500 m (${formatPace(lt * 0.85)}/km)`;
     case '800m':
-      return `@ 800m (${formatPace(lt * 0.78)}/km)`;
+      return `a ritmo de 800 m (${formatPace(lt * 0.78)}/km)`;
     case '3km–1500m':
-      return `@ 3K–1500m (${formatPace(lt * 0.85)}–${formatPace(lt * 0.9)}/km)`;
+      return `a ritmo rápido 3K–1500m (${formatPace(lt * 0.85)}–${formatPace(lt * 0.9)}/km)`;
     case 'VO2':
-      return `@ VO₂ máx (${formatPace(lt * 0.9)}–${formatPace(lt * 0.94)}/km)`;
+      return `a ritmo fuerte VO₂ máx (${formatPace(lt * 0.9)}–${formatPace(lt * 0.94)}/km)`;
     case 'AC':
-      return `@ Anaeróbico (${formatPace(lt * 0.78)}–${formatPace(lt * 0.85)}/km)`;
+      return `a esfuerzo anaeróbico (${formatPace(lt * 0.78)}–${formatPace(lt * 0.85)}/km)`;
     case '100i':
-      return `@ Sprint 100%`;
+      return `a sprint máximo`;
     default:
-      return `@ ${intensity}`;
+      return `a ritmo ${intensity}`;
   }
 }
 
@@ -95,9 +95,9 @@ function formatSingleSegment(seg: PlanSegment, ltSec: number): string {
   }
   const kindLabels: Record<string, string> = {
     warmup: seg.subtype === 'dynamic_warmup' ? 'Calentamiento dinámico' : 'Calentamiento',
-    run: seg.subtype === 'strides' ? 'Strides' : 'Correr',
+    run: seg.subtype === 'strides' ? 'Progresiones cortas' : 'Correr',
     walk: 'Caminar',
-    recovery: 'Recup.',
+    recovery: 'Recuperación',
     cooldown: 'Enfriamiento'
   };
   const label = kindLabels[seg.kind] || seg.kind;

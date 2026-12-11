@@ -111,10 +111,21 @@ export interface DailyLog {
   postRoutineDone?: boolean;
 }
 
+export type RaceGoalDistance = '5k' | '10k' | 'half_marathon' | 'marathon';
+
+export type InferredRunnerLevel = 'starter' | 'beginner_base' | 'intermediate' | 'advanced';
+
 export interface ActiveTrainingPlan {
   planId: string;
+  goalDistance?: RaceGoalDistance;
   startDate: string; // YYYY-MM-DD
-  trainingWeekdays: [number, number, number]; // 0=Sun..6=Sat
+  daysPerWeek?: number; // 3..6
+  longRunWeekday?: number; // 0=Sun..6=Sat
+  trainingWeekdays: [number, number, number]; // 3 key running days (0=Sun..6=Sat)
+  extraRunWeekdays?: number[]; // extra easy runs when daysPerWeek > 3
+  strengthWeekdays?: number[]; // 2 strength days on shorter key days
+  inferredLevel?: InferredRunnerLevel;
+  adaptationNotes?: string[];
   completedKeys: string[]; // e.g. "w1-d1"
 }
 

@@ -33,27 +33,27 @@ export function calculateHRZones(age: number, rhr: number, customMhr?: number): 
       minBpm: toBpm(50),
       maxBpm: toBpm(60),
       benefit: 'Favorece la recuperación y salud general',
-      color: '#38BDF8'
+      color: 'var(--color-zone-1)'
     },
     {
       id: 'Z2',
-      label: 'Suave / Base (E)',
+      label: 'Suave / Base',
       minPct: 60,
       maxPct: 70,
       minBpm: toBpm(60),
       maxBpm: toBpm(70),
       benefit: 'Resistencia aeróbica, capilarización y oxidación de grasas',
-      color: '#10B981'
+      color: 'var(--color-zone-2)'
     },
     {
       id: 'Z3',
-      label: 'Aeróbico alto / LT',
+      label: 'Moderado / Sostenido',
       minPct: 70,
       maxPct: 80,
       minBpm: toBpm(70),
       maxBpm: toBpm(80),
       benefit: 'Aumenta la capacidad aeróbica y ritmo sostenido',
-      color: '#F59E0B'
+      color: 'var(--color-zone-3)'
     },
     {
       id: 'Z4',
@@ -63,7 +63,7 @@ export function calculateHRZones(age: number, rhr: number, customMhr?: number): 
       minBpm: toBpm(80),
       maxBpm: toBpm(90),
       benefit: 'Eleva el umbral de lactato y capacidad anaeróbica',
-      color: '#FC4C02'
+      color: 'var(--color-zone-4)'
     },
     {
       id: 'Z5',
@@ -73,7 +73,7 @@ export function calculateHRZones(age: number, rhr: number, customMhr?: number): 
       minBpm: toBpm(90),
       maxBpm: mhr,
       benefit: 'Potencia aeróbica máxima y velocidad punta',
-      color: '#EF4444'
+      color: 'var(--color-zone-5)'
     }
   ];
 
@@ -129,20 +129,20 @@ export function calculatePaceZones(ltPaceSecPerKm: number): PaceZoneTarget[] {
   return [
     {
       id: 'E',
-      name: 'Ritmo suave (E)',
+      name: 'Ritmo suave (rodaje base)',
       paceFormatted: `${formatPace(lt * 1.2)}+ /km`,
       minSecPerKm: Math.round(lt * 1.2),
       maxSecPerKm: Math.round(lt * 1.38),
-      rpe: 'RPE 2',
-      description: '≥ 20 % más lento que LT (≤ 70 % HRR)'
+      rpe: 'Esfuerzo 2/10',
+      description: '≥ 20 % más lento que tu umbral (≤ 70 % reserva cardiaca)'
     },
     {
       id: 'MP',
-      name: 'Ritmo Maratón (MP)',
+      name: 'Ritmo Maratón',
       paceFormatted: `${formatPace(lt * 1.1)} /km`,
       minSecPerKm: Math.round(lt * 1.08),
       maxSecPerKm: Math.round(lt * 1.13),
-      rpe: 'RPE 3',
+      rpe: 'Esfuerzo 3/10',
       description: 'Economía de carrera y resistencia aeróbica larga'
     },
     {
@@ -151,35 +151,35 @@ export function calculatePaceZones(ltPaceSecPerKm: number): PaceZoneTarget[] {
       paceFormatted: `${formatPace(lt * 1.05)} /km`,
       minSecPerKm: Math.round(lt * 1.03),
       maxSecPerKm: Math.round(lt * 1.07),
-      rpe: 'RPE 3–4',
+      rpe: 'Esfuerzo 3–4/10',
       description: 'Capacidad aeróbica sostenida'
     },
     {
       id: 'LT',
-      name: 'Umbral de Lactato (LT)',
+      name: 'Ritmo Umbral (sostenible 1 h)',
       paceFormatted: `${formatPace(lt)} /km`,
       minSecPerKm: Math.round(lt * 0.98),
       maxSecPerKm: Math.round(lt * 1.02),
-      rpe: 'RPE 4,3',
-      description: 'Cómodamente duro (~ritmo sostenible 1 h)'
+      rpe: 'Esfuerzo 4–5/10',
+      description: 'Cómodamente duro: rápido sin llegar a jadear'
     },
     {
       id: '10km',
-      name: 'Ritmo 10 km',
+      name: 'Ritmo de 10 km',
       paceFormatted: `${formatPace(lt * 0.97)} /km`,
       minSecPerKm: Math.round(lt * 0.95),
       maxSecPerKm: Math.round(lt * 0.98),
-      rpe: 'RPE 4–5',
-      description: 'Ligeramente más rápido que el umbral'
+      rpe: 'Esfuerzo 5/10',
+      description: 'Ligeramente más rápido que tu ritmo umbral'
     },
     {
       id: 'VO2',
-      name: 'Intervalos VO₂ máx (3–5K)',
+      name: 'Series rápidas (VO₂ máx)',
       paceFormatted: `${formatPace(lt * 0.9)}–${formatPace(lt * 0.94)} /km`,
       minSecPerKm: Math.round(lt * 0.89),
       maxSecPerKm: Math.round(lt * 0.94),
-      rpe: 'RPE 6–7',
-      description: '91–94 % HRR; captación máxima de oxígeno'
+      rpe: 'Esfuerzo 6–7/10',
+      description: '91–94 % reserva cardiaca; potencia aeróbica máxima'
     }
   ];
 }
@@ -191,11 +191,12 @@ export interface ActivityAnalysis {
   paceFormatted: string;
   hrrPct: number | null;
   zoneId: 'E' | 'MP' | 'LT' | 'VO2' | 'AC';
+  zoneShortLabel: string;
   zoneName: string;
   zoneColor: string;
   sessionType: string;
   estimatedRpe: number;
-  trainingLoad: number; // internal (RPE) * external (minutes)
+  trainingLoad: number; // internal (esfuerzo) * external (minutes)
   estimatedKcal: number;
   cadenceSpm: number | null;
   physiologicalTarget: string;
@@ -240,37 +241,42 @@ export function analyzeActivity(activity: StravaActivity, profile: UserProfile):
 
   const zoneMeta: Record<
     ActivityAnalysis['zoneId'],
-    { name: string; color: string; rpe: number; target: string }
+    { shortLabel: string; name: string; color: string; rpe: number; target: string }
   > = {
     E: {
-      name: 'Ritmo Suave (E)',
-      color: '#10B981',
+      shortLabel: 'Suave',
+      name: 'Ritmo Suave (Base aeróbica)',
+      color: 'var(--color-zone-2)',
       rpe: 2,
-      target: 'Base aeróbica, densidad capilar, mitocondrias y oxidación de grasas (≤ 70 % HRR).'
+      target: 'Base aeróbica, densidad capilar y quema de grasas (≤ 70 % reserva cardiaca).'
     },
     MP: {
-      name: 'Moderado / Maratón (MP-HMP)',
-      color: '#38BDF8',
+      shortLabel: 'Moderado',
+      name: 'Ritmo Moderado / Maratón',
+      color: 'var(--color-zone-1)',
       rpe: 3.3,
-      target: 'Eficiencia aeróbica, economía de carrera y resistencia específica.'
+      target: 'Eficiencia al correr y resistencia aeróbica sostenida.'
     },
     LT: {
-      name: 'Umbral de Lactato (LT)',
-      color: '#F59E0B',
+      shortLabel: 'Umbral',
+      name: 'Ritmo Umbral (Tempo)',
+      color: 'var(--color-zone-3)',
       rpe: 4.5,
-      target: 'Elevar el umbral de lactato y mejorar el aclaramiento a ritmos sostenidos.'
+      target: 'Elevar el umbral para mantener ritmos más rápidos sin fatiga.'
     },
     VO2: {
-      name: 'Esfuerzo VO₂ máx',
-      color: '#FC4C02',
+      shortLabel: 'VO₂ máx',
+      name: 'Alta intensidad (VO₂ máx)',
+      color: 'var(--color-zone-4)',
       rpe: 6.5,
-      target: 'Aumentar volumen sistólico cardiaco y captación muscular de oxígeno (91–94 % HRR).'
+      target: 'Aumentar capacidad cardiaca y captación máxima de oxígeno (91–94 % reserva cardiaca).'
     },
     AC: {
-      name: 'Capacidad Anaeróbica (AC)',
-      color: '#EF4444',
+      shortLabel: 'Anaeróbico',
+      name: 'Esfuerzo Anaeróbico Máximo',
+      color: 'var(--color-zone-5)',
       rpe: 8.5,
-      target: 'Producción anaeróbica y tolerancia a altos niveles de lactato (95–100 % HRR).'
+      target: 'Velocidad máxima y tolerancia a esfuerzos cortos muy intensos (95–100 %).'
     }
   };
 
@@ -309,17 +315,17 @@ export function analyzeActivity(activity: StravaActivity, profile: UserProfile):
 
   if (hrrPct !== null && looksLikeEasyIntent && hrrPct > 70) {
     insights.push(
-      `Atención: marcaste ${hrrPct} % HRR. Según Science of Running, un rodaje suave o tirada larga base no debe superar el 70 % HRR para no comprometer la recuperación.`
+      `Atención: fuiste al ${hrrPct} % de tu reserva cardiaca. Un rodaje suave o tirada base no debe pasar del 70 % para recuperar bien.`
     );
   } else if (zoneId === 'E') {
     insights.push(
-      'Intensidad controlada en zona aeróbica suave (≤ 70 % HRR): construyes base sin acumular fatiga residual.'
+      'Intensidad controlada en zona aeróbica suave (≤ 70 % reserva cardiaca): construyes base sin acumular fatiga.'
     );
   }
 
   if (zoneId === 'LT' || zoneId === 'VO2' || zoneId === 'AC') {
     insights.push(
-      'Sesión clave intensa: programa al menos 1 día de recuperación (rodaje E o descanso) antes de tu siguiente sesión exigente.'
+      'Sesión clave intensa: deja al menos 1 día suave o de descanso antes del próximo entrenamiento exigente.'
     );
   }
 
@@ -327,19 +333,19 @@ export function analyzeActivity(activity: StravaActivity, profile: UserProfile):
     const postCho = Math.round(profile.weightKg * 1.5);
     const postPro = Math.round(profile.weightKg * 0.3);
     insights.push(
-      `Tirada > 90 min: recuerda pautar 30–60 g CHO/h durante la carrera y en las 2 h posteriores ~${postCho} g CHO + ${postPro} g proteína.`
+      `Tirada > 90 min: toma 30–60 g de carbohidratos/h durante la carrera y en las 2 h posteriores ~${postCho} g de carbohidratos + ${postPro} g de proteína.`
     );
   }
 
   if (cadenceSpm !== null && cadenceSpm < 164) {
     insights.push(
-      `Cadencia media de ${cadenceSpm} spm: si notas sobrecarga articular, trabaja pasos ligeramente más cortos y vivos en los drills.`
+      `Cadencia media de ${cadenceSpm} pasos/min: si notas sobrecarga articular, trabaja pasos algo más cortos y vivos en los ejercicios técnicos.`
     );
   }
 
   if (insights.length === 0) {
     insights.push(
-      `Carga de sesión estimada: ${trainingLoad} u.a. (RPE ${estimatedRpe} × ${movingTimeMin} min). Útil para controlar la regla del 10–15 % semanal.`
+      `Carga de sesión estimada: ${trainingLoad} pts (esfuerzo ${estimatedRpe}/10 × ${movingTimeMin} min). Sirve para vigilar que no subas más de un 10–15 % por semana.`
     );
   }
 
@@ -350,6 +356,7 @@ export function analyzeActivity(activity: StravaActivity, profile: UserProfile):
     paceFormatted: `${formatPace(paceSecPerKm)} /km`,
     hrrPct,
     zoneId,
+    zoneShortLabel: meta.shortLabel,
     zoneName: meta.name,
     zoneColor: meta.color,
     sessionType,
@@ -437,7 +444,7 @@ export function analyzeWeeklyLoad(
       progressionMessage = `Semana de descarga (${loadChangePct} % carga vs. semana previa) ideal para asimilar adaptaciones.`;
     }
   } else if (currentLoad > 0) {
-    progressionMessage = `Carga acumulada de ${currentLoad} u.a. en los últimos 7 días.`;
+    progressionMessage = `Carga acumulada de ${currentLoad} pts en los últimos 7 días.`;
   }
 
   return {

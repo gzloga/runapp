@@ -81,6 +81,8 @@ interface StrengthTabProps {
   dailyLog: DailyLog;
   dailyLogs: Record<string, DailyLog>;
   initialView?: 'routine' | 'strength' | 'injuries';
+  initialExerciseId?: string | null;
+  onClearInitialExercise?: () => void;
   onUpdateCheckin: (patch: Partial<DailyLog>) => void;
 }
 
@@ -89,8 +91,11 @@ export const StrengthTab: React.FC<StrengthTabProps> = ({
   dailyLog,
   dailyLogs,
   initialView,
+  initialExerciseId,
+  onClearInitialExercise,
   onUpdateCheckin
 }) => {
+  const uid = React.useId();
   const [subView, setSubView] = React.useState<'routine' | 'strength' | 'injuries'>(
     initialView || 'routine'
   );
@@ -103,6 +108,21 @@ export const StrengthTab: React.FC<StrengthTabProps> = ({
   const [selectedInjury, setSelectedInjury] = React.useState<InjuryItem | null>(null);
   const [imgIdx, setImgIdx] = React.useState(0);
 
+  React.useEffect(() => {
+    if (!selectedStrength && !selectedMobility && !selectedInjury) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        if (selectedInjury) setSelectedInjury(null);
+        else {
+          setSelectedStrength(null);
+          setSelectedMobility(null);
+        }
+      }
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [selectedStrength, selectedMobility, selectedInjury]);
+
   // Rest timer state (seconds)
   const [timerDuration, setTimerDuration] = React.useState(120);
   const [timerLeft, setTimerLeft] = React.useState(120);
@@ -111,6 +131,25 @@ export const StrengthTab: React.FC<StrengthTabProps> = ({
   React.useEffect(() => {
     if (initialView) setSubView(initialView);
   }, [initialView]);
+
+  React.useEffect(() => {
+    if (!initialExerciseId) return;
+    const f = FUERZA.find((x) => x.id === initialExerciseId);
+    if (f) {
+      setSubView('strength');
+      setImgIdx(0);
+      setSelectedStrength(f);
+      onClearInitialExercise?.();
+      return;
+    }
+    const m = MOVILIDAD.find((x) => x.id === initialExerciseId);
+    if (m) {
+      setSubView('routine');
+      setImgIdx(0);
+      setSelectedMobility(m);
+      onClearInitialExercise?.();
+    }
+  }, [initialExerciseId, onClearInitialExercise]);
 
   React.useEffect(() => {
     if (!timerRunning) return;
@@ -197,35 +236,35 @@ export const StrengthTab: React.FC<StrengthTabProps> = ({
   return (
     <div className="space-y-4">
       {/* Segmented Control */}
-      <div className="grid grid-cols-3 rounded-2xl bg-[#131A26] p-1 border border-white/5">
+      <div className="grid grid-cols-3 rounded-2xl bg-paper-2 p-1 border border-rule">
         <button
           type="button"
           onClick={() => setSubView('routine')}
-          className={`flex items-center justify-center gap-1 rounded-xl py-2 text-xs font-semibold transition-colors ${
-            subView === 'routine' ? 'bg-emerald-500 text-slate-950' : 'text-slate-300'
+          className={`flex items-center justify-center gap-1.5 rounded-xl py-2 text-xs font-semibold whitespace-nowrap transition-colors ${
+            subView === 'routine' ? 'bg-ok text-ok-ink' : 'text-ink-2 hover:text-ink'
           }`}
         >
-          <Sparkles className="w-3.5 h-3.5" />
+          <Sparkles className="w-3.5 h-3.5" aria-hidden="true" />
           Pre / Post
         </button>
         <button
           type="button"
           onClick={() => setSubView('strength')}
-          className={`flex items-center justify-center gap-1 rounded-xl py-2 text-xs font-semibold transition-colors ${
-            subView === 'strength' ? 'bg-[#FC4C02] text-white' : 'text-slate-300'
+          className={`flex items-center justify-center gap-1.5 rounded-xl py-2 text-xs font-semibold whitespace-nowrap transition-colors ${
+            subView === 'strength' ? 'bg-accent text-accent-ink' : 'text-ink-2 hover:text-ink'
           }`}
         >
-          <Dumbbell className="w-3.5 h-3.5" />
+          <Dumbbell className="w-3.5 h-3.5" aria-hidden="true" />
           Fuerza (18)
         </button>
         <button
           type="button"
           onClick={() => setSubView('injuries')}
-          className={`flex items-center justify-center gap-1 rounded-xl py-2 text-xs font-semibold transition-colors ${
-            subView === 'injuries' ? 'bg-amber-400 text-slate-950' : 'text-slate-300'
+          className={`flex items-center justify-center gap-1.5 rounded-xl py-2 text-xs font-semibold whitespace-nowrap transition-colors ${
+            subView === 'injuries' ? 'bg-warn text-warn-ink' : 'text-ink-2 hover:text-ink'
           }`}
         >
-          <HeartHandshake className="w-3.5 h-3.5" />
+          <HeartHandshake className="w-3.5 h-3.5" aria-hidden="true" />
           Lesiones (8)
         </button>
       </div>
@@ -233,34 +272,32 @@ export const StrengthTab: React.FC<StrengthTabProps> = ({
       {/* VIEW 1: PRE / POST RUN ROUTINE */}
       {subView === 'routine' && (
         <div className="space-y-4">
-          <div className="rounded-3xl bg-[#131A26] p-4 border border-white/5 space-y-2.5">
-            <div className="flex items-center justify-between">
-              <div>
-                <h2 className="text-sm font-bold text-white">Rutina Pre-carrera (9 ejercicios)</h2>
-                <p className="text-[11px] text-slate-400">
-                  3 estiramientos dinámicos + 6 drills técnicos (~10 min)
+          <section className="rounded-2xl bg-paper-2 p-4 border border-rule space-y-3">
+            <div className="flex items-center justify-between gap-2">
+              <div className="min-w-0">
+                <h2 className="text-sm font-bold text-ink">Rutina Pre-carrera (9 ejercicios)</h2>
+                <p className="text-[11px] text-muted mt-0.5">
+                  3 estiramientos dinámicos y 6 drills técnicos (~10 min)
                 </p>
               </div>
               <button
                 type="button"
                 onClick={() => onUpdateCheckin({ preRoutineDone: !dailyLog.preRoutineDone })}
-                className={`rounded-xl px-3 py-1.5 text-xs font-semibold ${
-                  dailyLog.preRoutineDone
-                    ? 'bg-emerald-500/20 text-emerald-300 border border-emerald-500/40'
-                    : 'bg-white/5 text-slate-300'
+                className={`rounded-xl px-3 py-1.5 text-xs font-semibold whitespace-nowrap shrink-0 transition-colors ${
+                  dailyLog.preRoutineDone ? 'bg-ok-soft text-ok' : 'bg-paper-3 text-ink-2 hover:text-ink'
                 }`}
               >
-                {dailyLog.preRoutineDone ? '✓ Completada' : 'Marcar hecha'}
+                {dailyLog.preRoutineDone ? 'Completada' : 'Marcar hecha'}
               </button>
             </div>
 
-            <div className="space-y-1.5 pt-1">
+            <div className="space-y-1.5 pt-2 border-t border-rule">
               {preExercises.map((ex) => {
                 const checked = checkedMobility.includes(ex.id);
                 return (
                   <div
                     key={ex.id}
-                    className="flex items-center justify-between gap-2 rounded-2xl bg-[#0B0F17] px-3 py-2.5 border border-white/5"
+                    className="flex items-center justify-between gap-2 rounded-xl bg-paper-3 px-3 py-2.5"
                   >
                     <button
                       type="button"
@@ -268,21 +305,22 @@ export const StrengthTab: React.FC<StrengthTabProps> = ({
                       className="flex items-center gap-2.5 min-w-0 text-left flex-1"
                     >
                       <CheckCircle2
-                        className={`w-4 h-4 shrink-0 ${
-                          checked ? 'text-emerald-400' : 'text-slate-600'
-                        }`}
+                        className={`w-4 h-4 shrink-0 ${checked ? 'text-ok' : 'text-muted'}`}
+                        aria-hidden="true"
                       />
                       <div className="min-w-0">
                         <p
                           className={`text-xs font-semibold truncate ${
-                            checked ? 'text-slate-400 line-through' : 'text-white'
+                            checked ? 'text-muted line-through' : 'text-ink'
                           }`}
                         >
                           {ex.name_es}
                         </p>
-                        <p className="text-[10px] text-slate-400">
-                          {ex.category === 'dynamic_stretch' ? 'Estiramiento dinámico' : 'Drill técnico'} ·{' '}
-                          {ex.dosage.reps || `${ex.dosage.duration_sec}s`}
+                        <p className="text-[11px] text-muted">
+                          {ex.category === 'dynamic_stretch'
+                            ? 'Estiramiento dinámico'
+                            : 'Drill técnico'}{' '}
+                          (<span className="num">{ex.dosage.reps || `${ex.dosage.duration_sec}s`}</span>)
                         </p>
                       </div>
                     </button>
@@ -292,44 +330,43 @@ export const StrengthTab: React.FC<StrengthTabProps> = ({
                         setImgIdx(0);
                         setSelectedMobility(ex);
                       }}
-                      className="text-[11px] font-semibold text-emerald-400 shrink-0 px-2 py-1"
+                      className="inline-flex items-center gap-0.5 text-xs font-semibold text-ok shrink-0 px-2 py-1 whitespace-nowrap"
                     >
-                      Ver →
+                      Ver
+                      <ChevronRight className="w-3.5 h-3.5" aria-hidden="true" />
                     </button>
                   </div>
                 );
               })}
             </div>
-          </div>
+          </section>
 
-          <div className="rounded-3xl bg-[#131A26] p-4 border border-white/5 space-y-2.5">
-            <div className="flex items-center justify-between">
-              <div>
-                <h2 className="text-sm font-bold text-white">Recuperación Post-carrera (3)</h2>
-                <p className="text-[11px] text-slate-400">
+          <section className="rounded-2xl bg-paper-2 p-4 border border-rule space-y-3">
+            <div className="flex items-center justify-between gap-2">
+              <div className="min-w-0">
+                <h2 className="text-sm font-bold text-ink">Recuperación Post-carrera (3)</h2>
+                <p className="text-[11px] text-muted mt-0.5">
                   Estiramientos suaves al terminar la sesión
                 </p>
               </div>
               <button
                 type="button"
                 onClick={() => onUpdateCheckin({ postRoutineDone: !dailyLog.postRoutineDone })}
-                className={`rounded-xl px-3 py-1.5 text-xs font-semibold ${
-                  dailyLog.postRoutineDone
-                    ? 'bg-emerald-500/20 text-emerald-300 border border-emerald-500/40'
-                    : 'bg-white/5 text-slate-300'
+                className={`rounded-xl px-3 py-1.5 text-xs font-semibold whitespace-nowrap shrink-0 transition-colors ${
+                  dailyLog.postRoutineDone ? 'bg-ok-soft text-ok' : 'bg-paper-3 text-ink-2 hover:text-ink'
                 }`}
               >
-                {dailyLog.postRoutineDone ? '✓ Completada' : 'Marcar hecha'}
+                {dailyLog.postRoutineDone ? 'Completada' : 'Marcar hecha'}
               </button>
             </div>
 
-            <div className="space-y-1.5 pt-1">
+            <div className="space-y-1.5 pt-2 border-t border-rule">
               {postExercises.map((ex) => {
                 const checked = checkedMobility.includes(ex.id);
                 return (
                   <div
                     key={ex.id}
-                    className="flex items-center justify-between gap-2 rounded-2xl bg-[#0B0F17] px-3 py-2.5 border border-white/5"
+                    className="flex items-center justify-between gap-2 rounded-xl bg-paper-3 px-3 py-2.5"
                   >
                     <button
                       type="button"
@@ -337,19 +374,18 @@ export const StrengthTab: React.FC<StrengthTabProps> = ({
                       className="flex items-center gap-2.5 min-w-0 text-left flex-1"
                     >
                       <CheckCircle2
-                        className={`w-4 h-4 shrink-0 ${
-                          checked ? 'text-emerald-400' : 'text-slate-600'
-                        }`}
+                        className={`w-4 h-4 shrink-0 ${checked ? 'text-ok' : 'text-muted'}`}
+                        aria-hidden="true"
                       />
                       <div className="min-w-0">
                         <p
                           className={`text-xs font-semibold truncate ${
-                            checked ? 'text-slate-400 line-through' : 'text-white'
+                            checked ? 'text-muted line-through' : 'text-ink'
                           }`}
                         >
                           {ex.name_es}
                         </p>
-                        <p className="text-[10px] text-slate-400">
+                        <p className="num text-[11px] text-muted">
                           {ex.dosage.sets} × {ex.dosage.reps || `${ex.dosage.duration_sec}s`}
                         </p>
                       </div>
@@ -360,51 +396,55 @@ export const StrengthTab: React.FC<StrengthTabProps> = ({
                         setImgIdx(0);
                         setSelectedMobility(ex);
                       }}
-                      className="text-[11px] font-semibold text-emerald-400 shrink-0 px-2 py-1"
+                      className="inline-flex items-center gap-0.5 text-xs font-semibold text-ok shrink-0 px-2 py-1 whitespace-nowrap"
                     >
-                      Ver →
+                      Ver
+                      <ChevronRight className="w-3.5 h-3.5" aria-hidden="true" />
                     </button>
                   </div>
                 );
               })}
             </div>
-          </div>
+          </section>
         </div>
       )}
 
       {/* VIEW 2: STRENGTH (18 EXERCISES + REST TIMER) */}
       {subView === 'strength' && (
         <div className="space-y-4">
-          <div className="rounded-3xl bg-[#131A26] p-4 border border-white/5 space-y-3">
-            <div className="flex items-center justify-between">
-              <div>
-                <h2 className="text-sm font-bold text-white">Fuerza para corredores</h2>
-                <p className="text-[11px] text-slate-400">
-                  Últimos 7 días: <strong className="text-white">{strengthSessionsLast7Days}/2</strong>{' '}
-                  sesiones (mín. 6 sem. para adaptaciones)
+          <section className="rounded-2xl bg-paper-2 p-4 border border-rule space-y-3">
+            <div className="flex items-center justify-between gap-2">
+              <div className="min-w-0">
+                <h2 className="text-sm font-bold text-ink">Fuerza para corredores</h2>
+                <p className="text-[11px] text-muted mt-0.5">
+                  Últimos 7 días:{' '}
+                  <strong className="num text-ink">{strengthSessionsLast7Days}/2</strong> sesiones
+                  (mín. 6 sem. para adaptaciones)
                 </p>
               </div>
               <button
                 type="button"
                 onClick={() => onUpdateCheckin({ strengthDone: !dailyLog.strengthDone })}
-                className={`rounded-xl px-3 py-1.5 text-xs font-bold ${
+                className={`rounded-xl px-3 py-1.5 text-xs font-bold whitespace-nowrap shrink-0 transition-colors ${
                   dailyLog.strengthDone
-                    ? 'bg-emerald-500 text-slate-950'
-                    : 'bg-[#FC4C02] text-white'
+                    ? 'bg-ok text-ok-ink'
+                    : 'bg-accent text-accent-ink hover:bg-accent-hover'
                 }`}
               >
-                {dailyLog.strengthDone ? '✓ Hoy hecha' : 'Registrar hoy'}
+                {dailyLog.strengthDone ? 'Hoy hecha' : 'Registrar hoy'}
               </button>
             </div>
 
             {/* Built-in Rest Timer (2-3 min per planificacion_fuerza.json) */}
-            <div className="rounded-2xl bg-[#0B0F17] p-3 border border-white/5 flex items-center justify-between gap-2">
-              <div className="flex items-center gap-2">
-                <Timer className="w-4 h-4 text-[#FC4C02]" />
-                <div>
-                  <p className="text-xs font-bold text-white">{formatClock(timerLeft)}</p>
-                  <p className="text-[10px] text-slate-400">Descanso recomendado (2–3 min)</p>
+            <div className="rounded-xl bg-paper-3 p-3 space-y-2.5">
+              <div className="flex items-center justify-between gap-2">
+                <div className="flex items-center gap-2 min-w-0">
+                  <Timer className="w-4 h-4 text-accent shrink-0" aria-hidden="true" />
+                  <span className="text-xs text-muted">Descanso recomendado (2 a 3 min)</span>
                 </div>
+                <p className="num text-base font-bold text-ink shrink-0">
+                  {formatClock(timerLeft)}
+                </p>
               </div>
               <div className="flex items-center gap-1.5">
                 {[120, 150, 180].map((sec) => (
@@ -416,8 +456,10 @@ export const StrengthTab: React.FC<StrengthTabProps> = ({
                       setTimerDuration(sec);
                       setTimerLeft(sec);
                     }}
-                    className={`rounded-lg px-2 py-1 text-[10px] font-semibold ${
-                      timerDuration === sec ? 'bg-white/15 text-white' : 'bg-white/5 text-slate-400'
+                    className={`num flex-1 min-h-9 rounded-lg px-2 py-1.5 text-xs font-semibold whitespace-nowrap transition-colors ${
+                      timerDuration === sec
+                        ? 'bg-paper-2 text-ink border border-rule-strong'
+                        : 'bg-paper-2 text-muted hover:text-ink'
                     }`}
                   >
                     {sec / 60}m
@@ -426,10 +468,14 @@ export const StrengthTab: React.FC<StrengthTabProps> = ({
                 <button
                   type="button"
                   onClick={() => setTimerRunning((r) => !r)}
-                  className="rounded-xl bg-[#FC4C02] p-2 text-white"
+                  className="min-h-9 min-w-9 flex items-center justify-center rounded-xl bg-accent px-2.5 text-accent-ink hover:bg-accent-hover transition-colors"
                   aria-label="Iniciar o pausar temporizador"
                 >
-                  {timerRunning ? <Pause className="w-3.5 h-3.5" /> : <Play className="w-3.5 h-3.5" />}
+                  {timerRunning ? (
+                    <Pause className="w-4 h-4" aria-hidden="true" />
+                  ) : (
+                    <Play className="w-4 h-4" aria-hidden="true" />
+                  )}
                 </button>
                 <button
                   type="button"
@@ -437,14 +483,14 @@ export const StrengthTab: React.FC<StrengthTabProps> = ({
                     setTimerRunning(false);
                     setTimerLeft(timerDuration);
                   }}
-                  className="rounded-xl bg-white/10 p-2 text-slate-200"
+                  className="min-h-9 min-w-9 flex items-center justify-center rounded-xl bg-paper-2 px-2.5 text-ink-2 hover:text-ink transition-colors"
                   aria-label="Reiniciar temporizador"
                 >
-                  <RotateCcw className="w-3.5 h-3.5" />
+                  <RotateCcw className="w-4 h-4" aria-hidden="true" />
                 </button>
               </div>
             </div>
-          </div>
+          </section>
 
           {/* Group Filter Pills */}
           <div className="flex gap-1.5 overflow-x-auto pb-1">
@@ -460,10 +506,10 @@ export const StrengthTab: React.FC<StrengthTabProps> = ({
                 key={g.id}
                 type="button"
                 onClick={() => setGroupFilter(g.id)}
-                className={`shrink-0 rounded-full px-3 py-1.5 text-xs font-semibold ${
+                className={`shrink-0 rounded-full px-3 py-1.5 text-xs font-semibold whitespace-nowrap transition-colors ${
                   groupFilter === g.id
-                    ? 'bg-[#FC4C02] text-white'
-                    : 'bg-[#131A26] text-slate-300 border border-white/5'
+                    ? 'bg-accent text-accent-ink'
+                    : 'bg-paper-2 text-ink-2 border border-rule hover:text-ink'
                 }`}
               >
                 {g.label}
@@ -473,34 +519,41 @@ export const StrengthTab: React.FC<StrengthTabProps> = ({
 
           {/* Exercise List */}
           <div className="space-y-2">
-            {filteredStrength.map((ex) => (
-              <button
+            {filteredStrength.map((ex, idx) => (
+              <article
                 key={ex.id}
-                type="button"
-                onClick={() => {
-                  setImgIdx(0);
-                  setSelectedStrength(ex);
-                }}
-                className="w-full text-left rounded-2xl bg-[#131A26] p-3 border border-white/5 hover:border-[#FC4C02]/40 flex items-center gap-3"
+                className="rounded-2xl bg-paper-2 p-3 border border-rule flex items-center gap-3"
               >
                 {ex.images[0] && (
                   <img
                     src={toPublicImg(ex.images[0])}
                     alt={ex.name_es}
-                    loading="lazy"
-                    className="w-14 h-14 rounded-xl object-cover bg-white shrink-0"
+                    loading={idx === 0 ? 'eager' : 'lazy'}
+                    fetchPriority={idx === 0 ? 'high' : undefined}
+                    className="w-14 h-14 rounded-xl object-cover bg-illustration shrink-0"
                   />
                 )}
                 <div className="min-w-0 flex-1">
-                  <p className="text-sm font-semibold text-white truncate">{ex.name_es}</p>
-                  <p className="text-[11px] text-slate-400">
-                    {ex.dosage.sets} series · {ex.dosage.reps} reps
+                  <p className="text-sm font-semibold text-ink truncate">{ex.name_es}</p>
+                  <p className="text-[11px] text-muted">
+                    <span className="num">{ex.dosage.sets}</span> series,{' '}
+                    <span className="num">{ex.dosage.reps}</span> reps
                   </p>
-                  <p className="text-[10px] text-emerald-300 truncate mt-0.5">
+                  <p className="text-[11px] text-ok truncate mt-0.5">
                     {ex.muscles.slice(0, 3).join(', ')}
                   </p>
                 </div>
-              </button>
+                <button
+                  type="button"
+                  onClick={() => {
+                    setImgIdx(0);
+                    setSelectedStrength(ex);
+                  }}
+                  className="shrink-0 rounded-lg bg-paper-3 px-2.5 py-1.5 text-xs font-semibold text-accent whitespace-nowrap hover:text-accent-hover transition-colors"
+                >
+                  Ver
+                </button>
+              </article>
             ))}
           </div>
         </div>
@@ -509,21 +562,17 @@ export const StrengthTab: React.FC<StrengthTabProps> = ({
       {/* VIEW 3: PAIN CHECK-IN & INJURIES */}
       {subView === 'injuries' && (
         <div className="space-y-4">
-          <div className="rounded-3xl bg-[#131A26] p-4 border border-white/5 space-y-3">
-            <h2 className="text-sm font-bold text-white flex items-center gap-2">
-              <ShieldAlert className="w-4 h-4 text-amber-400" />
-              Check-in Dolor y Fatiga hoy
+          <section className="rounded-2xl bg-paper-2 p-4 border border-rule space-y-3">
+            <h2 className="text-sm font-bold text-ink flex items-center gap-2">
+              <ShieldAlert className="w-4 h-4 text-warn shrink-0" aria-hidden="true" />
+              Check-in dolor y fatiga hoy
             </h2>
 
-            <div className="space-y-2 text-xs">
+            <div className="space-y-2.5 text-xs">
               <div>
                 <div className="flex justify-between mb-1">
-                  <span className="text-slate-300">Nivel de dolor (umbral alerta &gt; 3/10)</span>
-                  <span
-                    className={`font-bold ${
-                      painScore > 3 ? 'text-red-400' : 'text-emerald-400'
-                    }`}
-                  >
+                  <span className="text-ink-2">Nivel de dolor (umbral alerta &gt; 3/10)</span>
+                  <span className={`num font-bold ${painScore > 3 ? 'text-danger' : 'text-ok'}`}>
                     {painScore}/10
                   </span>
                 </div>
@@ -533,14 +582,15 @@ export const StrengthTab: React.FC<StrengthTabProps> = ({
                   max="10"
                   value={painScore}
                   onChange={(e) => onUpdateCheckin({ painScore: Number(e.target.value) })}
-                  className="w-full accent-amber-400"
+                  aria-label="Nivel de dolor"
+                  className="w-full accent-warn"
                 />
               </div>
 
               <div>
                 <div className="flex justify-between mb-1">
-                  <span className="text-slate-300">Fatiga acumulada</span>
-                  <span className="font-bold text-sky-300">{fatigueScore}/10</span>
+                  <span className="text-ink-2">Fatiga acumulada</span>
+                  <span className="num font-bold text-info">{fatigueScore}/10</span>
                 </div>
                 <input
                   type="range"
@@ -548,12 +598,13 @@ export const StrengthTab: React.FC<StrengthTabProps> = ({
                   max="10"
                   value={fatigueScore}
                   onChange={(e) => onUpdateCheckin({ fatigueScore: Number(e.target.value) })}
-                  className="w-full accent-sky-400"
+                  aria-label="Fatiga acumulada"
+                  className="w-full accent-info"
                 />
               </div>
 
               <div>
-                <span className="block text-slate-400 mb-1.5">Zona de molestia (opcional)</span>
+                <span className="block text-muted mb-1.5">Zona de molestia (opcional)</span>
                 <div className="flex flex-wrap gap-1.5">
                   {painAreas.map((area) => (
                     <button
@@ -562,10 +613,10 @@ export const StrengthTab: React.FC<StrengthTabProps> = ({
                       onClick={() =>
                         onUpdateCheckin({ painArea: painArea === area ? '' : area })
                       }
-                      className={`rounded-full px-2.5 py-1 text-[11px] capitalize ${
+                      className={`rounded-full px-2.5 py-1 text-[11px] capitalize whitespace-nowrap transition-colors ${
                         painArea === area
-                          ? 'bg-amber-400 text-slate-950 font-bold'
-                          : 'bg-[#0B0F17] text-slate-300 border border-white/10'
+                          ? 'bg-warn text-warn-ink font-bold'
+                          : 'bg-paper-3 text-ink-2 hover:text-ink'
                       }`}
                     >
                       {area}
@@ -576,8 +627,8 @@ export const StrengthTab: React.FC<StrengthTabProps> = ({
             </div>
 
             {painScore > 3 && (
-              <div className="flex items-start gap-2 rounded-2xl bg-red-500/15 border border-red-500/30 p-3 text-xs text-red-200">
-                <AlertTriangle className="w-4 h-4 shrink-0 mt-0.5 text-red-400" />
+              <div className="flex items-start gap-2 rounded-xl bg-danger-soft border border-danger/35 p-3 text-xs text-danger">
+                <AlertTriangle className="w-4 h-4 shrink-0 mt-0.5" aria-hidden="true" />
                 <span>
                   <strong>Dolor superior a 3/10:</strong> según <em>Science of Running</em>,
                   detén los ejercicios o la carrera que disparen el dolor, reduce la carga y
@@ -585,58 +636,64 @@ export const StrengthTab: React.FC<StrengthTabProps> = ({
                 </span>
               </div>
             )}
-          </div>
+          </section>
 
-          <div className="space-y-2">
-            <h3 className="text-xs font-semibold uppercase tracking-wider text-slate-400 px-1">
+          <section className="space-y-2">
+            <h3 className="text-xs font-semibold text-muted px-1">
               Guía de lesiones frecuentes (8)
             </h3>
-            {matchingInjuries.map((inj) => {
+            {matchingInjuries.map((inj, idx) => {
               const highlighted =
                 painArea && inj.body_area.toLowerCase().includes(painArea.toLowerCase());
               return (
-                <button
+                <article
                   key={inj.id}
-                  type="button"
-                  onClick={() => setSelectedInjury(inj)}
-                  className={`w-full text-left rounded-2xl bg-[#131A26] p-3 border flex items-center gap-3 ${
-                    highlighted ? 'border-amber-400/60' : 'border-white/5'
+                  className={`rounded-2xl bg-paper-2 p-3 border flex items-center gap-3 ${
+                    highlighted ? 'border-warn' : 'border-rule'
                   }`}
                 >
                   {inj.images[0] && (
                     <img
                       src={toPublicImg(inj.images[0])}
                       alt={inj.name_es}
-                      loading="lazy"
-                      className="w-14 h-14 rounded-xl object-cover bg-white shrink-0"
+                      loading={idx === 0 ? 'eager' : 'lazy'}
+                      className="w-14 h-14 rounded-xl object-cover bg-illustration shrink-0"
                     />
                   )}
                   <div className="min-w-0 flex-1">
                     <div className="flex items-center justify-between gap-2">
-                      <p className="text-sm font-semibold text-white truncate">{inj.name_es}</p>
-                      <span className="text-[10px] uppercase px-2 py-0.5 rounded-full bg-white/5 text-slate-300 shrink-0">
+                      <p className="text-sm font-semibold text-ink truncate">{inj.name_es}</p>
+                      <span className="text-[11px] px-2 py-0.5 rounded-full bg-paper-3 text-ink-2 shrink-0 whitespace-nowrap">
                         {inj.body_area}
                       </span>
                     </div>
-                    <p className="text-[11px] text-slate-400 line-clamp-2 mt-0.5">
-                      {inj.description}
-                    </p>
+                    <p className="text-[11px] text-muted line-clamp-2 mt-0.5">{inj.description}</p>
                   </div>
-                </button>
+                  <button
+                    type="button"
+                    onClick={() => setSelectedInjury(inj)}
+                    className="shrink-0 rounded-lg bg-paper-3 px-2.5 py-1.5 text-xs font-semibold text-warn whitespace-nowrap"
+                  >
+                    Ver
+                  </button>
+                </article>
               );
             })}
-          </div>
+          </section>
         </div>
       )}
 
       {/* DETAIL SHEET: STRENGTH OR MOBILITY EXERCISE */}
       {(selectedStrength || selectedMobility) && (
         <div
-          className="fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-end justify-center"
+          className="fixed inset-0 z-50 bg-scrim flex items-end justify-center"
           onClick={() => {
             setSelectedStrength(null);
             setSelectedMobility(null);
           }}
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby={`${uid}-ex-title`}
         >
           {(() => {
             const item = selectedStrength || selectedMobility!;
@@ -645,13 +702,15 @@ export const StrengthTab: React.FC<StrengthTabProps> = ({
             return (
               <div
                 onClick={(e) => e.stopPropagation()}
-                className="w-full max-w-md rounded-t-3xl bg-[#131A26] border-t border-white/10 p-5 space-y-3.5 max-h-[88vh] overflow-y-auto safe-bottom"
+                className="w-full max-w-md rounded-t-3xl bg-paper-2 border-t border-rule-strong p-5 space-y-3.5 max-h-[88vh] overflow-y-auto safe-bottom"
               >
                 <div className="flex items-start justify-between gap-2">
                   <div>
-                    <h3 className="text-lg font-bold text-white">{item.name_es}</h3>
-                    <p className="text-xs text-emerald-300">
-                      {item.muscles.slice(0, 4).join(' · ')}
+                    <h3 id={`${uid}-ex-title`} className="text-lg font-bold text-ink">
+                      {item.name_es}
+                    </h3>
+                    <p className="text-xs text-ok mt-0.5">
+                      {item.muscles.slice(0, 4).join(', ')}
                     </p>
                   </div>
                   <button
@@ -660,14 +719,15 @@ export const StrengthTab: React.FC<StrengthTabProps> = ({
                       setSelectedStrength(null);
                       setSelectedMobility(null);
                     }}
-                    className="p-2 rounded-full bg-white/5 text-slate-300"
+                    aria-label="Cerrar ejercicio"
+                    className="p-2 rounded-full bg-paper-3 text-ink-2 hover:text-ink shrink-0"
                   >
-                    <X className="w-4 h-4" />
+                    <X className="w-4 h-4" aria-hidden="true" />
                   </button>
                 </div>
 
                 {currentImg && (
-                  <div className="relative rounded-2xl bg-white overflow-hidden">
+                  <div className="relative rounded-2xl bg-illustration overflow-hidden">
                     <img
                       src={toPublicImg(currentImg)}
                       alt={item.name_es}
@@ -680,62 +740,68 @@ export const StrengthTab: React.FC<StrengthTabProps> = ({
                           onClick={() =>
                             setImgIdx((i) => (i - 1 + images.length) % images.length)
                           }
-                          className="rounded-full bg-slate-900/80 p-1.5 text-white"
+                          aria-label="Imagen anterior"
+                          className="rounded-full bg-paper-2 p-1.5 text-ink"
                         >
-                          <ChevronLeft className="w-4 h-4" />
+                          <ChevronLeft className="w-4 h-4" aria-hidden="true" />
                         </button>
-                        <span className="rounded-full bg-slate-900/80 px-2.5 py-0.5 text-[10px] text-white">
-                          Paso {imgIdx + 1}/{images.length}
+                        <span className="rounded-full bg-paper-2 px-2.5 py-0.5 text-[11px] font-semibold text-ink">
+                          Paso{' '}
+                          <span className="num">
+                            {imgIdx + 1}/{images.length}
+                          </span>
                         </span>
                         <button
                           type="button"
                           onClick={() => setImgIdx((i) => (i + 1) % images.length)}
-                          className="rounded-full bg-slate-900/80 p-1.5 text-white"
+                          aria-label="Imagen siguiente"
+                          className="rounded-full bg-paper-2 p-1.5 text-ink"
                         >
-                          <ChevronRight className="w-4 h-4" />
+                          <ChevronRight className="w-4 h-4" aria-hidden="true" />
                         </button>
                       </div>
                     )}
                   </div>
                 )}
 
-                <div className="rounded-2xl bg-[#0B0F17] p-3 text-xs space-y-1">
-                  <p className="font-semibold text-[#FC4C02]">
-                    Dosificación: {item.dosage.sets} series ×{' '}
-                    {item.dosage.reps || `${(item as MobilityExercise).dosage.duration_sec} s`}
-                    {'rest_sec' in item.dosage && item.dosage.rest_sec
-                      ? ` · Descanso ${item.dosage.rest_sec} s`
-                      : ''}
+                <div className="rounded-xl bg-paper-3 p-3 text-xs space-y-1">
+                  <p className="font-semibold text-accent">
+                    Dosificación:{' '}
+                    <span className="num">
+                      {item.dosage.sets} series ×{' '}
+                      {item.dosage.reps || `${(item as MobilityExercise).dosage.duration_sec} s`}
+                      {'rest_sec' in item.dosage && item.dosage.rest_sec
+                        ? ` (descanso ${item.dosage.rest_sec} s)`
+                        : ''}
+                    </span>
                   </p>
-                  {item.dosage.notes && <p className="text-slate-400">{item.dosage.notes}</p>}
+                  {item.dosage.notes && <p className="text-muted">{item.dosage.notes}</p>}
                 </div>
 
                 <div className="space-y-1.5">
-                  <p className="text-xs font-semibold uppercase tracking-wider text-slate-400">
-                    Ejecución paso a paso
-                  </p>
+                  <p className="text-xs font-semibold text-muted">Ejecución paso a paso</p>
                   {item.steps.map((st, idx) => (
-                    <p key={idx} className="text-xs text-slate-200 leading-relaxed">
-                      <span className="text-[#FC4C02] font-bold">{idx + 1}. </span>
+                    <p key={idx} className="text-xs text-ink-2 leading-relaxed">
+                      <span className="num text-accent font-bold">{idx + 1}. </span>
                       {st}
                     </p>
                   ))}
                 </div>
 
                 {selectedStrength && selectedStrength.common_mistakes.length > 0 && (
-                  <div className="rounded-2xl bg-amber-500/10 border border-amber-500/20 p-3 space-y-1">
-                    <p className="text-xs font-semibold text-amber-300">Errores frecuentes</p>
+                  <div className="rounded-xl bg-warn-soft p-3 space-y-1">
+                    <p className="text-xs font-semibold text-warn">Errores frecuentes</p>
                     {selectedStrength.common_mistakes.map((m, i) => (
-                      <p key={i} className="text-xs text-amber-100">
-                        • {m}
+                      <p key={i} className="text-xs text-ink-2">
+                        {m}
                       </p>
                     ))}
                   </div>
                 )}
 
                 {selectedStrength && selectedStrength.progression_notes && (
-                  <p className="text-xs text-slate-400">
-                    <strong className="text-slate-200">Progresión:</strong>{' '}
+                  <p className="text-xs text-muted">
+                    <strong className="text-ink-2">Progresión:</strong>{' '}
                     {selectedStrength.progression_notes}
                   </p>
                 )}
@@ -748,31 +814,37 @@ export const StrengthTab: React.FC<StrengthTabProps> = ({
       {/* DETAIL SHEET: INJURY */}
       {selectedInjury && (
         <div
-          className="fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-end justify-center"
+          className="fixed inset-0 z-50 bg-scrim flex items-end justify-center"
           onClick={() => setSelectedInjury(null)}
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby={`${uid}-inj-title`}
         >
           <div
             onClick={(e) => e.stopPropagation()}
-            className="w-full max-w-md rounded-t-3xl bg-[#131A26] border-t border-white/10 p-5 space-y-3.5 max-h-[88vh] overflow-y-auto safe-bottom"
+            className="w-full max-w-md rounded-t-3xl bg-paper-2 border-t border-rule-strong p-5 space-y-3.5 max-h-[88vh] overflow-y-auto safe-bottom"
           >
             <div className="flex items-start justify-between gap-2">
-              <div>
-                <span className="text-[10px] uppercase px-2 py-0.5 rounded-full bg-amber-400/20 text-amber-300 font-semibold">
-                  {selectedInjury.body_area}
+              <div className="min-w-0">
+                <h3 id={`${uid}-inj-title`} className="text-lg font-bold text-ink">
+                  {selectedInjury.name_es}
+                </h3>
+                <span className="inline-block mt-1 text-[11px] px-2.5 py-0.5 rounded-full bg-warn-soft text-warn font-semibold">
+                  Zona: {selectedInjury.body_area}
                 </span>
-                <h3 className="text-lg font-bold text-white mt-1">{selectedInjury.name_es}</h3>
               </div>
               <button
                 type="button"
                 onClick={() => setSelectedInjury(null)}
-                className="p-2 rounded-full bg-white/5 text-slate-300"
+                aria-label="Cerrar lesión"
+                className="p-2 rounded-full bg-paper-3 text-ink-2 hover:text-ink shrink-0"
               >
-                <X className="w-4 h-4" />
+                <X className="w-4 h-4" aria-hidden="true" />
               </button>
             </div>
 
             {selectedInjury.images[0] && (
-              <div className="rounded-2xl bg-white overflow-hidden">
+              <div className="rounded-2xl bg-illustration overflow-hidden">
                 <img
                   src={toPublicImg(selectedInjury.images[0])}
                   alt={selectedInjury.name_es}
@@ -781,45 +853,45 @@ export const StrengthTab: React.FC<StrengthTabProps> = ({
               </div>
             )}
 
-            <p className="text-xs text-slate-300 leading-relaxed">{selectedInjury.description}</p>
+            <p className="text-xs text-ink-2 leading-relaxed">{selectedInjury.description}</p>
 
-            <div className="rounded-2xl bg-[#0B0F17] p-3 space-y-1">
-              <p className="text-xs font-semibold text-white">Síntomas clave</p>
-              {selectedInjury.symptoms.map((s, i) => (
-                <p key={i} className="text-xs text-slate-400">
-                  • {s}
-                </p>
-              ))}
+            <div className="rounded-xl bg-paper-3 p-3 space-y-1">
+              <p className="text-xs font-semibold text-ink">Síntomas clave</p>
+              <ul className="space-y-1 text-xs text-muted list-disc pl-4">
+                {selectedInjury.symptoms.map((s, i) => (
+                  <li key={i}>{s}</li>
+                ))}
+              </ul>
             </div>
 
-            <div className="rounded-2xl bg-[#0B0F17] p-3 space-y-1">
-              <p className="text-xs font-semibold text-emerald-300">Tratamiento y vuelta a correr</p>
-              {selectedInjury.treatment.slice(0, 3).map((t, i) => (
-                <p key={i} className="text-xs text-slate-300">
-                  • {t}
-                </p>
-              ))}
-              {selectedInjury.return_to_run.slice(0, 2).map((r, i) => (
-                <p key={i} className="text-xs text-emerald-200">
-                  → {r}
-                </p>
-              ))}
+            <div className="rounded-xl bg-paper-3 p-3 space-y-1.5">
+              <p className="text-xs font-semibold text-ok">Tratamiento y vuelta a correr</p>
+              <ul className="space-y-1 text-xs text-ink-2 list-disc pl-4">
+                {selectedInjury.treatment.slice(0, 3).map((t, i) => (
+                  <li key={i}>{t}</li>
+                ))}
+                {selectedInjury.return_to_run.slice(0, 2).map((r, i) => (
+                  <li key={`r-${i}`} className="text-ok">
+                    {r}
+                  </li>
+                ))}
+              </ul>
             </div>
 
             {selectedInjury.red_flags.length > 0 && (
-              <div className="rounded-2xl bg-red-500/15 border border-red-500/30 p-3 space-y-1">
-                <p className="text-xs font-semibold text-red-300">Señales de alarma médica</p>
-                {selectedInjury.red_flags.map((rf, i) => (
-                  <p key={i} className="text-xs text-red-200">
-                    • {rf}
-                  </p>
-                ))}
+              <div className="rounded-xl bg-danger-soft border border-danger/35 p-3 space-y-1">
+                <p className="text-xs font-semibold text-danger">Señales de alarma médica</p>
+                <ul className="space-y-1 text-xs text-ink-2 list-disc pl-4">
+                  {selectedInjury.red_flags.map((rf, i) => (
+                    <li key={i}>{rf}</li>
+                  ))}
+                </ul>
               </div>
             )}
 
             {selectedInjury.recommended_exercises.length > 0 && (
               <div className="space-y-1.5">
-                <p className="text-xs font-semibold text-slate-300">
+                <p className="text-xs font-semibold text-ink-2">
                   Ejercicios recomendados (toca para abrir):
                 </p>
                 <div className="flex flex-wrap gap-1.5">
@@ -833,7 +905,7 @@ export const StrengthTab: React.FC<StrengthTabProps> = ({
                         key={exId}
                         type="button"
                         onClick={() => openExerciseById(exId)}
-                        className="rounded-xl bg-[#FC4C02]/20 border border-[#FC4C02]/40 px-3 py-1.5 text-xs font-semibold text-[#FC4C02]"
+                        className="rounded-xl bg-accent-soft px-3 py-1.5 text-xs font-semibold text-accent whitespace-nowrap"
                       >
                         {exName}
                       </button>

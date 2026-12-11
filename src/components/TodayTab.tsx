@@ -6,6 +6,7 @@ import {
   ChevronLeft,
   ChevronRight,
   Droplets,
+  Dumbbell,
   Flame,
   Minus,
   Plus,
@@ -20,7 +21,7 @@ import {
   getHydrationStatus,
   sumDailyMeals
 } from '../lib/nutrition';
-import { formatWorkoutWithPaces, getScheduledWorkoutForDate } from '../lib/plans';
+import { getAdaptiveDayPlan } from '../lib/adaptivePlan';
 import { analyzeActivity, analyzeWeeklyLoad, formatDuration } from '../lib/running';
 
 interface TodayTabProps {
@@ -40,6 +41,7 @@ interface TodayTabProps {
   onNavigateTab: (tab: 'running' | 'nutrition' | 'strength' | 'profile') => void;
   onOpenInjuries: () => void;
   onOpenRoutine: () => void;
+  onOpenExercise: (exerciseId: string) => void;
 }
 
 function shiftDate(dateStr: string, days: number): string {
@@ -74,7 +76,8 @@ export const TodayTab: React.FC<TodayTabProps> = ({
   onInspectActivity,
   onNavigateTab,
   onOpenInjuries,
-  onOpenRoutine
+  onOpenRoutine,
+  onOpenExercise
 }) => {
   const [weightDraft, setWeightDraft] = React.useState(
     dailyLog.weightKg ? String(dailyLog.weightKg) : String(profile.weightKg)
@@ -94,29 +97,34 @@ export const TodayTab: React.FC<TodayTabProps> = ({
     [dayActivities, profile]
   );
 
-  const scheduled = React.useMemo(
-    () => getScheduledWorkoutForDate(activePlan, selectedDate),
-    [activePlan, selectedDate]
+  const adaptiveToday = React.useMemo(
+    () => getAdaptiveDayPlan(activePlan, selectedDate, profile, activities, dailyLog.painArea),
+    [activePlan, selectedDate, profile, activities, dailyLog.painArea]
   );
 
-  const dayType: 'training' | 'long_run' | 'rest' = scheduled?.isLongRun
-    ? 'long_run'
-    : scheduled?.isTrainingDay || dayActivities.length > 0
-      ? 'training'
-      : 'rest';
+  const dayType: 'training' | 'long_run' | 'rest' =
+    adaptiveToday?.day.role === 'long_run'
+      ? 'long_run'
+      : adaptiveToday?.day.role === 'key_run' ||
+          adaptiveToday?.day.role === 'extra_easy' ||
+          dayActivities.length > 0
+        ? 'training'
+        : 'rest';
 
   const targets = React.useMemo(
-    () => calculateCycledTargets(profile, dayType, 3, stravaDayKcal),
-    [profile, dayType, stravaDayKcal]
+    () =>
+      calculateCycledTargets(
+        profile,
+        dayType,
+        activePlan?.daysPerWeek || 3,
+        stravaDayKcal
+      ),
+    [profile, dayType, activePlan?.daysPerWeek, stravaDayKcal]
   );
 
   const consumed = React.useMemo(() => sumDailyMeals(dailyLog), [dailyLog]);
   const remaining = targets.targetKcal - consumed.kcal;
   const pct = Math.min(100, Math.round((consumed.kcal / Math.max(1, targets.targetKcal)) * 100));
-
-  const ringRadius = 54;
-  const ringCircumference = 2 * Math.PI * ringRadius;
-  const ringOffset = ringCircumference * (1 - pct / 100);
   const overBudget = remaining < 0;
 
   const hydration = getHydrationStatus(
@@ -148,22 +156,22 @@ export const TodayTab: React.FC<TodayTabProps> = ({
       label: 'Proteína',
       val: consumed.protein,
       target: targets.proteinG,
-      color: 'bg-emerald-400',
-      text: 'text-emerald-400'
+      color: 'bg-ok',
+      text: 'text-ok'
     },
     {
       label: 'Carbos',
       val: consumed.carbs,
       target: targets.carbsG,
-      color: 'bg-amber-400',
-      text: 'text-amber-400'
+      color: 'bg-warn',
+      text: 'text-warn'
     },
     {
       label: 'Grasas',
       val: consumed.fat,
       target: targets.fatG,
-      color: 'bg-sky-400',
-      text: 'text-sky-400'
+      color: 'bg-info',
+      text: 'text-info'
     }
   ];
 
@@ -177,124 +185,225 @@ export const TodayTab: React.FC<TodayTabProps> = ({
   return (
     <div className="space-y-4">
       {/* Date Navigator */}
-      <div className="flex items-center justify-between rounded-2xl bg-[#131A26] px-3 py-2 border border-white/5">
+      <div className="flex items-center justify-between rounded-2xl bg-paper-2 px-3 py-2 border border-rule">
         <button
           type="button"
           onClick={() => onChangeDate(shiftDate(selectedDate, -1))}
-          className="p-2 rounded-xl text-slate-300 hover:bg-white/5 active:scale-95"
+          className="p-2 rounded-xl text-ink-2 hover:text-ink hover:bg-paper-3 transition-colors"
           aria-label="Día anterior"
         >
-          <ChevronLeft className="w-5 h-5" />
+          <ChevronLeft className="w-5 h-5" aria-hidden="true" />
         </button>
         <div className="text-center">
-          <p className="text-sm font-semibold capitalize text-white">
+          <p className="text-sm font-semibold capitalize text-ink">
             {formatReadableDate(selectedDate)}
           </p>
-          <p className="text-[11px] text-slate-400">{selectedDate}</p>
+          <p className="num text-[11px] text-muted">{selectedDate}</p>
         </div>
         <button
           type="button"
           onClick={() => onChangeDate(shiftDate(selectedDate, 1))}
-          className="p-2 rounded-xl text-slate-300 hover:bg-white/5 active:scale-95"
+          className="p-2 rounded-xl text-ink-2 hover:text-ink hover:bg-paper-3 transition-colors"
           aria-label="Día siguiente"
         >
-          <ChevronRight className="w-5 h-5" />
+          <ChevronRight className="w-5 h-5" aria-hidden="true" />
         </button>
       </div>
 
       {/* Pain > 3/10 Urgent Alert */}
       {painScore > 3 && (
-        <button
-          type="button"
-          onClick={onOpenInjuries}
-          className="w-full text-left flex items-start gap-2.5 rounded-2xl bg-red-500/15 border border-red-500/40 px-3.5 py-3 text-xs text-red-100"
-        >
-          <AlertTriangle className="w-4 h-4 shrink-0 mt-0.5 text-red-400" />
-          <div>
-            <p className="font-bold text-red-300">
-              Alerta dolor {painScore}/10 {dailyLog.painArea ? `(${dailyLog.painArea})` : ''}
-            </p>
-            <p className="text-[11px] text-red-200 mt-0.5">
-              Supera el umbral 3/10: detén la carga intensa y toca aquí para ver ejercicios preventivos.
-            </p>
+        <div className="flex items-start justify-between gap-3 rounded-2xl bg-danger-soft border border-danger/35 px-3.5 py-3 text-xs text-ink">
+          <div className="flex items-start gap-2.5 min-w-0">
+            <AlertTriangle className="w-4 h-4 shrink-0 mt-0.5 text-danger" aria-hidden="true" />
+            <div className="min-w-0">
+              <p className="font-bold text-danger">
+                Alerta dolor <span className="num">{painScore}/10</span>{' '}
+                {dailyLog.painArea ? `(${dailyLog.painArea})` : ''}
+              </p>
+              <p className="text-[11px] text-ink-2 mt-0.5">
+                Supera el umbral 3/10: detén la carga intensa y revisa la guía preventiva.
+              </p>
+            </div>
           </div>
-        </button>
+          <button
+            type="button"
+            onClick={onOpenInjuries}
+            className="shrink-0 rounded-lg bg-danger text-danger-ink px-2.5 py-1.5 text-[11px] font-bold whitespace-nowrap"
+          >
+            Ver guía
+          </button>
+        </div>
       )}
 
-      {/* Scheduled Plan Session Today */}
-      {scheduled && (
-        <div className="rounded-3xl bg-[#131A26] p-4 border border-white/5 space-y-2.5">
+      {/* Adaptive Plan Agenda Today */}
+      {adaptiveToday && (
+        <section className="rounded-2xl bg-paper-2 p-4 border border-rule space-y-3">
           <div className="flex items-center justify-between gap-2">
             <div className="flex items-center gap-2 min-w-0">
-              <CalendarCheck className="w-4 h-4 text-[#FC4C02] shrink-0" />
-              <span className="text-xs font-bold text-white truncate">
-                {scheduled.plan.name_es} · Sem {scheduled.weekNumber} ({scheduled.phase})
-              </span>
+              <CalendarCheck className="w-4 h-4 text-accent shrink-0" aria-hidden="true" />
+              <h2 className="text-xs font-bold text-ink truncate">
+                {adaptiveToday.planName}, semana{' '}
+                <span className="num">{adaptiveToday.weekNumber}</span> ({adaptiveToday.phase})
+              </h2>
             </div>
             <button
               type="button"
               onClick={() => onNavigateTab('running')}
-              className="text-[11px] font-semibold text-[#FC4C02] shrink-0"
+              className="inline-flex items-center gap-0.5 text-xs font-semibold text-accent hover:text-accent-hover whitespace-nowrap shrink-0"
             >
-              Ver plan →
+              Ver semana
+              <ChevronRight className="w-3.5 h-3.5" aria-hidden="true" />
             </button>
           </div>
 
-          {scheduled.workout && scheduled.workoutKey ? (
-            <div className="rounded-2xl bg-[#0B0F17] p-3 border border-white/5 space-y-2">
-              <div className="flex items-start justify-between gap-2">
-                <div className="min-w-0">
-                  <p className="text-xs font-semibold text-white">{scheduled.workout.summary_es}</p>
-                  <p className="text-[11px] text-slate-400 mt-1">
-                    {formatWorkoutWithPaces(scheduled.workout, profile.ltPaceSecPerKm)
-                      .slice(0, 3)
-                      .join(' · ')}
+          <div className="rounded-xl bg-paper-3 p-3.5 space-y-2.5">
+            <div className="flex items-start justify-between gap-2">
+              <div className="min-w-0">
+                <p className="text-xs font-bold text-accent">{adaptiveToday.day.roleLabel}</p>
+                {adaptiveToday.day.workout ? (
+                  <p className="text-sm font-semibold text-ink mt-0.5">
+                    {adaptiveToday.day.workout.summary_es}
                   </p>
-                </div>
+                ) : adaptiveToday.day.role === 'extra_easy' ? (
+                  <p className="text-sm font-semibold text-ink mt-0.5">
+                    {adaptiveToday.day.paceLines[0]}
+                  </p>
+                ) : (
+                  <p className="text-xs text-ink-2 mt-0.5">
+                    Hoy descansas de correr: prioriza movilidad suave y descanso.
+                  </p>
+                )}
+
+                {adaptiveToday.day.role !== 'rest' && adaptiveToday.day.paceLines.length > 0 && (
+                  <div className="flex flex-wrap gap-x-3 gap-y-0.5 text-[11px] text-muted mt-1">
+                    {adaptiveToday.day.paceLines.slice(0, 3).map((line, i) => (
+                      <span key={i}>{line}</span>
+                    ))}
+                  </div>
+                )}
+              </div>
+
+              {adaptiveToday.day.workoutKey && (
                 <button
                   type="button"
-                  onClick={() => onTogglePlanWorkout(scheduled.workoutKey!)}
-                  className={`shrink-0 rounded-xl px-2.5 py-1.5 text-[11px] font-bold ${
-                    scheduled.isCompleted || dayActivities.length > 0
-                      ? 'bg-emerald-500/20 text-emerald-300 border border-emerald-500/30'
-                      : 'bg-white/10 text-slate-200'
+                  disabled={
+                    dayActivities.length > 0 || adaptiveToday.day.status === 'completed_strava'
+                  }
+                  onClick={() => onTogglePlanWorkout(adaptiveToday.day.workoutKey!)}
+                  className={`shrink-0 rounded-lg px-2.5 py-1.5 text-xs font-bold whitespace-nowrap transition-colors ${
+                    adaptiveToday.day.status === 'completed_strava' ||
+                    adaptiveToday.day.status === 'completed_manual' ||
+                    dayActivities.length > 0
+                      ? 'bg-ok-soft text-ok disabled:opacity-100 disabled:cursor-default'
+                      : 'bg-paper-2 text-ink-2 hover:text-ink'
                   }`}
                 >
-                  {dayActivities.length > 0
-                    ? '✓ Strava'
-                    : scheduled.isCompleted
-                      ? '✓ Hecho'
+                  {dayActivities.length > 0 || adaptiveToday.day.status === 'completed_strava'
+                    ? 'En Strava'
+                    : adaptiveToday.day.status === 'completed_manual'
+                      ? 'Hecho'
                       : 'Completar'}
                 </button>
-              </div>
-              <div className="flex gap-2 pt-1">
-                <button
-                  type="button"
-                  onClick={onOpenRoutine}
-                  className="rounded-xl bg-emerald-500/15 px-2.5 py-1 text-[11px] font-semibold text-emerald-300"
-                >
-                  Rutina Pre/Post carrera
-                </button>
-              </div>
+              )}
             </div>
-          ) : (
-            <p className="text-xs text-slate-400">
-              Hoy toca descanso de carrera o sesión suave de movilidad/fuerza.
-            </p>
-          )}
-        </div>
+
+            {/* Session Objective & Why */}
+            <div className="pt-2.5 border-t border-rule space-y-1.5 text-xs">
+              <p className="text-ink-2 leading-snug">
+                <strong className="text-ok">Objetivo:</strong>{' '}
+                {adaptiveToday.day.explanation.objective}
+              </p>
+              <details>
+                <summary className="cursor-pointer text-xs font-semibold text-info">
+                  ¿Por qué se hace así?
+                </summary>
+                <div className="mt-1.5 space-y-1 text-ink-2 leading-relaxed">
+                  <p>{adaptiveToday.day.explanation.whyThisWay}</p>
+                  <p className="text-warn">
+                    <strong>Clave práctica:</strong> {adaptiveToday.day.explanation.keyCue}
+                  </p>
+                  {adaptiveToday.day.explanation.strengthWhy && (
+                    <p className="text-ink-2">
+                      <strong className="text-warn">Fuerza hoy:</strong>{' '}
+                      {adaptiveToday.day.explanation.strengthWhy}
+                    </p>
+                  )}
+                  {adaptiveToday.day.explanation.routineWhy && (
+                    <p className="text-ink-2">
+                      <strong className="text-ok">Movilidad y técnica:</strong>{' '}
+                      {adaptiveToday.day.explanation.routineWhy}
+                    </p>
+                  )}
+                </div>
+              </details>
+            </div>
+
+            {/* Pre-run mobility & drills */}
+            {adaptiveToday.day.preRunExercises.length > 0 && (
+              <div className="pt-2.5 border-t border-rule space-y-1.5">
+                <div className="flex items-center justify-between text-[11px] text-muted">
+                  <span>
+                    {adaptiveToday.day.role === 'rest'
+                      ? 'Movilidad sugerida hoy:'
+                      : 'Calentamiento y técnica antes de correr:'}
+                  </span>
+                  <button
+                    type="button"
+                    onClick={onOpenRoutine}
+                    className="inline-flex items-center gap-0.5 text-ok font-semibold whitespace-nowrap"
+                  >
+                    Checklist
+                    <ChevronRight className="w-3 h-3" aria-hidden="true" />
+                  </button>
+                </div>
+                <div className="flex flex-wrap gap-1.5">
+                  {adaptiveToday.day.preRunExercises.map((ex) => (
+                    <button
+                      key={ex.id}
+                      type="button"
+                      onClick={() => onOpenExercise(ex.id)}
+                      className="rounded-lg bg-ok-soft px-2 py-1 text-[11px] font-medium text-ok whitespace-nowrap"
+                    >
+                      {ex.name}
+                    </button>
+                  ))}
+                </div>
+              </div>
+            )}
+
+            {/* Strength session today */}
+            {adaptiveToday.day.hasStrength && adaptiveToday.day.strengthExercises.length > 0 && (
+              <div className="pt-2.5 border-t border-rule space-y-1.5">
+                <p className="text-[11px] font-semibold text-warn flex items-center gap-1">
+                  <Dumbbell className="w-3.5 h-3.5" aria-hidden="true" /> Fuerza recomendada hoy (4
+                  ejercicios):
+                </p>
+                <div className="flex flex-wrap gap-1.5">
+                  {adaptiveToday.day.strengthExercises.map((ex) => (
+                    <button
+                      key={ex.id}
+                      type="button"
+                      onClick={() => onOpenExercise(ex.id)}
+                      className="rounded-lg bg-warn-soft px-2 py-1 text-[11px] font-medium text-warn whitespace-nowrap"
+                    >
+                      {ex.name}
+                    </button>
+                  ))}
+                </div>
+              </div>
+            )}
+          </div>
+        </section>
       )}
 
-      {/* Hero Calorie Ring Card */}
-      <div className="rounded-3xl bg-[#131A26] p-4 border border-white/5 shadow-lg">
-        <div className="flex items-center justify-between mb-3 gap-2">
+      {/* Hero Calorie Telemetry Ledger */}
+      <section className="rounded-2xl bg-paper-2 p-4 border border-rule space-y-3.5">
+        <div className="flex items-center justify-between gap-2">
           <div className="flex items-center gap-2 min-w-0">
-            <Flame className="w-4 h-4 text-[#FC4C02] shrink-0" />
-            <span className="text-xs font-semibold uppercase tracking-wider text-slate-400 truncate">
-              Balance Calórico
-            </span>
+            <Flame className="w-4 h-4 text-accent shrink-0" aria-hidden="true" />
+            <h2 className="text-sm font-semibold text-ink truncate">Balance calórico</h2>
             {targets.cyclingLabel && (
-              <span className="rounded-full bg-amber-400/15 px-2 py-0.5 text-[10px] font-semibold text-amber-300 shrink-0">
+              <span className="rounded-full bg-warn-soft px-2.5 py-0.5 text-[11px] font-semibold text-warn whitespace-nowrap shrink-0">
                 {targets.cyclingLabel}
               </span>
             )}
@@ -302,84 +411,87 @@ export const TodayTab: React.FC<TodayTabProps> = ({
           <button
             type="button"
             onClick={() => onNavigateTab('nutrition')}
-            className="inline-flex items-center gap-1 rounded-full bg-emerald-500/15 px-3 py-1 text-xs font-semibold text-emerald-300 active:scale-95 shrink-0"
+            className="inline-flex items-center gap-1 rounded-xl bg-accent text-accent-ink px-3 py-1.5 text-xs font-bold whitespace-nowrap shrink-0 transition-colors hover:bg-accent-hover"
           >
-            <Plus className="w-3.5 h-3.5" />
+            <Plus className="w-3.5 h-3.5" aria-hidden="true" />
             Comida
           </button>
         </div>
 
-        <div className="flex items-center gap-5">
-          <div className="relative w-32 h-32 shrink-0 flex items-center justify-center">
-            <svg className="w-32 h-32 -rotate-90" viewBox="0 0 128 128">
-              <circle
-                cx="64"
-                cy="64"
-                r={ringRadius}
-                stroke="rgba(255,255,255,0.08)"
-                strokeWidth="10"
-                fill="none"
-              />
-              <circle
-                cx="64"
-                cy="64"
-                r={ringRadius}
-                stroke={overBudget ? '#EF4444' : '#10B981'}
-                strokeWidth="10"
-                strokeLinecap="round"
-                fill="none"
-                strokeDasharray={ringCircumference}
-                strokeDashoffset={ringOffset}
-                className="transition-all duration-500"
-              />
-            </svg>
-            <div className="absolute inset-0 flex flex-col items-center justify-center text-center">
-              <span className={`text-xl font-bold ${overBudget ? 'text-red-400' : 'text-white'}`}>
+        {/* Ledger Primary Telemetry & Linear Budget Bar */}
+        <div className="rounded-xl bg-paper-3 p-3.5 space-y-3">
+          <div className="flex items-baseline justify-between gap-3">
+            <div>
+              <p className={`num text-3xl font-bold leading-none ${overBudget ? 'text-danger' : 'text-ink'}`}>
                 {Math.abs(remaining)}
-              </span>
-              <span className="text-[11px] text-slate-400">
-                {overBudget ? 'kcal extra' : 'kcal rest.'}
-              </span>
+              </p>
+              <p className="text-xs text-muted mt-1">
+                {overBudget ? 'kcal extra sobre el objetivo' : 'kcal restantes hoy'}
+              </p>
+            </div>
+            <div className="text-right">
+              <p className="num text-sm font-bold text-ink">{pct}%</p>
+              <p className="text-[11px] text-muted">del objetivo</p>
             </div>
           </div>
 
-          <div className="flex-1 space-y-2.5">
-            <div className="flex justify-between text-xs">
-              <span className="text-slate-400">Consumidas</span>
-              <span className="font-semibold text-white">{consumed.kcal} kcal</span>
+          <div
+            className="h-2.5 w-full rounded-full bg-paper overflow-hidden"
+            role="progressbar"
+            aria-valuenow={pct}
+            aria-valuemin={0}
+            aria-valuemax={100}
+            aria-label="Porcentaje de calorías diarias consumidas"
+          >
+            <div
+              className={`h-full w-full origin-left transition-transform duration-300 ease-out rounded-full ${
+                overBudget ? 'bg-danger' : 'bg-ok'
+              }`}
+              style={{ transform: `scaleX(${Math.max(0.02, pct / 100)})` }}
+            />
+          </div>
+
+          <div className="grid grid-cols-3 gap-2 pt-2 border-t border-rule text-xs">
+            <div>
+              <span className="text-[11px] text-muted block">Consumidas</span>
+              <span className="num font-semibold text-ink">{consumed.kcal} kcal</span>
             </div>
-            <div className="flex justify-between text-xs">
-              <span className="text-slate-400">Objetivo</span>
-              <span className="font-semibold text-emerald-300">{targets.targetKcal} kcal</span>
+            <div>
+              <span className="text-[11px] text-muted block">Objetivo</span>
+              <span className="num font-semibold text-ok">{targets.targetKcal} kcal</span>
             </div>
-            <div className="flex justify-between text-xs">
-              <span className="text-slate-400">Strava hoy</span>
-              <span className="font-semibold text-[#FC4C02]">
+            <div className="text-right">
+              <span className="text-[11px] text-muted block">Strava hoy</span>
+              <span className="num font-semibold text-accent">
                 {stravaDayKcal > 0 ? `${stravaDayKcal} kcal` : '0 kcal'}
               </span>
             </div>
-            <p className="text-[11px] leading-tight text-slate-400 pt-1 border-t border-white/5">
-              {profile.addStravaCaloriesToTarget
-                ? 'Las kcal de Strava se suman al objetivo diario.'
-                : 'TDEE ya incluye entreno (kcal Strava informativas).'}
-            </p>
           </div>
         </div>
 
+        <p className="text-[11px] leading-snug text-muted">
+          {profile.addStravaCaloriesToTarget
+            ? 'Las kcal de Strava se suman al objetivo diario.'
+            : 'Tu objetivo diario ya incluye el ejercicio (Strava es informativo).'}
+        </p>
+
         {/* Macros Bars */}
-        <div className="mt-4 pt-3 border-t border-white/5 grid grid-cols-3 gap-3">
+        <div className="pt-3 border-t border-rule grid grid-cols-3 gap-3">
           {macroBars.map((m) => {
             const mpct = Math.min(100, Math.round((m.val / Math.max(1, m.target)) * 100));
             return (
               <div key={m.label}>
                 <div className="flex justify-between text-[11px] mb-1">
-                  <span className="text-slate-400">{m.label}</span>
-                  <span className={`font-semibold ${m.text}`}>
+                  <span className="text-muted">{m.label}</span>
+                  <span className={`num font-semibold ${m.text}`}>
                     {Math.round(m.val)}/{m.target}g
                   </span>
                 </div>
-                <div className="h-1.5 w-full rounded-full bg-white/10 overflow-hidden">
-                  <div className={`h-full rounded-full ${m.color}`} style={{ width: `${mpct}%` }} />
+                <div className="h-1.5 w-full rounded-full bg-paper-3 overflow-hidden">
+                  <div
+                    className={`h-full w-full origin-left transition-transform duration-300 ease-out rounded-full ${m.color}`}
+                    style={{ transform: `scaleX(${Math.max(0.02, mpct / 100)})` }}
+                  />
                 </div>
               </div>
             );
@@ -387,92 +499,112 @@ export const TodayTab: React.FC<TodayTabProps> = ({
         </div>
 
         {targets.periWorkoutTip && (
-          <p className="mt-2.5 rounded-xl bg-amber-400/10 px-2.5 py-1.5 text-[11px] text-amber-200 leading-snug">
+          <p className="rounded-xl bg-warn-soft px-3 py-2 text-[11px] text-warn leading-snug">
             {targets.periWorkoutTip}
           </p>
         )}
 
-        <p className="mt-2 text-[11px] text-slate-400">
-          Fibra hoy: <span className="text-slate-200 font-medium">{consumed.fiber} g</span> /{' '}
-          {targets.fiberG} g · Fruta/Verdura: {targets.fruitCups}+{targets.vegCups} tazas
-        </p>
-      </div>
+        <div className="flex flex-wrap gap-x-4 gap-y-1 text-[11px] text-muted">
+          <span>
+            Fibra hoy: <strong className="num text-ink-2 font-medium">{consumed.fiber} g</strong> /{' '}
+            <span className="num">{targets.fiberG} g</span>
+          </span>
+          <span>
+            Fruta y verdura:{' '}
+            <span className="num text-ink-2">
+              {targets.fruitCups}+{targets.vegCups} tazas
+            </span>
+          </span>
+        </div>
+      </section>
 
       {/* Quick Hydration & Weight Row */}
       <div className="grid grid-cols-2 gap-3">
-        <div className="rounded-3xl bg-[#131A26] p-3.5 border border-white/5 flex flex-col justify-between">
+        <div className="rounded-2xl bg-paper-2 p-3.5 border border-rule flex flex-col justify-between">
           <div>
             <div className="flex items-center justify-between mb-1.5">
-              <div className="flex items-center gap-1.5 text-sky-400">
-                <Droplets className="w-4 h-4" />
+              <div className="flex items-center gap-1.5 text-info">
+                <Droplets className="w-4 h-4" aria-hidden="true" />
                 <span className="text-xs font-semibold">Agua</span>
               </div>
-              <span className="text-[11px] text-slate-400">{hydration.pct}%</span>
+              <span className="num text-[11px] text-muted">{hydration.pct}%</span>
             </div>
-            <p className="text-lg font-bold text-white">
+            <p className="num text-lg font-bold text-ink">
               {(dailyLog.waterMl / 1000).toFixed(2)} L
             </p>
-            <p className="text-[11px] text-slate-400">Meta {(profile.waterTargetMl / 1000).toFixed(1)} L</p>
-            <div className="mt-2 flex items-center gap-1">
+            <p className="text-[11px] text-muted">
+              Meta <span className="num">{(profile.waterTargetMl / 1000).toFixed(1)} L</span>
+            </p>
+            <div className="mt-2.5 flex items-center gap-1">
               {[1, 2, 3, 4, 5].map((n) => (
                 <button
                   key={n}
                   type="button"
                   onClick={() => onSetClearUrine(dailyLog.clearUrineCount === n ? n - 1 : n)}
+                  aria-label={`Orina clara ${n} de 5`}
                   className={`h-2.5 flex-1 rounded-full transition-colors ${
-                    n <= dailyLog.clearUrineCount ? 'bg-sky-400' : 'bg-white/10'
+                    n <= dailyLog.clearUrineCount ? 'bg-info' : 'bg-paper-3'
                   }`}
                   title={`Orina clara ${n}/5`}
                 />
               ))}
             </div>
-            <p className="mt-1 text-[10px] text-slate-400">
-              Orina clara: {dailyLog.clearUrineCount}/5
+            <p className="mt-1 text-[11px] text-muted">
+              Orina clara: <span className="num">{dailyLog.clearUrineCount}/5</span>
             </p>
           </div>
           <div className="mt-3 flex gap-1.5">
             <button
               type="button"
               onClick={() => onQuickWater(-250)}
-              className="rounded-xl bg-white/5 px-2.5 py-1.5 text-xs text-slate-300 active:scale-95"
+              className="rounded-xl bg-paper-3 px-2.5 py-1.5 text-xs text-ink-2 hover:text-ink transition-colors"
               aria-label="Restar 250 ml"
             >
-              <Minus className="w-3.5 h-3.5" />
+              <Minus className="w-3.5 h-3.5" aria-hidden="true" />
             </button>
             <button
               type="button"
               onClick={() => onQuickWater(250)}
-              className="flex-1 rounded-xl bg-sky-500/20 py-1.5 text-xs font-semibold text-sky-300 active:scale-95"
+              className="num flex-1 rounded-xl bg-info-soft py-1.5 text-xs font-semibold text-info whitespace-nowrap transition-colors"
             >
               +250 ml
             </button>
           </div>
         </div>
 
-        <div className="rounded-3xl bg-[#131A26] p-3.5 border border-white/5 flex flex-col justify-between">
+        <div className="rounded-2xl bg-paper-2 p-3.5 border border-rule flex flex-col justify-between">
           <div>
             <div className="flex items-center justify-between mb-1.5">
-              <div className="flex items-center gap-1.5 text-violet-400">
-                <Scale className="w-4 h-4" />
+              <div className="flex items-center gap-1.5 text-plum">
+                <Scale className="w-4 h-4" aria-hidden="true" />
                 <span className="text-xs font-semibold">Peso</span>
               </div>
               {weightTrend.weeklyDeltaPct !== undefined && (
-                <span className="inline-flex items-center gap-0.5 text-[11px] font-medium text-violet-300">
+                <span className="num inline-flex items-center gap-0.5 text-[11px] font-medium text-plum">
                   {weightTrend.weeklyDeltaPct <= 0 ? (
-                    <TrendingDown className="w-3 h-3" />
+                    <TrendingDown className="w-3 h-3" aria-hidden="true" />
                   ) : (
-                    <TrendingUp className="w-3 h-3" />
+                    <TrendingUp className="w-3 h-3" aria-hidden="true" />
                   )}
                   {weightTrend.weeklyDeltaPct > 0 ? '+' : ''}
                   {weightTrend.weeklyDeltaPct.toFixed(1)}%
                 </span>
               )}
             </div>
-            <p className="text-lg font-bold text-white">
-              {dailyLog.weightKg ? `${dailyLog.weightKg.toFixed(1)} kg` : 'Sin registrar'}
+            <p className="text-lg font-bold text-ink">
+              {dailyLog.weightKg ? (
+                <span className="num">{dailyLog.weightKg.toFixed(1)} kg</span>
+              ) : (
+                <span className="text-sm font-semibold text-muted">Sin registrar</span>
+              )}
             </p>
-            <p className="text-[11px] text-slate-400">
-              Media sem: {weightTrend.currentWeekAvg ? `${weightTrend.currentWeekAvg.toFixed(1)} kg` : '—'}
+            <p className="text-[11px] text-muted">
+              Media semanal:{' '}
+              {weightTrend.currentWeekAvg ? (
+                <span className="num">{weightTrend.currentWeekAvg.toFixed(1)} kg</span>
+              ) : (
+                'Sin datos'
+              )}
             </p>
           </div>
           <div className="mt-3 flex gap-1.5">
@@ -482,13 +614,13 @@ export const TodayTab: React.FC<TodayTabProps> = ({
               inputMode="decimal"
               value={weightDraft}
               onChange={(e) => setWeightDraft(e.target.value)}
-              className="w-16 rounded-xl bg-[#0B0F17] border border-white/10 px-2 py-1 text-xs text-white text-center"
+              className="num w-16 rounded-xl bg-paper-3 border border-rule-strong px-2 py-1 text-xs text-ink text-center"
               aria-label="Peso de hoy en kg"
             />
             <button
               type="button"
               onClick={handleSaveWeight}
-              className="flex-1 rounded-xl bg-violet-500/20 py-1.5 text-xs font-semibold text-violet-300 active:scale-95"
+              className="flex-1 rounded-xl bg-plum-soft py-1.5 text-xs font-semibold text-plum whitespace-nowrap transition-colors"
             >
               Guardar
             </button>
@@ -497,22 +629,23 @@ export const TodayTab: React.FC<TodayTabProps> = ({
       </div>
 
       {/* Quick Pain & Fatigue Check-in */}
-      <div className="rounded-3xl bg-[#131A26] p-3.5 border border-white/5 space-y-2">
+      <section className="rounded-2xl bg-paper-2 p-3.5 border border-rule space-y-2.5">
         <div className="flex items-center justify-between text-xs">
-          <span className="font-semibold text-slate-300">Check-in rápido (Dolor / Fatiga)</span>
+          <h2 className="font-semibold text-ink-2">Check-in rápido (Dolor y fatiga)</h2>
           <button
             type="button"
             onClick={onOpenInjuries}
-            className="text-[11px] font-semibold text-amber-300"
+            className="inline-flex items-center gap-0.5 text-xs font-semibold text-warn whitespace-nowrap"
           >
-            Lesiones →
+            Lesiones
+            <ChevronRight className="w-3.5 h-3.5" aria-hidden="true" />
           </button>
         </div>
-        <div className="grid grid-cols-2 gap-3 text-[11px]">
+        <div className="grid grid-cols-2 gap-3 text-xs">
           <div>
-            <div className="flex justify-between text-slate-400 mb-1">
+            <div className="flex justify-between text-muted mb-1">
               <span>Dolor</span>
-              <span className={painScore > 3 ? 'text-red-400 font-bold' : 'text-emerald-300 font-bold'}>
+              <span className={`num font-bold ${painScore > 3 ? 'text-danger' : 'text-ok'}`}>
                 {painScore}/10
               </span>
             </div>
@@ -522,13 +655,14 @@ export const TodayTab: React.FC<TodayTabProps> = ({
               max="10"
               value={painScore}
               onChange={(e) => onUpdateCheckin({ painScore: Number(e.target.value) })}
-              className="w-full accent-amber-400"
+              aria-label="Nivel de dolor"
+              className="w-full accent-warn"
             />
           </div>
           <div>
-            <div className="flex justify-between text-slate-400 mb-1">
+            <div className="flex justify-between text-muted mb-1">
               <span>Fatiga</span>
-              <span className="text-sky-300 font-bold">{fatigueScore}/10</span>
+              <span className="num text-info font-bold">{fatigueScore}/10</span>
             </div>
             <input
               type="range"
@@ -536,82 +670,89 @@ export const TodayTab: React.FC<TodayTabProps> = ({
               max="10"
               value={fatigueScore}
               onChange={(e) => onUpdateCheckin({ fatigueScore: Number(e.target.value) })}
-              className="w-full accent-sky-400"
+              aria-label="Nivel de fatiga"
+              className="w-full accent-info"
             />
           </div>
         </div>
-      </div>
+      </section>
 
       {/* Running Weekly Summary + Latest Run */}
-      <div className="rounded-3xl bg-[#131A26] p-4 border border-white/5">
-        <div className="flex items-center justify-between mb-3">
+      <section className="rounded-2xl bg-paper-2 p-4 border border-rule space-y-3">
+        <div className="flex items-center justify-between">
           <div className="flex items-center gap-2">
-            <Activity className="w-4 h-4 text-[#FC4C02]" />
-            <span className="text-xs font-semibold uppercase tracking-wider text-slate-400">
-              Running (Últimos 7 días)
-            </span>
+            <Activity className="w-4 h-4 text-accent" aria-hidden="true" />
+            <h2 className="text-sm font-semibold text-ink">Running (últimos 7 días)</h2>
           </div>
           <button
             type="button"
             onClick={() => onNavigateTab('running')}
-            className="text-xs font-semibold text-[#FC4C02]"
+            className="inline-flex items-center gap-0.5 text-xs font-semibold text-accent whitespace-nowrap"
           >
-            Ver entrenos →
+            Ver entrenos
+            <ChevronRight className="w-3.5 h-3.5" aria-hidden="true" />
           </button>
         </div>
 
-        <div className="grid grid-cols-3 gap-2 text-center rounded-2xl bg-[#0B0F17] p-3 border border-white/5">
+        <div className="grid grid-cols-3 gap-2 text-center rounded-xl bg-paper-3 p-3">
           <div>
-            <p className="text-lg font-bold text-white">{weeklyLoad.currentKm} km</p>
-            <p className="text-[11px] text-slate-400">{weeklyLoad.currentRuns} carreras</p>
+            <p className="num text-lg font-bold text-ink">{weeklyLoad.currentKm} km</p>
+            <p className="text-[11px] text-muted">{weeklyLoad.currentRuns} carreras</p>
           </div>
           <div>
-            <p className="text-lg font-bold text-white">{weeklyLoad.currentMinutes} min</p>
-            <p className="text-[11px] text-slate-400">Tiempo total</p>
+            <p className="num text-lg font-bold text-ink">{weeklyLoad.currentMinutes} min</p>
+            <p className="text-[11px] text-muted">Tiempo total</p>
           </div>
           <div>
-            <p className="text-lg font-bold text-[#FC4C02]">{weeklyLoad.currentLoad}</p>
-            <p className="text-[11px] text-slate-400">Carga (u.a.)</p>
+            <p className="num text-lg font-bold text-accent">{weeklyLoad.currentLoad}</p>
+            <p className="text-[11px] text-muted">Puntos carga</p>
           </div>
         </div>
 
         <p
-          className={`mt-2.5 text-xs rounded-xl px-3 py-2 ${
+          className={`text-xs rounded-xl px-3 py-2 ${
             weeklyLoad.progressionStatus === 'spike'
-              ? 'bg-amber-500/15 text-amber-300'
-              : 'bg-white/5 text-slate-300'
+              ? 'bg-warn-soft text-warn'
+              : 'bg-paper-3 text-ink-2'
           }`}
         >
           {weeklyLoad.progressionMessage}
         </p>
 
         {latestActivity && latestAnalysis && (
-          <button
-            type="button"
-            onClick={() => onInspectActivity(latestActivity)}
-            className="mt-3 w-full text-left rounded-2xl bg-[#0B0F17] p-3 border border-white/5 hover:border-[#FC4C02]/40 transition-colors"
-          >
-            <div className="flex items-center justify-between">
-              <span className="text-xs text-slate-400">Última actividad</span>
+          <div className="rounded-xl bg-paper-3 p-3 space-y-1.5">
+            <div className="flex items-center justify-between gap-2">
+              <span className="text-xs text-muted">Última actividad</span>
               <span
-                className="text-[11px] font-semibold px-2 py-0.5 rounded-full"
-                style={{
-                  backgroundColor: `${latestAnalysis.zoneColor}22`,
-                  color: latestAnalysis.zoneColor
-                }}
+                className="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-paper-2 whitespace-nowrap"
+                style={{ color: latestAnalysis.zoneColor }}
               >
-                {latestAnalysis.zoneId} · {latestAnalysis.sessionType}
+                {latestAnalysis.zoneShortLabel} ({latestAnalysis.sessionType})
               </span>
             </div>
-            <p className="mt-1 text-sm font-semibold text-white truncate">{latestActivity.name}</p>
-            <p className="mt-0.5 text-xs text-slate-400">
-              {latestAnalysis.distanceKm} km · {formatDuration(latestActivity.moving_time)} ·{' '}
-              {latestAnalysis.paceFormatted}
-              {latestAnalysis.hrrPct !== null ? ` · ${latestAnalysis.hrrPct}% HRR` : ''}
-            </p>
-          </button>
+            <div className="flex items-center justify-between gap-2">
+              <div className="min-w-0">
+                <p className="text-sm font-semibold text-ink truncate">{latestActivity.name}</p>
+                <div className="mt-0.5 flex flex-wrap gap-x-3 gap-y-0.5 text-xs text-muted">
+                  <span className="num">{latestAnalysis.distanceKm} km</span>
+                  <span className="num">{formatDuration(latestActivity.moving_time)}</span>
+                  <span className="num">{latestAnalysis.paceFormatted}</span>
+                  {latestAnalysis.hrrPct !== null && (
+                    <span className="num">{latestAnalysis.hrrPct}% esfuerzo cardiaco</span>
+                  )}
+                </div>
+              </div>
+              <button
+                type="button"
+                onClick={() => onInspectActivity(latestActivity)}
+                className="shrink-0 rounded-lg bg-paper-2 px-2.5 py-1.5 text-xs font-semibold text-accent whitespace-nowrap hover:text-accent-hover transition-colors"
+              >
+                Detalle
+              </button>
+            </div>
+          </div>
         )}
-      </div>
+      </section>
     </div>
   );
 };

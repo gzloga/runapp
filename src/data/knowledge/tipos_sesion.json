@@ -1,0 +1,237 @@
+[
+  {
+    "id": "easy_continuous_run",
+    "name_es": "Carrera continua suave",
+    "name_en": "Easy continuous running",
+    "purpose": "Construir base aeróbica sólida, mejorar la resistencia, aumentar capilares y mitocondrias y facilitar la recuperación activa sin añadir fatiga excesiva.",
+    "intensity_ids": ["E"],
+    "duration": "Relativa al plan: corta (≤ 1/3 de la tirada más larga), media (1/3–1/2) o larga (≥ 50 %).",
+    "structure": "Carrera continua constante a ritmo suave (RPE 2, ≤ 70 % HRR), priorizando relajación y buena técnica sobre el ritmo.",
+    "examples": [
+      "Base aeróbica principiante: 2 × 3 km + 1 × 5 km semanales @ E",
+      "Carrera media de 3–12 km @ E",
+      "Tirada larga de 6–24+ km @ E"
+    ],
+    "frequency": "Desde 1–3 veces/semana hasta diaria en élite; incluye 1 tirada larga semanal y hasta 1 carrera media adicional.",
+    "cautions": [
+      "No superar el 70 % HRR ni RPE 2 para no comprometer la recuperación de las sesiones clave.",
+      "Mantener buena técnica aunque el ritmo sea muy lento."
+    ]
+  },
+  {
+    "id": "long_run",
+    "name_es": "Tirada larga",
+    "name_en": "Long run",
+    "purpose": "Desarrollar la resistencia específica, las adaptaciones aeróbicas periféricas y la confianza física y mental para completar la distancia objetivo.",
+    "intensity_ids": ["E", "MP", "HMP"],
+    "duration": "La sesión más larga de la semana (≥ 50 % de la distancia o duración de la tirada más larga del plan).",
+    "structure": "Carrera continua suave durante la fase de base; en fases avanzadas (media maratón/maratón) puede evolucionar añadiendo tramos a ritmo rápido.",
+    "examples": [
+      "Tirada larga base: 6 km @ E (principiante) o 24 km @ E (avanzado)",
+      "Tirada larga con cambios de ritmo: 24 km alternando 5 km @ MP con 1 km @ 20–30 s < MP"
+    ],
+    "frequency": "1 vez por semana.",
+    "cautions": [
+      "La segunda carrera más larga de la semana no debe superar el 50 % de la tirada larga, y las restantes el 33 %.",
+      "En sesiones > 90 min, planificar hidratación y 30–60 g/h de carbohidratos."
+    ]
+  },
+  {
+    "id": "fast_continuous_run",
+    "name_es": "Carrera continua rápida",
+    "name_en": "Fast continuous running",
+    "purpose": "Mejorar la percepción del ritmo, la capacidad aeróbica, el aclaramiento de lactato y la capacidad de sostener o aumentar la velocidad con fatiga sin detenerse.",
+    "intensity_ids": ["LT", "HMP", "MP", "10km", "S"],
+    "duration": "Variable según subtipo: tempo (20–40 min o 8–24 km), progresión (30 min–24 km), cambios de ritmo (30 min–24 km) o fartlek (~45 min).",
+    "structure": "Carrera continua más rápida que ritmo suave pero bajo control, sin necesidad de parar ni caminar para recuperar (incluye tempo, progresión, pace-change y fartlek).",
+    "examples": [
+      "Tempo: 20–40 min @ LT",
+      "Progresión: 5 × 6 min desde 15 s < LT hasta 5 s > LT",
+      "Cambios de ritmo: 16 km alternando 3 km @ HMP con 1 km @ 30 s < HMP"
+    ],
+    "frequency": "Hasta 2–3 veces/semana según fase y distancia objetivo (5K: 1 cada 2 sem en fase específica; 10K: hasta 2/sem; media/maratón: hasta 3/sem).",
+    "cautions": [
+      "Empezar a ritmo actual sostenible (date pace) antes de forzar el ritmo objetivo (goal pace).",
+      "Mantener el control del esfuerzo para no convertir el entrenamiento en competición."
+    ]
+  },
+  {
+    "id": "tempo_run",
+    "name_es": "Carrera a ritmo (Tempo run)",
+    "name_en": "Tempo run",
+    "purpose": "Enseñar a mantener un ritmo constante y sostenible, mejorar la percepción del ritmo, la capacidad aeróbica y el aclaramiento de lactato.",
+    "intensity_ids": ["LT", "HMP", "MP"],
+    "duration": "20–40 min @ LT, 8–15 km @ HMP o 12–24 km @ MP.",
+    "structure": "Ritmo uniforme durante toda la parte principal, opcionalmente precedido y seguido de rodaje suave de calentamiento/vuelta a la calma.",
+    "examples": [
+      "20–40 min @ LT",
+      "8–15 km @ HMP",
+      "12–24 km @ MP"
+    ],
+    "frequency": "1–2 veces/semana dentro de las sesiones clave de carrera continua rápida.",
+    "cautions": [
+      "Progresar desde date pace hasta goal pace conforme mejora la forma.",
+      "No superar el umbral de esfuerzo controlado."
+    ]
+  },
+  {
+    "id": "progression_run",
+    "name_es": "Carrera en progresión",
+    "name_en": "Progression run",
+    "purpose": "Aprender a sentir el ritmo y acelerar con fatiga, reclutando primero fibras lentas y luego rápidas para elevar la captación global de oxígeno.",
+    "intensity_ids": ["LT", "HMP", "MP"],
+    "duration": "Dividida en 2–5 segmentos (p. ej. 30 min, 15 km o 24 km).",
+    "structure": "Incremento progresivo de 3–10 s/km por segmento; la media global suele ser 5–10 s/km más lenta que un tempo equivalente.",
+    "examples": [
+      "30 min: 5 × 6 min (@ 15s < LT, @ 10s < LT, @ 5s < LT, @ LT, @ 5s > LT)",
+      "15 km: 5 × 3 km (@ 30s < HMP hasta @ 10s > HMP)",
+      "24 km: 4 × 6 km (@ 25s < MP hasta @ 5s > MP)"
+    ],
+    "frequency": "1–2 veces/semana en fases de base, soporte o específica.",
+    "cautions": [
+      "Controlar tanto el ritmo medio global como el de cada segmento; las primeras sesiones del plan deben ser relativamente cómodas."
+    ]
+  },
+  {
+    "id": "pace_change_run",
+    "name_es": "Carrera con cambios de ritmo",
+    "name_en": "Pace-change run",
+    "purpose": "Entrenar al organismo a correr rápido sin recuperación completa, usando las fibras lentas en los tramos suaves para aclarar el lactato acumulado.",
+    "intensity_ids": ["LT", "10km", "HMP", "MP", "S"],
+    "duration": "Inicio con 5–10 min totales rápidos dentro del rodaje; sesiones completas de 30 min, 9 km, 16 km o 24 km.",
+    "structure": "Alternancia estructurada entre tramos rápidos y tramos de recuperación activa a ritmo sostenido (S o 15–30 s/km más lento).",
+    "examples": [
+      "30 min: alternar 3 min @ 10s > LT con 2 min @ 15s < LT",
+      "9 km: alternar 2 km @ 10km con 1 km @ 30s < 10km",
+      "16 km: alternar 3 km @ HMP con 1 km @ 30s < HMP",
+      "24 km: alternar 5 km @ MP con 1 km @ 20–30s < MP"
+    ],
+    "frequency": "1–2 veces/semana en fases de soporte y específica.",
+    "cautions": [
+      "El ritmo de la recuperación es tan importante como el del tramo rápido; no ralentizar en exceso ni convertirlo en intervalos con parada."
+    ]
+  },
+  {
+    "id": "fartlek",
+    "name_es": "Fartlek (juego de velocidades)",
+    "name_en": "Fartlek",
+    "purpose": "Desarrollar velocidad y aclaramiento de lactato mediante cambios de ritmo espontáneos sin estructura rígida.",
+    "intensity_ids": ["LT", "10km", "5km", "E", "S"],
+    "duration": "Típicamente ~45 minutos.",
+    "structure": "Alternancia espontánea de tramos rápidos y duros de 15 s a 3 min con recuperaciones suaves de 1–2× la duración del tramo rápido.",
+    "examples": [
+      "45 min con tramos rápidos espontáneos de 15 s – 3 min + recuperación suave 1–2× duración"
+    ],
+    "frequency": "Opcional como variante de carrera continua rápida 1 vez/semana.",
+    "cautions": [
+      "Respetar las recuperaciones suaves de 1–2× la duración del esfuerzo para mantener la calidad."
+    ]
+  },
+  {
+    "id": "interval_training",
+    "name_es": "Entrenamiento por intervalos",
+    "name_en": "Interval training",
+    "purpose": "Alternar repeticiones rápidas intensas con recuperaciones lentas para mejorar el VO2 máx, la capacidad anaeróbica, la velocidad y el aclaramiento de lactato.",
+    "intensity_ids": ["VO2", "3km", "5km", "AC", "1500m", "800m", "100i"],
+    "duration": "VO2 máx: series de 200–2000 m (30 s – 6 min); Capacidad anaeróbica: series cortas con recuperaciones largas (2–4×).",
+    "structure": "Repeticiones de alta intensidad en terreno llano y uniforme separadas por recuperaciones caminando o trotando muy lento.",
+    "examples": [
+      "VO2 máx: 6 × 800 m @ 3km + recuperación caminando 1× duración",
+      "Capacidad anaeróbica: 4 × 400 m @ 800m + recuperación caminando 4× duración"
+    ],
+    "frequency": "No iniciar series sostenidas de VO2/AC hasta la fase de soporte (salvo 10–30 s en base-building); frecuencia cada 1–2 semanas según distancia objetivo.",
+    "cautions": [
+      "Realizar en superficie llana y uniforme.",
+      "Mantener ritmo constante sin ralentizar en las últimas series; si decae el ritmo, ajustar intensidad."
+    ]
+  },
+  {
+    "id": "vo2_max_intervals",
+    "name_es": "Intervalos de VO2 máx",
+    "name_en": "VO2 max training",
+    "purpose": "Aumentar el bombeo sanguíneo cardiaco y la captación muscular de oxígeno (VO2 máx), mejorando la velocidad en 5K/10K y desbloqueando a maratonianos.",
+    "intensity_ids": ["VO2", "3km", "5km"],
+    "duration": "Repeticiones de 200–2000 m (o 30 s – 6 min); recuperaciones de 0,5× o 1× la duración de la serie.",
+    "structure": "Series largas intensas (RPE 6–7, 91–94 % HRR) con recuperaciones relativamente cortas caminando o trotando suave.",
+    "examples": [
+      "6 × 800 m @ 3km (4800 m totales) + caminata de igual duración (~2,5 min)"
+    ],
+    "frequency": "Desde la fase de soporte: cada 2 semanas en 10K/media/maratón, y semanal en fase específica de 5K.",
+    "cautions": [
+      "No empezar antes de completar la base de fuerza y técnica en base-building.",
+      "En maratonianos con buenas marcas de 5K/10K, priorizar entrenamientos cercanos a LT."
+    ]
+  },
+  {
+    "id": "anaerobic_capacity_intervals",
+    "name_es": "Intervalos de capacidad anaeróbica",
+    "name_en": "Anaerobic capacity training",
+    "purpose": "Incrementar la producción de energía anaeróbica y la velocidad máxima sostenible en distancias cortas (5K y 10K).",
+    "intensity_ids": ["AC", "1500m", "800m"],
+    "duration": "Repeticiones cortas al ritmo más rápido sostenible sin decaer, con recuperaciones largas de 2–4× la duración del esfuerzo.",
+    "structure": "Series muy intensas (RPE 8–9, ~100 % HRR al final) seguidas de caminatas largas para aclarar lactato.",
+    "examples": [
+      "4 × 400 m @ 800m (1600 m totales) + caminata 4× duración (~4 min)"
+    ],
+    "frequency": "10–30 s en base-building (1/sem); series largas en soporte cada 2 semanas para 5K/10K (suspender en fase específica de media/maratón).",
+    "cautions": [
+      "Respetar las recuperaciones lentas de 2–4× para aclarar lactato antes de la siguiente repetición.",
+      "En media maratón y maratón suelen ser preferibles las cuestas al 100 %."
+    ]
+  },
+  {
+    "id": "strides",
+    "name_es": "Progresiones, sprints y aceleraciones",
+    "name_en": "Strides, sprints, and accelerations",
+    "purpose": "Estímulo neuromuscular y mecánico para mejorar la técnica de carrera, la cadencia, la activación muscular previa a sesiones clave y la base anaeróbica.",
+    "intensity_ids": ["100i"],
+    "duration": "Repeticiones cortas de 10–30 s (p. ej. 4 × 30 s) con recuperaciones completas caminando (1 min o más).",
+    "structure": "Strides: carreras cortas rápidas y relajadas con buena técnica; Sprints: alta cadencia; Aceleraciones: aumento gradual en llano hasta el 100 %.",
+    "examples": [
+      "Base anaeróbica: 4 × 30 s strides + 1 min caminando (2–3 veces/semana)"
+    ],
+    "frequency": "2–3 veces/semana en fase base o 1–2 días antes de carrera/sesión dura como activación.",
+    "cautions": [
+      "Priorizar relajación y técnica limpia; no forzar una zancada artificialmente larga."
+    ]
+  },
+  {
+    "id": "hill_training",
+    "name_es": "Entrenamiento en cuestas",
+    "name_en": "Hill training",
+    "purpose": "Desarrollar potencia muscular (gemelos, isquios y glúteos en subida; cuádriceps en bajada), mejorar la técnica de carrera y preparar pruebas con desnivel.",
+    "intensity_ids": ["100i", "AC", "VO2", "LT", "E"],
+    "duration": "Desde sprints de 8–15 s (4–10 reps) hasta bloques de 20–40 min acumulados @ LT.",
+    "structure": "Repeticiones en subida o bajada (o terreno ondulado) guiadas por esfuerzo (RPE) y FC, con recuperación caminando o trotando en sentido contrario.",
+    "examples": [
+      "Sprints subida: 4–10 × 8–15 s @ 100i + 2 min bajada caminando (10–20 %)",
+      "Sprints bajada: 15–30 s + 45 s–2 min subida caminando, total 3–10 min (3–8 %)",
+      "Cuestas AC: 15 s–2 min @ AC + trote 3×, total 3–16 min (5–10 %)",
+      "Cuestas VO2: 30 s–6 min @ VO2 + trote 2×, total 9–36 min (5–10 %)",
+      "Cuestas LT: 1–8 min @ LT + caminata 1×, total 20–40 min (3–6 %)"
+    ],
+    "frequency": "Máximo 3 veces/semana contando dentro de las 3 sesiones clave; más si se prepara una carrera montañosa.",
+    "cautions": [
+      "Guiar por RPE y FC, no por ritmo GPS de llano; sentir al final que queda un 10 % de reserva.",
+      "Mantener alta cadencia y pisada bajo el centro de masas en bajadas para proteger la rodilla."
+    ]
+  },
+  {
+    "id": "cross_training",
+    "name_es": "Entrenamiento cruzado",
+    "name_en": "Cross training",
+    "purpose": "Mantener la forma aeróbica reduciendo el impacto articular y muscular; ideal para recuperación activa, prevención de sobreuso, variedad y rehabilitación.",
+    "intensity_ids": ["E", "LT", "VO2", "AC"],
+    "duration": "Equivalente en tiempo a la sesión de carrera que sustituye (p. ej. 6 × 800 m -> 6 × 3 min).",
+    "structure": "Actividades sin impacto o bajo impacto (pool running, ciclismo, elíptica, natación) o multidireccionales (fútbol, baloncesto) replicando la estructura temporal e intensidad.",
+    "examples": [
+      "Recuperación activa: 30–45 min de bici suave o pool running @ E",
+      "Sustitución de intervalos: 6 × 3 min en piscina/bici/elíptica al mismo esfuerzo"
+    ],
+    "frequency": "En días de recuperación sin sesión clave, o sustituyendo sesiones de carrera durante rehabilitación.",
+    "cautions": [
+      "Evitar lesiones propias de deportes multidireccionales de contacto o giros bruscos.",
+      "En rehabilitación, escoger modalidades que no agraven la lesión."
+    ]
+  }
+]

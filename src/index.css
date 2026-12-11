@@ -1,36 +1,4 @@
+/* Hallmark · checked: 2026-12-12 · shape: app screen · genre: modern-minimal · theme: custom · redesign: restyle · v2.0.0 */
 @import "tailwindcss";
-
-:root {
-  color-scheme: dark;
-}
-
-* {
-  -webkit-tap-highlight-color: transparent;
-}
-
-html,
-body {
-  background-color: #0b0f17;
-  color: #f1f5f9;
-  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, sans-serif;
-  overscroll-behavior-y: contain;
-}
-
-.safe-top {
-  padding-top: max(12px, env(safe-area-inset-top));
-}
-
-.safe-bottom {
-  padding-bottom: max(12px, env(safe-area-inset-bottom));
-}
-
-/* Custom subtle scrollbar */
-::-webkit-scrollbar {
-  width: 4px;
-  height: 4px;
-}
-
-::-webkit-scrollbar-thumb {
-  background: rgba(148, 163, 184, 0.25);
-  border-radius: 9999px;
-}
+@import "./tokens.css";
+@import "./base.css" layer(base);

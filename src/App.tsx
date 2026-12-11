@@ -1,5 +1,5 @@
 import React from 'react';
-import { Activity, Dumbbell, Flame, Home, Settings, Utensils } from 'lucide-react';
+import { Activity, Dumbbell, Flame, HelpCircle, Home, Settings, Utensils, X } from 'lucide-react';
 import type {
   ActiveTab,
   ActiveTrainingPlan,
@@ -28,10 +28,12 @@ export default function App() {
   const [strengthView, setStrengthView] = React.useState<'routine' | 'strength' | 'injuries'>(
     'routine'
   );
+  const [selectedExerciseId, setSelectedExerciseId] = React.useState<string | null>(null);
   const [selectedDate, setSelectedDate] = React.useState<string>(() => formatLocalDateKey());
   const [selectedActivity, setSelectedActivity] = React.useState<StravaActivity | null>(null);
   const [syncing, setSyncing] = React.useState(false);
   const [syncError, setSyncError] = React.useState<string | null>(null);
+  const [showGuide, setShowGuide] = React.useState(false);
 
   React.useEffect(() => {
     saveAppState(state);
@@ -355,37 +357,61 @@ export default function App() {
     setActiveTab('running');
   };
 
+  const handleOpenExercise = (exerciseId: string) => {
+    setSelectedExerciseId(exerciseId);
+    setActiveTab('strength');
+  };
+
+  React.useEffect(() => {
+    if (!showGuide) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setShowGuide(false);
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [showGuide]);
+
   const navItems: Array<{ id: ActiveTab; label: string; icon: React.ReactNode }> = [
-    { id: 'today', label: 'Hoy', icon: <Home className="w-5 h-5" /> },
-    { id: 'running', label: 'Entrenos', icon: <Activity className="w-5 h-5" /> },
-    { id: 'nutrition', label: 'Diario', icon: <Utensils className="w-5 h-5" /> },
-    { id: 'strength', label: 'Fuerza', icon: <Dumbbell className="w-5 h-5" /> },
-    { id: 'profile', label: 'Perfil', icon: <Settings className="w-5 h-5" /> }
+    { id: 'today', label: 'Hoy', icon: <Home className="w-5 h-5" aria-hidden="true" /> },
+    { id: 'running', label: 'Entrenos', icon: <Activity className="w-5 h-5" aria-hidden="true" /> },
+    { id: 'nutrition', label: 'Diario', icon: <Utensils className="w-5 h-5" aria-hidden="true" /> },
+    { id: 'strength', label: 'Fuerza', icon: <Dumbbell className="w-5 h-5" aria-hidden="true" /> },
+    { id: 'profile', label: 'Perfil', icon: <Settings className="w-5 h-5" aria-hidden="true" /> }
   ];
 
   return (
-    <div className="min-h-screen bg-[#0B0F17] text-slate-100 flex flex-col">
+    <div className="min-h-screen bg-paper text-ink flex flex-col">
       {/* Top App Bar */}
-      <header className="sticky top-0 z-30 bg-[#0B0F17]/85 backdrop-blur-lg border-b border-white/5 safe-top">
-        <div className="max-w-md mx-auto px-4 py-2.5 flex items-center justify-between">
-          <div className="flex items-center gap-2">
-            <div className="w-7 h-7 rounded-xl bg-[#FC4C02]/15 border border-[#FC4C02]/30 flex items-center justify-center">
-              <Flame className="w-4 h-4 text-[#FC4C02]" />
+      <header className="sticky top-0 z-30 bg-paper border-b border-rule safe-top">
+        <div className="max-w-md mx-auto px-4 py-2.5 flex items-center justify-between gap-2">
+          <div className="flex items-center gap-2.5 min-w-0">
+            <div className="w-8 h-8 rounded-xl bg-accent-soft flex items-center justify-center shrink-0">
+              <Flame className="w-4 h-4 text-accent" aria-hidden="true" />
             </div>
-            <div>
-              <h1 className="text-sm font-bold tracking-tight text-white leading-none">RunFuel</h1>
-              <p className="text-[10px] text-slate-400">Running &amp; Nutrición</p>
+            <div className="min-w-0">
+              <h1 className="text-sm font-bold tracking-tight text-ink leading-none">RunFuel</h1>
+              <p className="text-[11px] text-muted mt-0.5">Running y nutrición</p>
             </div>
           </div>
-          <span
-            className={`text-[10px] font-semibold px-2.5 py-1 rounded-full border ${
-              state.strava.mode === 'demo'
-                ? 'bg-white/5 border-white/10 text-slate-300'
-                : 'bg-[#FC4C02]/15 border-[#FC4C02]/30 text-[#FC4C02]'
-            }`}
-          >
-            {state.strava.mode === 'demo' ? 'Modo Demo' : 'Strava Activo'}
-          </span>
+          <div className="flex items-center gap-2 shrink-0">
+            <span
+              className={`text-[11px] font-semibold px-2.5 py-1 rounded-full whitespace-nowrap ${
+                state.strava.mode === 'demo'
+                  ? 'bg-paper-2 border border-rule text-ink-2'
+                  : 'bg-accent-soft text-accent'
+              }`}
+            >
+              {state.strava.mode === 'demo' ? 'Modo demo' : 'Strava activo'}
+            </span>
+            <button
+              type="button"
+              onClick={() => setShowGuide(true)}
+              className="p-2 rounded-full bg-paper-2 border border-rule text-ink-2 hover:text-ink transition-colors"
+              aria-label="Guía rápida de términos"
+            >
+              <HelpCircle className="w-4 h-4" aria-hidden="true" />
+            </button>
+          </div>
         </div>
       </header>
 
@@ -415,6 +441,7 @@ export default function App() {
               setStrengthView('routine');
               setActiveTab('strength');
             }}
+            onOpenExercise={handleOpenExercise}
           />
         )}
 
@@ -424,6 +451,7 @@ export default function App() {
             strava={state.strava}
             activities={state.activities}
             activePlan={state.activePlan}
+            painArea={currentLog.painArea}
             syncing={syncing}
             syncError={syncError}
             onSyncStrava={() => performSync()}
@@ -431,6 +459,8 @@ export default function App() {
             onAddManualActivity={handleAddManualActivity}
             onSetActivePlan={handleSetActivePlan}
             onTogglePlanWorkout={handleTogglePlanWorkout}
+            onOpenExercise={handleOpenExercise}
+            onApplyEstimatedLt={(ltSec) => handleUpdateProfile({ ltPaceSecPerKm: ltSec })}
             selectedActivity={selectedActivity}
             onSelectActivity={setSelectedActivity}
             onGoToProfile={() => setActiveTab('profile')}
@@ -468,6 +498,8 @@ export default function App() {
             dailyLog={currentLog}
             dailyLogs={state.dailyLogs}
             initialView={strengthView}
+            initialExerciseId={selectedExerciseId}
+            onClearInitialExercise={() => setSelectedExerciseId(null)}
             onUpdateCheckin={handleUpdateDailyCheckin}
           />
         )}
@@ -488,22 +520,109 @@ export default function App() {
         )}
       </main>
 
+      {/* Quick Terms Guide Modal */}
+      {showGuide && (
+        <div
+          className="fixed inset-0 z-50 bg-scrim flex items-end justify-center"
+          onClick={() => setShowGuide(false)}
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="terms-guide-title"
+        >
+          <div
+            onClick={(e) => e.stopPropagation()}
+            className="w-full max-w-md rounded-t-3xl bg-paper-2 border-t border-rule-strong p-5 space-y-3 max-h-[85vh] overflow-y-auto safe-bottom"
+          >
+            <div className="flex items-center justify-between">
+              <h2 id="terms-guide-title" className="text-base font-bold text-ink">
+                Guía rápida de términos
+              </h2>
+              <button
+                type="button"
+                onClick={() => setShowGuide(false)}
+                aria-label="Cerrar guía"
+                className="p-2 rounded-full bg-paper-3 text-ink-2 hover:text-ink transition-colors"
+              >
+                <X className="w-4 h-4" aria-hidden="true" />
+              </button>
+            </div>
+            <div className="divide-y divide-rule text-xs text-ink-2 leading-relaxed">
+              <div className="py-3 first:pt-1">
+                <p className="font-bold text-ok">Gasto basal y gasto diario</p>
+                <p className="mt-1 text-muted">
+                  El gasto basal es la energía mínima en reposo. Al multiplicarlo por tu actividad
+                  obtenemos tu gasto diario de mantenimiento (desde ahí se resta o suma según tu
+                  objetivo).
+                </p>
+              </div>
+              <div className="py-3">
+                <p className="font-bold text-warn">Ciclado de carbohidratos</p>
+                <p className="mt-1 text-muted">
+                  Cuando lo activas en Perfil, los días que corres tendrás más calorías y carbos
+                  para rendir mejor, y los días de descanso un poco menos, manteniendo la misma media
+                  semanal.
+                </p>
+              </div>
+              <div className="py-3">
+                <p className="font-bold text-accent">% de reserva cardiaca (pulso)</p>
+                <p className="mt-1 text-muted">
+                  Mide lo exigente que fue la carrera entre tu pulso en reposo (0 %) y tu pulso
+                  máximo (100 %). Los rodajes suaves deben ir al 70 % o menos para recuperar bien.
+                </p>
+              </div>
+              <div className="py-3">
+                <p className="font-bold text-info">Ritmo umbral (test 30 min)</p>
+                <p className="mt-1 text-muted">
+                  Es el ritmo más rápido que puedes mantener de forma estable alrededor de 1 hora
+                  sin ahogarte. Sirve de referencia para calcular tus ritmos de rodaje suave,
+                  maratón y series.
+                </p>
+              </div>
+              <div className="py-3">
+                <p className="font-bold text-ink">Puntos de carga y regla del +15 %</p>
+                <p className="mt-1 text-muted">
+                  Multiplicamos los minutos de carrera por la dureza (1 a 10). Subir más de un 15 %
+                  respecto a la semana anterior dispara el riesgo de sobrecarga o lesión.
+                </p>
+              </div>
+              <div className="py-3 last:pb-1">
+                <p className="font-bold text-danger">Regla de dolor &gt; 3/10</p>
+                <p className="mt-1 text-muted">
+                  Una molestia leve (1 a 3/10) que no empeora es tolerable; si pasa de 3/10 conviene
+                  parar la progresión y revisar la guía de lesiones.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      )}
+
       {/* Fixed 5-Tab Bottom Bar */}
-      <nav className="fixed bottom-0 inset-x-0 z-30 bg-[#0B0F17]/90 backdrop-blur-xl border-t border-white/10 safe-bottom">
-        <div className="max-w-md mx-auto grid grid-cols-5 px-1 py-1.5">
+      <nav
+        aria-label="Navegación principal"
+        className="fixed bottom-0 inset-x-0 z-30 bg-paper border-t border-rule safe-bottom"
+      >
+        <div className="max-w-md mx-auto grid grid-cols-5 px-1 py-1">
           {navItems.map((item) => {
             const active = activeTab === item.id;
             return (
               <button
                 key={item.id}
                 type="button"
+                aria-current={active ? 'page' : undefined}
                 onClick={() => setActiveTab(item.id)}
-                className={`flex flex-col items-center justify-center gap-0.5 py-1.5 rounded-2xl transition-colors ${
-                  active ? 'text-[#FC4C02]' : 'text-slate-400 hover:text-slate-200'
+                className={`relative flex flex-col items-center justify-center gap-0.5 py-2 rounded-xl whitespace-nowrap transition-colors ${
+                  active ? 'text-accent' : 'text-muted hover:text-ink'
                 }`}
               >
+                {active && (
+                  <span
+                    aria-hidden="true"
+                    className="absolute top-0 w-6 h-0.5 rounded-full bg-accent"
+                  />
+                )}
                 {item.icon}
-                <span className="text-[10px] font-semibold">{item.label}</span>
+                <span className="text-[11px] font-semibold">{item.label}</span>
               </button>
             );
           })}

@@ -23,6 +23,13 @@ import {
   getScheduledWorkoutForDate,
   matchStravaToPlanWeek
 } from '../src/lib/plans.ts';
+import {
+  buildAdaptiveWeekSchedule,
+  buildWeekdayAssignment,
+  getAdaptiveDayPlan,
+  inferRunnerFitnessFromStrava,
+  recommendPlanAndFrequency
+} from '../src/lib/adaptivePlan.ts';
 import { DEFAULT_PROFILE } from '../src/lib/demoData.ts';
 import type { ActiveTrainingPlan, DailyLog, FoodItem, StravaActivity, UserProfile } from '../src/types/index.ts';
 
@@ -160,7 +167,7 @@ test('Running engine calculates HRR zones, LT pace zones, activity coaching, and
   };
   const fastEasyAnalysis = analyzeActivity(fastEasy, profile);
   assert.ok(fastEasyAnalysis.hrrPct && fastEasyAnalysis.hrrPct > 70);
-  assert.ok(fastEasyAnalysis.insights.some((i) => i.includes('70 % HRR')));
+  assert.ok(fastEasyAnalysis.insights.some((i) => i.includes('70 %')));
 
   // Long run > 90 min triggers fueling guidance
   const longRun: StravaActivity = {
@@ -178,7 +185,7 @@ test('Running engine calculates HRR zones, LT pace zones, activity coaching, and
   };
   const longAnalysis = analyzeActivity(longRun, profile);
   assert.equal(longAnalysis.sessionType, 'Tirada larga');
-  assert.ok(longAnalysis.insights.some((i) => i.includes('30–60 g CHO/h')));
+  assert.ok(longAnalysis.insights.some((i) => i.includes('30–60 g de carbohidratos/h')));
 
   // Weekly load spike check (>15%)
   const ref = new Date('2026-12-11T12:00:00Z');
@@ -295,4 +302,125 @@ test('Running plans, 3km-1500m range paces, Strava matching, and progress stats 
   assert.equal(stats.weeklyBars.length, 6);
   assert.equal(stats.efficiencySeries.length, 1);
   assert.ok(stats.totalMinutes > 0);
+});
+
+test('Adaptive Strava inference, goal recommendation, and 7-day running+strength+mobility schedule', () => {
+  const ref = new Date('2026-12-14T12:00:00Z');
+
+  // 1. Starter runner (<11 km/wk)
+  const starterActs: StravaActivity[] = [
+    {
+      id: 101,
+      name: 'Rodaje suave',
+      type: 'Run',
+      start_date: '2026-12-12T08:00:00Z',
+      distance: 3200,
+      moving_time: 1200,
+      elapsed_time: 1200,
+      total_elevation_gain: 15,
+      average_speed: 3200 / 1200,
+      average_heartrate: 162, // pushed >70% HRR
+      source: 'strava'
+    },
+    {
+      id: 102,
+      name: 'Carrera suave 2',
+      type: 'Run',
+      start_date: '2026-12-09T08:00:00Z',
+      distance: 3500,
+      moving_time: 1300,
+      elapsed_time: 1300,
+      total_elevation_gain: 20,
+      average_speed: 3500 / 1300,
+      average_heartrate: 160,
+      source: 'strava'
+    }
+  ];
+  const starterInf = inferRunnerFitnessFromStrava(starterActs, DEFAULT_PROFILE, ref);
+  assert.equal(starterInf.level, 'starter');
+  assert.equal(starterInf.meetsMinimumBase, false);
+  assert.ok(starterInf.easyRunsTooHardPct >= 50);
+
+  const maraRecForStarter = recommendPlanAndFrequency('marathon', starterInf);
+  assert.equal(maraRecForStarter.recommendedPlanId, 'beginner_marathon');
+  assert.ok(maraRecForStarter.readinessWarning !== null);
+
+  // 2. Intermediate runner (25-35 km/wk, longest 12 km)
+  const interActs: StravaActivity[] = [0, 2, 5, 7, 9, 12].map((daysAgo, i) => ({
+    id: 200 + i,
+    name: i === 2 ? 'Tirada 12k' : 'Rodaje',
+    type: 'Run',
+    start_date: new Date(ref.getTime() - daysAgo * 86400000).toISOString(),
+    distance: i === 2 ? 12000 : 8000,
+    moving_time: i === 2 ? 4000 : 2500,
+    elapsed_time: i === 2 ? 4000 : 2500,
+    total_elevation_gain: 40,
+    average_speed: i === 2 ? 12000 / 4000 : 8000 / 2500,
+    average_heartrate: 145,
+    average_cadence: 80, // 160 spm -> low cadence tip
+    source: 'strava'
+  }));
+  const interInf = inferRunnerFitnessFromStrava(interActs, DEFAULT_PROFILE, ref);
+  assert.equal(interInf.level, 'intermediate');
+  assert.ok(interInf.avgCadenceSpm && interInf.avgCadenceSpm < 166);
+
+  const rec10k = recommendPlanAndFrequency('10k', interInf);
+  assert.equal(rec10k.recommendedPlanId, 'advanced_10k');
+  assert.equal(rec10k.recommendedDaysPerWeek, 4);
+
+  // 3. Build 5-day schedule and verify key spacing, 50%/33% caps, 2 strength sessions & pain adaptation
+  const assignment = buildWeekdayAssignment(5, 0); // Sunday long run
+  assert.deepEqual(assignment.trainingWeekdays, [2, 4, 0]);
+  assert.equal(assignment.extraRunWeekdays.length, 2);
+  assert.deepEqual(assignment.strengthWeekdays, [2, 4]);
+
+  const plan: ActiveTrainingPlan = {
+    planId: 'beginner_half_marathon',
+    goalDistance: 'half_marathon',
+    startDate: '2026-12-07',
+    daysPerWeek: 5,
+    longRunWeekday: 0,
+    trainingWeekdays: assignment.trainingWeekdays,
+    extraRunWeekdays: assignment.extraRunWeekdays,
+    strengthWeekdays: assignment.strengthWeekdays,
+    inferredLevel: 'intermediate',
+    completedKeys: []
+  };
+
+  const schedule = buildAdaptiveWeekSchedule(plan, 1, DEFAULT_PROFILE, interActs, 'rodilla');
+  assert.equal(schedule.length, 7);
+  const runDays = schedule.filter((d) => d.role !== 'rest');
+  assert.equal(runDays.length, 5);
+  const strengthDays = schedule.filter((d) => d.hasStrength);
+  assert.equal(strengthDays.length, 2);
+  for (const sd of strengthDays) {
+    assert.equal(sd.strengthExercises.length, 4);
+    assert.ok(sd.preRunExercises.length >= 5);
+    assert.ok(sd.postRunExercises.length === 3);
+  }
+  // Verify knee pain adaptation pulled patellofemoral exercise (hip_hike or standing_hip_rotation)
+  const firstStrengthIds = strengthDays[0].strengthExercises.map((e) => e.id);
+  assert.ok(
+    firstStrengthIds.includes('hip_hike') || firstStrengthIds.includes('standing_hip_rotation')
+  );
+
+  // Verify every day has objective, whyThisWay, keyCue, and strength days explain adaptation
+  for (const day of schedule) {
+    assert.ok(day.explanation.objective.length > 15, `${day.weekdayLabel} objective`);
+    assert.ok(day.explanation.whyThisWay.length > 25, `${day.weekdayLabel} whyThisWay`);
+    assert.ok(day.explanation.keyCue.length > 10, `${day.weekdayLabel} keyCue`);
+    if (day.hasStrength) {
+      assert.ok(
+        day.explanation.strengthWhy?.includes('rodilla'),
+        'Strength explanation mentions knee pain adaptation'
+      );
+    }
+  }
+
+  // Verify getAdaptiveDayPlan for Tuesday 2026-12-08 (key + strength day)
+  const tues = getAdaptiveDayPlan(plan, '2026-12-08', DEFAULT_PROFILE, interActs, 'rodilla');
+  assert.ok(tues);
+  assert.equal(tues.day.role, 'key_run');
+  assert.equal(tues.day.hasStrength, true);
+  assert.ok(tues.day.explanation.routineWhy);
 });
