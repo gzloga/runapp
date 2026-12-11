@@ -210,13 +210,22 @@ export function createDemoDailyLogs(): Record<string, DailyLog> {
   return logs;
 }
 
+export function getEnvStravaDefaults(): { clientId: string; proxyBaseUrl: string } {
+  const env = (import.meta as unknown as { env?: Record<string, string | undefined> }).env;
+  return {
+    clientId: env?.VITE_STRAVA_CLIENT_ID?.trim() || '',
+    proxyBaseUrl: env?.VITE_STRAVA_PROXY_URL?.trim() || ''
+  };
+}
+
 export function createInitialAppState(): AppState {
+  const envDefaults = getEnvStravaDefaults();
   return {
     profile: { ...DEFAULT_PROFILE },
     strava: {
       mode: 'demo',
-      clientId: '',
-      proxyBaseUrl: '',
+      clientId: envDefaults.clientId,
+      proxyBaseUrl: envDefaults.proxyBaseUrl,
       accessToken: '',
       refreshToken: '',
       expiresAt: 0,

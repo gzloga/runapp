@@ -29,7 +29,7 @@ import {
   estimateLtFrom30MinTest,
   formatPace
 } from '../lib/running';
-import { buildStravaAuthUrl } from '../lib/strava';
+import { getEnvStravaDefaults } from '../lib/demoData';
 import { exportStateJson } from '../lib/storage';
 
 interface ProfileTabProps {
@@ -39,6 +39,8 @@ interface ProfileTabProps {
   onUpdateProfile: (patch: Partial<UserProfile>) => void;
   onUpdateStrava: (patch: Partial<StravaConfig>) => void;
   onSyncStrava: () => void;
+  onConnectOAuth: () => void;
+  onDisconnectStrava: () => void;
   onImportState: (jsonText: string) => void;
   onResetDemo: () => void;
 }
@@ -50,10 +52,13 @@ export const ProfileTab: React.FC<ProfileTabProps> = ({
   onUpdateProfile,
   onUpdateStrava,
   onSyncStrava,
+  onConnectOAuth,
+  onDisconnectStrava,
   onImportState,
   onResetDemo
 }) => {
   const { profile, strava } = state;
+  const hasPublicClientId = Boolean(getEnvStravaDefaults().clientId);
   const targets = calculateNutritionTargets(profile, 0);
   const hrZones = calculateHRZones(profile.age, profile.rhr, profile.customMhr);
   const paceZones = calculatePaceZones(profile.ltPaceSecPerKm);
@@ -67,12 +72,6 @@ export const ProfileTab: React.FC<ProfileTabProps> = ({
     if (!Number.isNaN(km) && km > 1) {
       onUpdateProfile({ ltPaceSecPerKm: estimateLtFrom30MinTest(km) });
     }
-  };
-
-  const handleStartOAuth = () => {
-    if (!strava.clientId.trim()) return;
-    const redirectUri = window.location.origin + window.location.pathname;
-    window.location.href = buildStravaAuthUrl(strava.clientId, redirectUri);
   };
 
   const handleExport = () => {
@@ -106,117 +105,255 @@ export const ProfileTab: React.FC<ProfileTabProps> = ({
             <span className="inline-block w-2.5 h-2.5 rounded-full bg-[#FC4C02]" />
             Conexión con Strava
           </h2>
-          <a
-            href="https://www.strava.com/settings/api"
-            target="_blank"
-            rel="noreferrer"
-            className="inline-flex items-center gap-1 text-[11px] text-[#FC4C02]"
-          >
-            Strava API <ExternalLink className="w-3 h-3" />
-          </a>
+          {!hasPublicClientId && (
+            <a
+              href="https://www.strava.com/settings/api"
+              target="_blank"
+              rel="noreferrer"
+              className="inline-flex items-center gap-1 text-[11px] text-[#FC4C02]"
+            >
+              Strava API <ExternalLink className="w-3 h-3" />
+            </a>
+          )}
         </div>
 
-        <div className="grid grid-cols-3 gap-1 rounded-xl bg-[#0B0F17] p-1">
-          {(
-            [
-              { id: 'demo', label: 'Demo' },
-              { id: 'token', label: 'Token (GH Pages)' },
-              { id: 'oauth', label: 'OAuth (Vercel)' }
-            ] as Array<{ id: StravaConnectionMode; label: string }>
-          ).map((m) => (
-            <button
-              key={m.id}
-              type="button"
-              onClick={() => onUpdateStrava({ mode: m.id })}
-              className={`rounded-lg py-1.5 text-[11px] font-semibold ${
-                strava.mode === m.id ? 'bg-[#FC4C02] text-white' : 'text-slate-400'
-              }`}
-            >
-              {m.label}
-            </button>
-          ))}
-        </div>
-
-        {strava.mode === 'demo' && (
-          <p className="text-xs text-slate-400 leading-relaxed">
-            Usando actividades de ejemplo para probar el análisis de *Science of Running*. Cambia a{' '}
-            <strong className="text-slate-200">Token</strong> (para GitHub Pages) o{' '}
-            <strong className="text-slate-200">OAuth</strong> (para Vercel/local) cuando quieras
-            cargar tus carreras reales.
-          </p>
-        )}
-
-        {strava.mode === 'token' && (
-          <div className="space-y-2.5">
-            <p className="text-[11px] text-slate-400 leading-relaxed">
-              Ideal para <strong className="text-slate-200">GitHub Pages</strong> sin servidor: en{' '}
-              <span className="text-slate-200">strava.com/settings/api</span> copia tu{' '}
-              <strong className="text-slate-200">Access Token</strong> (con permiso{' '}
-              <code>activity:read_all</code>) y pégalo aquí.
-            </p>
-            <input
-              type="password"
-              value={strava.accessToken}
-              onChange={(e) => onUpdateStrava({ accessToken: e.target.value })}
-              placeholder="Pega tu Strava Access Token"
-              className="w-full rounded-xl bg-[#0B0F17] border border-white/10 px-3 py-2 text-xs text-white"
-            />
-            <button
-              type="button"
-              onClick={onSyncStrava}
-              disabled={syncing || !strava.accessToken.trim()}
-              className="w-full inline-flex items-center justify-center gap-1.5 rounded-xl bg-[#FC4C02] py-2.5 text-xs font-bold text-white disabled:opacity-50"
-            >
-              <RefreshCw className={`w-3.5 h-3.5 ${syncing ? 'animate-spin' : ''}`} />
-              Probar y sincronizar carreras
-            </button>
-          </div>
-        )}
-
-        {strava.mode === 'oauth' && (
-          <div className="space-y-2.5">
-            <p className="text-[11px] text-slate-400 leading-relaxed">
-              Para <strong className="text-slate-200">Vercel o local</strong> (con renovación
-              automática): introduce tu <code>Client ID</code> y la URL de tu backend proxy (déjala
-              vacía si ya estás en Vercel o en local).
-            </p>
-            <div className="grid grid-cols-2 gap-2">
-              <input
-                type="text"
-                value={strava.clientId}
-                onChange={(e) => onUpdateStrava({ clientId: e.target.value })}
-                placeholder="Client ID (ej. 123456)"
-                className="rounded-xl bg-[#0B0F17] border border-white/10 px-3 py-2 text-xs text-white"
-              />
-              <input
-                type="url"
-                value={strava.proxyBaseUrl}
-                onChange={(e) => onUpdateStrava({ proxyBaseUrl: e.target.value })}
-                placeholder="URL Vercel (opcional)"
-                className="rounded-xl bg-[#0B0F17] border border-white/10 px-3 py-2 text-xs text-white"
-              />
-            </div>
-            <div className="flex gap-2">
-              <button
-                type="button"
-                onClick={handleStartOAuth}
-                disabled={!strava.clientId.trim()}
-                className="flex-1 rounded-xl bg-[#FC4C02] py-2.5 text-xs font-bold text-white disabled:opacity-50"
-              >
-                Conectar con Strava
-              </button>
-              {strava.accessToken && (
+        {hasPublicClientId ? (
+          <>
+            {strava.mode === 'demo' ? (
+              <div className="space-y-2.5">
+                <p className="text-xs text-slate-300 leading-relaxed">
+                  Conecta tu propia cuenta de Strava en un clic. Tus datos y entrenamientos se
+                  guardan de forma privada en este iPhone.
+                </p>
                 <button
                   type="button"
-                  onClick={onSyncStrava}
-                  disabled={syncing}
-                  className="rounded-xl bg-white/10 px-3 py-2.5 text-xs font-semibold text-white"
+                  onClick={onConnectOAuth}
+                  className="w-full rounded-xl bg-[#FC4C02] py-2.5 text-xs font-bold text-white active:scale-[0.99]"
                 >
-                  Sincronizar
+                  Conectar con mi Strava
                 </button>
-              )}
+              </div>
+            ) : (
+              <div className="space-y-2.5">
+                <div className="rounded-2xl bg-[#0B0F17] px-3 py-2.5 border border-white/5">
+                  <p className="text-xs font-semibold text-white">
+                    Conectado como {strava.athleteName || 'Atleta de Strava'}
+                  </p>
+                  <p className="text-[11px] text-slate-400">
+                    {strava.lastSyncAt
+                      ? `Última sincronización: ${new Date(strava.lastSyncAt).toLocaleString('es-ES')}`
+                      : 'Listo para sincronizar carreras'}
+                  </p>
+                </div>
+                <div className="flex gap-2">
+                  <button
+                    type="button"
+                    onClick={onSyncStrava}
+                    disabled={syncing}
+                    className="flex-1 inline-flex items-center justify-center gap-1.5 rounded-xl bg-[#FC4C02] py-2.5 text-xs font-bold text-white disabled:opacity-50"
+                  >
+                    <RefreshCw className={`w-3.5 h-3.5 ${syncing ? 'animate-spin' : ''}`} />
+                    {syncing ? 'Sincronizando...' : 'Sincronizar ahora'}
+                  </button>
+                  <button
+                    type="button"
+                    onClick={onDisconnectStrava}
+                    className="rounded-xl bg-white/10 px-3.5 py-2.5 text-xs font-semibold text-slate-200"
+                  >
+                    Desconectar
+                  </button>
+                </div>
+              </div>
+            )}
+
+            <details className="pt-1">
+              <summary className="cursor-pointer text-[11px] text-slate-400 hover:text-slate-200">
+                Configuración avanzada / desarrollador
+              </summary>
+              <div className="mt-2.5 space-y-2.5">
+                <div className="grid grid-cols-3 gap-1 rounded-xl bg-[#0B0F17] p-1">
+                  {(
+                    [
+                      { id: 'demo', label: 'Demo' },
+                      { id: 'token', label: 'Token' },
+                      { id: 'oauth', label: 'OAuth' }
+                    ] as Array<{ id: StravaConnectionMode; label: string }>
+                  ).map((m) => (
+                    <button
+                      key={m.id}
+                      type="button"
+                      onClick={() => onUpdateStrava({ mode: m.id })}
+                      className={`rounded-lg py-1.5 text-[11px] font-semibold ${
+                        strava.mode === m.id ? 'bg-[#FC4C02] text-white' : 'text-slate-400'
+                      }`}
+                    >
+                      {m.label}
+                    </button>
+                  ))}
+                </div>
+                {strava.mode === 'token' && (
+                  <div className="space-y-2">
+                    <input
+                      type="password"
+                      value={strava.accessToken}
+                      onChange={(e) => onUpdateStrava({ accessToken: e.target.value })}
+                      placeholder="Strava Access Token manual"
+                      className="w-full rounded-xl bg-[#0B0F17] border border-white/10 px-3 py-2 text-xs text-white"
+                    />
+                    <button
+                      type="button"
+                      onClick={onSyncStrava}
+                      disabled={syncing || !strava.accessToken.trim()}
+                      className="w-full rounded-xl bg-white/10 py-2 text-xs font-semibold text-white disabled:opacity-50"
+                    >
+                      Probar token manual
+                    </button>
+                  </div>
+                )}
+                {strava.mode === 'oauth' && (
+                  <div className="grid grid-cols-2 gap-2">
+                    <input
+                      type="text"
+                      value={strava.clientId}
+                      onChange={(e) => onUpdateStrava({ clientId: e.target.value })}
+                      placeholder="Client ID"
+                      className="rounded-xl bg-[#0B0F17] border border-white/10 px-3 py-2 text-xs text-white"
+                    />
+                    <input
+                      type="url"
+                      value={strava.proxyBaseUrl}
+                      onChange={(e) => onUpdateStrava({ proxyBaseUrl: e.target.value })}
+                      placeholder="URL Proxy (opcional)"
+                      className="rounded-xl bg-[#0B0F17] border border-white/10 px-3 py-2 text-xs text-white"
+                    />
+                  </div>
+                )}
+              </div>
+            </details>
+          </>
+        ) : (
+          <>
+            <div className="grid grid-cols-3 gap-1 rounded-xl bg-[#0B0F17] p-1">
+              {(
+                [
+                  { id: 'demo', label: 'Demo' },
+                  { id: 'token', label: 'Token (GH Pages)' },
+                  { id: 'oauth', label: 'OAuth (Vercel)' }
+                ] as Array<{ id: StravaConnectionMode; label: string }>
+              ).map((m) => (
+                <button
+                  key={m.id}
+                  type="button"
+                  onClick={() => onUpdateStrava({ mode: m.id })}
+                  className={`rounded-lg py-1.5 text-[11px] font-semibold ${
+                    strava.mode === m.id ? 'bg-[#FC4C02] text-white' : 'text-slate-400'
+                  }`}
+                >
+                  {m.label}
+                </button>
+              ))}
             </div>
-          </div>
+
+            {strava.mode === 'demo' && (
+              <p className="text-xs text-slate-400 leading-relaxed">
+                Usando actividades de ejemplo para probar el análisis de *Science of Running*.
+                Cambia a <strong className="text-slate-200">Token</strong> (para GitHub Pages) o{' '}
+                <strong className="text-slate-200">OAuth</strong> (para Vercel/local) cuando quieras
+                cargar tus carreras reales.
+              </p>
+            )}
+
+            {strava.mode === 'token' && (
+              <div className="space-y-2.5">
+                <p className="text-[11px] text-slate-400 leading-relaxed">
+                  Ideal para <strong className="text-slate-200">GitHub Pages</strong> sin servidor:
+                  en <span className="text-slate-200">strava.com/settings/api</span> copia tu{' '}
+                  <strong className="text-slate-200">Access Token</strong> (con permiso{' '}
+                  <code>activity:read_all</code>) y pégalo aquí.
+                </p>
+                <input
+                  type="password"
+                  value={strava.accessToken}
+                  onChange={(e) => onUpdateStrava({ accessToken: e.target.value })}
+                  placeholder="Pega tu Strava Access Token"
+                  className="w-full rounded-xl bg-[#0B0F17] border border-white/10 px-3 py-2 text-xs text-white"
+                />
+                <div className="flex gap-2">
+                  <button
+                    type="button"
+                    onClick={onSyncStrava}
+                    disabled={syncing || !strava.accessToken.trim()}
+                    className="flex-1 inline-flex items-center justify-center gap-1.5 rounded-xl bg-[#FC4C02] py-2.5 text-xs font-bold text-white disabled:opacity-50"
+                  >
+                    <RefreshCw className={`w-3.5 h-3.5 ${syncing ? 'animate-spin' : ''}`} />
+                    Probar y sincronizar
+                  </button>
+                  <button
+                    type="button"
+                    onClick={onDisconnectStrava}
+                    className="rounded-xl bg-white/10 px-3 py-2.5 text-xs font-semibold text-slate-200"
+                  >
+                    Desconectar
+                  </button>
+                </div>
+              </div>
+            )}
+
+            {strava.mode === 'oauth' && (
+              <div className="space-y-2.5">
+                <p className="text-[11px] text-slate-400 leading-relaxed">
+                  Para <strong className="text-slate-200">Vercel o local</strong> (con renovación
+                  automática): introduce tu <code>Client ID</code> y la URL de tu backend proxy
+                  (déjala vacía si ya estás en Vercel o en local).
+                </p>
+                <div className="grid grid-cols-2 gap-2">
+                  <input
+                    type="text"
+                    value={strava.clientId}
+                    onChange={(e) => onUpdateStrava({ clientId: e.target.value })}
+                    placeholder="Client ID (ej. 123456)"
+                    className="rounded-xl bg-[#0B0F17] border border-white/10 px-3 py-2 text-xs text-white"
+                  />
+                  <input
+                    type="url"
+                    value={strava.proxyBaseUrl}
+                    onChange={(e) => onUpdateStrava({ proxyBaseUrl: e.target.value })}
+                    placeholder="URL Vercel (opcional)"
+                    className="rounded-xl bg-[#0B0F17] border border-white/10 px-3 py-2 text-xs text-white"
+                  />
+                </div>
+                <div className="flex gap-2">
+                  <button
+                    type="button"
+                    onClick={onConnectOAuth}
+                    disabled={!strava.clientId.trim()}
+                    className="flex-1 rounded-xl bg-[#FC4C02] py-2.5 text-xs font-bold text-white disabled:opacity-50"
+                  >
+                    Conectar con Strava
+                  </button>
+                  {strava.accessToken && (
+                    <>
+                      <button
+                        type="button"
+                        onClick={onSyncStrava}
+                        disabled={syncing}
+                        className="rounded-xl bg-white/10 px-3 py-2.5 text-xs font-semibold text-white"
+                      >
+                        Sincronizar
+                      </button>
+                      <button
+                        type="button"
+                        onClick={onDisconnectStrava}
+                        className="rounded-xl bg-white/10 px-3 py-2.5 text-xs font-semibold text-slate-200"
+                      >
+                        Salir
+                      </button>
+                    </>
+                  )}
+                </div>
+              </div>
+            )}
+          </>
         )}
 
         {syncError && (

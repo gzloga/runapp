@@ -11,7 +11,7 @@ import type {
 import { createInitialAppState, formatLocalDateKey } from './lib/demoData';
 import { analyzeActivity } from './lib/running';
 import { ensureDailyLog, importStateJson, loadAppState, saveAppState } from './lib/storage';
-import { exchangeStravaCode, fetchStravaActivities } from './lib/strava';
+import { buildStravaAuthUrl, exchangeStravaCode, fetchStravaActivities } from './lib/strava';
 import { TodayTab } from './components/TodayTab';
 import { RunningTab } from './components/RunningTab';
 import { NutritionTab } from './components/NutritionTab';
@@ -202,6 +202,33 @@ export default function App() {
     }));
   };
 
+  const handleConnectStravaOAuth = () => {
+    const clientId = state.strava.clientId.trim();
+    if (!clientId) {
+      setActiveTab('profile');
+      return;
+    }
+    const redirectUri = window.location.origin + window.location.pathname;
+    window.location.href = buildStravaAuthUrl(clientId, redirectUri);
+  };
+
+  const handleDisconnectStrava = () => {
+    const fresh = createInitialAppState();
+    setSyncError(null);
+    setState((prev) => ({
+      ...prev,
+      strava: {
+        ...fresh.strava,
+        clientId: prev.strava.clientId || fresh.strava.clientId,
+        proxyBaseUrl: prev.strava.proxyBaseUrl || fresh.strava.proxyBaseUrl
+      },
+      activities: [
+        ...prev.activities.filter((a) => a.source === 'manual'),
+        ...fresh.activities
+      ]
+    }));
+  };
+
   const handleInspectActivity = (activity: StravaActivity) => {
     setSelectedActivity(activity);
     setActiveTab('running');
@@ -266,6 +293,7 @@ export default function App() {
             syncing={syncing}
             syncError={syncError}
             onSyncStrava={() => performSync()}
+            onConnectOAuth={handleConnectStravaOAuth}
             onAddManualActivity={handleAddManualActivity}
             selectedActivity={selectedActivity}
             onSelectActivity={setSelectedActivity}
@@ -296,6 +324,8 @@ export default function App() {
             onUpdateProfile={handleUpdateProfile}
             onUpdateStrava={handleUpdateStrava}
             onSyncStrava={() => performSync()}
+            onConnectOAuth={handleConnectStravaOAuth}
+            onDisconnectStrava={handleDisconnectStrava}
             onImportState={(text) => setState(importStateJson(text))}
             onResetDemo={() => setState(createInitialAppState())}
           />

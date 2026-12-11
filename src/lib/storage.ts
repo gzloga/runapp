@@ -1,17 +1,25 @@
 import type { AppState, DailyLog } from '../types';
-import { createInitialAppState } from './demoData';
+import { createInitialAppState, getEnvStravaDefaults } from './demoData';
 
 const STORAGE_KEY = 'runfuel_state_v1';
 
 export function loadAppState(): AppState {
   const fallback = createInitialAppState();
+  const envDefaults = getEnvStravaDefaults();
   try {
     const raw = window.localStorage.getItem(STORAGE_KEY);
     if (!raw) return fallback;
     const parsed = JSON.parse(raw) as Partial<AppState>;
+    const mergedStrava = { ...fallback.strava, ...(parsed.strava || {}) };
+    if (!mergedStrava.clientId && envDefaults.clientId) {
+      mergedStrava.clientId = envDefaults.clientId;
+    }
+    if (!mergedStrava.proxyBaseUrl && envDefaults.proxyBaseUrl) {
+      mergedStrava.proxyBaseUrl = envDefaults.proxyBaseUrl;
+    }
     return {
       profile: { ...fallback.profile, ...(parsed.profile || {}) },
-      strava: { ...fallback.strava, ...(parsed.strava || {}) },
+      strava: mergedStrava,
       activities: Array.isArray(parsed.activities) ? parsed.activities : fallback.activities,
       dailyLogs: parsed.dailyLogs && typeof parsed.dailyLogs === 'object' ? parsed.dailyLogs : fallback.dailyLogs
     };

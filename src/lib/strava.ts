@@ -36,11 +36,19 @@ export async function exchangeStravaCode(
   });
   const data = (await res.json()) as Record<string, unknown>;
   if (!res.ok || typeof data.access_token !== 'string') {
-    throw new Error(
+    const rawMsg =
       (typeof data.error === 'string' && data.error) ||
-        (typeof data.message === 'string' && data.message) ||
-        'No se pudo intercambiar el código OAuth con Strava.'
-    );
+      (typeof data.message === 'string' && data.message) ||
+      '';
+    const isAthleteLimit =
+      res.status === 403 ||
+      /athlete|limit|exceeded|single\s*player|capacity/i.test(rawMsg);
+    if (isAthleteLimit) {
+      throw new Error(
+        'Esta app de Strava está en "Single Player Mode" (límite 1 atleta). El administrador debe activar gratis el "Self-Service Upgrade" (hasta 10 atletas) en strava.com/settings/api.'
+      );
+    }
+    throw new Error(rawMsg || 'No se pudo intercambiar el código OAuth con Strava.');
   }
   const athlete = data.athlete as Record<string, unknown> | undefined;
   const athleteName = athlete

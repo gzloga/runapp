@@ -24,6 +24,7 @@ interface RunningTabProps {
   syncing: boolean;
   syncError: string | null;
   onSyncStrava: () => void;
+  onConnectOAuth: () => void;
   onAddManualActivity: (activity: StravaActivity) => void;
   selectedActivity: StravaActivity | null;
   onSelectActivity: (activity: StravaActivity | null) => void;
@@ -37,6 +38,7 @@ export const RunningTab: React.FC<RunningTabProps> = ({
   syncing,
   syncError,
   onSyncStrava,
+  onConnectOAuth,
   onAddManualActivity,
   selectedActivity,
   onSelectActivity,
@@ -123,12 +125,22 @@ export const RunningTab: React.FC<RunningTabProps> = ({
             </button>
             <button
               type="button"
-              onClick={strava.mode === 'demo' ? onGoToProfile : onSyncStrava}
+              onClick={
+                strava.mode === 'demo'
+                  ? strava.clientId.trim()
+                    ? onConnectOAuth
+                    : onGoToProfile
+                  : onSyncStrava
+              }
               disabled={syncing}
               className="inline-flex items-center gap-1.5 rounded-xl bg-[#FC4C02] px-3 py-2 text-xs font-semibold text-white active:scale-95 disabled:opacity-60"
             >
               <RefreshCw className={`w-3.5 h-3.5 ${syncing ? 'animate-spin' : ''}`} />
-              {strava.mode === 'demo' ? 'Conectar' : syncing ? 'Sincronizando' : 'Sincronizar'}
+              {strava.mode === 'demo'
+                ? 'Conectar Strava'
+                : syncing
+                  ? 'Sincronizando'
+                  : 'Sincronizar'}
             </button>
           </div>
         </div>
