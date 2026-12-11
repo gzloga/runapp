@@ -455,3 +455,105 @@ export function analyzeWeeklyLoad(
     progressionMessage
   };
 }
+
+export interface WeeklyBarPoint {
+  label: string;
+  km: number;
+  load: number;
+  runs: number;
+}
+
+export interface EfficiencyPoint {
+  date: string;
+  name: string;
+  paceSecPerKm: number;
+  hrrPct: number;
+  efficiencyIndex: number;
+}
+
+export interface RunningProgressStats {
+  weeklyBars: WeeklyBarPoint[];
+  efficiencySeries: EfficiencyPoint[];
+  zoneMinutes: Array<{ id: ActivityAnalysis['zoneId']; label: string; color: string; minutes: number }>;
+  totalMinutes: number;
+}
+
+export function buildRunningProgressStats(
+  activities: StravaActivity[],
+  profile: UserProfile,
+  weeksCount = 6,
+  referenceDate: Date = new Date()
+): RunningProgressStats {
+  const endMs = referenceDate.getTime();
+  const weekMs = 7 * 86400000;
+
+  const weeklyBars: WeeklyBarPoint[] = [];
+  for (let i = weeksCount - 1; i >= 0; i--) {
+    const wEnd = endMs - i * weekMs;
+    const wStart = wEnd - weekMs;
+    const inWeek = activities.filter((a) => {
+      const t = new Date(a.start_date).getTime();
+      return t >= wStart && t <= wEnd;
+    });
+    const analyses = inWeek.map((a) => analyzeActivity(a, profile));
+    const dt = new Date(wEnd);
+    const label = `${dt.getDate()}/${dt.getMonth() + 1}`;
+    weeklyBars.push({
+      label,
+      km: Math.round(analyses.reduce((s, x) => s + x.distanceKm, 0) * 10) / 10,
+      load: analyses.reduce((s, x) => s + x.trainingLoad, 0),
+      runs: analyses.length
+    });
+  }
+
+  const efficiencySeries: EfficiencyPoint[] = [...activities]
+    .sort((a, b) => a.start_date.localeCompare(b.start_date))
+    .map((a) => ({ act: a, analysis: analyzeActivity(a, profile) }))
+    .filter(({ analysis }) => analysis.hrrPct !== null && analysis.paceSecPerKm > 0)
+    .slice(-16)
+    .map(({ act, analysis }) => {
+      const speedMps = 1000 / analysis.paceSecPerKm;
+      const hrrFrac = (analysis.hrrPct as number) / 100;
+      return {
+        date: act.start_date.slice(0, 10),
+        name: act.name,
+        paceSecPerKm: Math.round(analysis.paceSecPerKm),
+        hrrPct: analysis.hrrPct as number,
+        efficiencyIndex: Math.round((speedMps / hrrFrac) * 10) / 10
+      };
+    });
+
+  const zoneTotals = new Map<ActivityAnalysis['zoneId'], number>([
+    ['E', 0],
+    ['MP', 0],
+    ['LT', 0],
+    ['VO2', 0],
+    ['AC', 0]
+  ]);
+  for (const act of activities) {
+    const an = analyzeActivity(act, profile);
+    zoneTotals.set(an.zoneId, (zoneTotals.get(an.zoneId) || 0) + an.movingTimeMin);
+  }
+
+  const zoneMeta: Array<{ id: ActivityAnalysis['zoneId']; label: string; color: string }> = [
+    { id: 'E', label: 'Suave (E)', color: '#10B981' },
+    { id: 'MP', label: 'Moderado / MP', color: '#38BDF8' },
+    { id: 'LT', label: 'Umbral (LT)', color: '#F59E0B' },
+    { id: 'VO2', label: 'VO₂ máx', color: '#FC4C02' },
+    { id: 'AC', label: 'Anaeróbico', color: '#EF4444' }
+  ];
+
+  const zoneMinutes = zoneMeta.map((z) => ({
+    ...z,
+    minutes: zoneTotals.get(z.id) || 0
+  }));
+  const totalMinutes = zoneMinutes.reduce((s, z) => s + z.minutes, 0);
+
+  return {
+    weeklyBars,
+    efficiencySeries,
+    zoneMinutes,
+    totalMinutes
+  };
+}
+

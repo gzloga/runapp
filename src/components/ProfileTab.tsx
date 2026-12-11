@@ -21,6 +21,7 @@ import {
   ACTIVITY_MULTIPLIERS,
   GOAL_LABELS,
   MONTHLY_GAIN_RATE,
+  calculateCycledTargets,
   calculateNutritionTargets
 } from '../lib/nutrition';
 import {
@@ -60,6 +61,12 @@ export const ProfileTab: React.FC<ProfileTabProps> = ({
   const { profile, strava } = state;
   const hasPublicClientId = Boolean(getEnvStravaDefaults().clientId);
   const targets = calculateNutritionTargets(profile, 0);
+  const cycledPreview = calculateCycledTargets(
+    profile,
+    'training',
+    state.activePlan ? 3 : 3,
+    0
+  );
   const hrZones = calculateHRZones(profile.age, profile.rhr, profile.customMhr);
   const paceZones = calculatePaceZones(profile.ltPaceSecPerKm);
 
@@ -517,6 +524,67 @@ export const ProfileTab: React.FC<ProfileTabProps> = ({
               className="accent-[#FC4C02] w-4 h-4"
             />
           </label>
+
+          {/* Carb Cycling Config */}
+          <div className="rounded-2xl bg-[#0B0F17] p-3 border border-white/5 space-y-2">
+            <label className="flex items-center justify-between">
+              <span className="text-slate-200 font-semibold">
+                Ciclado de carbohidratos (entreno vs. descanso)
+              </span>
+              <input
+                type="checkbox"
+                checked={profile.carbCycling?.enabled ?? false}
+                onChange={(e) =>
+                  onUpdateProfile({
+                    carbCycling: {
+                      ...profile.carbCycling,
+                      enabled: e.target.checked
+                    }
+                  })
+                }
+                className="accent-amber-400 w-4 h-4"
+              />
+            </label>
+            {profile.carbCycling?.enabled && (
+              <div className="space-y-2 pt-1">
+                <div>
+                  <label className="block text-[11px] text-slate-400 mb-1">
+                    Reducción en día de descanso (-{profile.carbCycling.restDayDropPct} %, máx. 20 %)
+                  </label>
+                  <input
+                    type="range"
+                    min="5"
+                    max="20"
+                    step="1"
+                    value={profile.carbCycling.restDayDropPct}
+                    onChange={(e) =>
+                      onUpdateProfile({
+                        carbCycling: {
+                          ...profile.carbCycling,
+                          restDayDropPct: Number(e.target.value)
+                        }
+                      })
+                    }
+                    className="w-full accent-amber-400"
+                  />
+                </div>
+                <div className="grid grid-cols-2 gap-2 text-center text-[11px]">
+                  <div className="rounded-xl bg-[#131A26] p-2">
+                    <p className="text-slate-400">Día entreno</p>
+                    <p className="font-bold text-amber-300">
+                      {cycledPreview.trainingDayKcal} kcal · {cycledPreview.trainingDayCarbsG}g HC
+                    </p>
+                  </div>
+                  <div className="rounded-xl bg-[#131A26] p-2">
+                    <p className="text-slate-400">Día descanso</p>
+                    <p className="font-bold text-sky-300">
+                      {cycledPreview.restDayKcal} kcal · {cycledPreview.restDayCarbsG}g HC
+                    </p>
+                  </div>
+                </div>
+              </div>
+            )}
+          </div>
         </div>
 
         {/* Live Nutrition Output */}

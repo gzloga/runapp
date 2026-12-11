@@ -1,8 +1,12 @@
 import React from 'react';
-import { Activity, Flame, Home, Settings, Utensils } from 'lucide-react';
+import { Activity, Dumbbell, Flame, Home, Settings, Utensils } from 'lucide-react';
 import type {
   ActiveTab,
+  ActiveTrainingPlan,
   AppState,
+  CustomRecipe,
+  DailyLog,
+  MealCategory,
   MealEntry,
   StravaActivity,
   StravaConfig,
@@ -15,11 +19,15 @@ import { buildStravaAuthUrl, exchangeStravaCode, fetchStravaActivities } from '.
 import { TodayTab } from './components/TodayTab';
 import { RunningTab } from './components/RunningTab';
 import { NutritionTab } from './components/NutritionTab';
+import { StrengthTab } from './components/StrengthTab';
 import { ProfileTab } from './components/ProfileTab';
 
 export default function App() {
   const [state, setState] = React.useState<AppState>(() => loadAppState());
   const [activeTab, setActiveTab] = React.useState<ActiveTab>('today');
+  const [strengthView, setStrengthView] = React.useState<'routine' | 'strength' | 'injuries'>(
+    'routine'
+  );
   const [selectedDate, setSelectedDate] = React.useState<string>(() => formatLocalDateKey());
   const [selectedActivity, setSelectedActivity] = React.useState<StravaActivity | null>(null);
   const [syncing, setSyncing] = React.useState(false);
@@ -29,31 +37,34 @@ export default function App() {
     saveAppState(state);
   }, [state]);
 
-  const performSync = React.useCallback(async (overrideStrava?: StravaConfig) => {
-    setSyncing(true);
-    setSyncError(null);
-    try {
-      const cfg = overrideStrava || state.strava;
-      const result = await fetchStravaActivities(cfg);
-      setState((prev) => {
-        const manualRuns = prev.activities.filter((a) => a.source === 'manual');
-        const merged = [...result.activities, ...manualRuns];
-        return {
-          ...prev,
-          strava: {
-            ...prev.strava,
-            ...(result.updatedTokens || {}),
-            lastSyncAt: new Date().toISOString()
-          },
-          activities: merged
-        };
-      });
-    } catch (err) {
-      setSyncError(err instanceof Error ? err.message : 'Error al sincronizar con Strava.');
-    } finally {
-      setSyncing(false);
-    }
-  }, [state.strava]);
+  const performSync = React.useCallback(
+    async (overrideStrava?: StravaConfig) => {
+      setSyncing(true);
+      setSyncError(null);
+      try {
+        const cfg = overrideStrava || state.strava;
+        const result = await fetchStravaActivities(cfg);
+        setState((prev) => {
+          const manualRuns = prev.activities.filter((a) => a.source === 'manual');
+          const merged = [...result.activities, ...manualRuns];
+          return {
+            ...prev,
+            strava: {
+              ...prev.strava,
+              ...(result.updatedTokens || {}),
+              lastSyncAt: new Date().toISOString()
+            },
+            activities: merged
+          };
+        });
+      } catch (err) {
+        setSyncError(err instanceof Error ? err.message : 'Error al sincronizar con Strava.');
+      } finally {
+        setSyncing(false);
+      }
+    },
+    [state.strava]
+  );
 
   // Handle OAuth redirect callback (?code=...)
   React.useEffect(() => {
@@ -85,18 +96,20 @@ export default function App() {
         setSyncing(false);
       }
     })();
-    // Run once on mount when OAuth callback code is present
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   const currentLog = ensureDailyLog(state.dailyLogs, selectedDate);
 
+  const dayActivities = React.useMemo(
+    () => state.activities.filter((a) => a.start_date.slice(0, 10) === selectedDate),
+    [state.activities, selectedDate]
+  );
+
   const stravaDayKcal = React.useMemo(
     () =>
-      state.activities
-        .filter((a) => a.start_date.slice(0, 10) === selectedDate)
-        .reduce((sum, a) => sum + analyzeActivity(a, state.profile).estimatedKcal, 0),
-    [state.activities, state.profile, selectedDate]
+      dayActivities.reduce((sum, a) => sum + analyzeActivity(a, state.profile).estimatedKcal, 0),
+    [dayActivities, state.profile]
   );
 
   const handleUpdateProfile = (patch: Partial<UserProfile>) => {
@@ -116,13 +129,33 @@ export default function App() {
   const handleAddMeal = (entry: MealEntry) => {
     setState((prev) => {
       const log = ensureDailyLog(prev.dailyLogs, selectedDate);
+      const nextRecent = entry.foodId
+        ? [entry.foodId, ...prev.recentFoodIds.filter((id) => id !== entry.foodId)].slice(0, 12)
+        : prev.recentFoodIds;
+      return {
+        ...prev,
+        recentFoodIds: nextRecent,
+        dailyLogs: {
+          ...prev.dailyLogs,
+          [selectedDate]: {
+            ...log,
+            meals: [...log.meals, entry]
+          }
+        }
+      };
+    });
+  };
+
+  const handleEditMeal = (entry: MealEntry) => {
+    setState((prev) => {
+      const log = ensureDailyLog(prev.dailyLogs, selectedDate);
       return {
         ...prev,
         dailyLogs: {
           ...prev.dailyLogs,
           [selectedDate]: {
             ...log,
-            meals: [...log.meals, entry]
+            meals: log.meals.map((m) => (m.id === entry.id ? entry : m))
           }
         }
       };
@@ -143,6 +176,55 @@ export default function App() {
         }
       };
     });
+  };
+
+  const handleCopyFromDate = (fromDate: string, category?: MealCategory) => {
+    setState((prev) => {
+      const src = prev.dailyLogs[fromDate];
+      if (!src || src.meals.length === 0) return prev;
+      const toCopy = src.meals
+        .filter((m) => (!category ? true : m.category === category))
+        .map((m, idx) => ({
+          ...m,
+          id: `copy-${Date.now()}-${idx}-${Math.random().toString(36).slice(2, 5)}`,
+          createdAt: new Date().toISOString()
+        }));
+      if (toCopy.length === 0) return prev;
+      const dest = ensureDailyLog(prev.dailyLogs, selectedDate);
+      return {
+        ...prev,
+        dailyLogs: {
+          ...prev.dailyLogs,
+          [selectedDate]: {
+            ...dest,
+            meals: [...dest.meals, ...toCopy]
+          }
+        }
+      };
+    });
+  };
+
+  const handleToggleFavoriteFood = (foodId: string) => {
+    setState((prev) => ({
+      ...prev,
+      favoriteFoodIds: prev.favoriteFoodIds.includes(foodId)
+        ? prev.favoriteFoodIds.filter((id) => id !== foodId)
+        : [foodId, ...prev.favoriteFoodIds]
+    }));
+  };
+
+  const handleSaveRecipe = (recipe: CustomRecipe) => {
+    setState((prev) => ({
+      ...prev,
+      customRecipes: [recipe, ...prev.customRecipes]
+    }));
+  };
+
+  const handleDeleteRecipe = (recipeId: string) => {
+    setState((prev) => ({
+      ...prev,
+      customRecipes: prev.customRecipes.filter((r) => r.id !== recipeId)
+    }));
   };
 
   const handleQuickWater = (deltaMl: number) => {
@@ -195,6 +277,45 @@ export default function App() {
     });
   };
 
+  const handleUpdateDailyCheckin = (patch: Partial<DailyLog>) => {
+    setState((prev) => {
+      const log = ensureDailyLog(prev.dailyLogs, selectedDate);
+      return {
+        ...prev,
+        dailyLogs: {
+          ...prev.dailyLogs,
+          [selectedDate]: {
+            ...log,
+            ...patch
+          }
+        }
+      };
+    });
+  };
+
+  const handleSetActivePlan = (plan: ActiveTrainingPlan | null) => {
+    setState((prev) => ({
+      ...prev,
+      activePlan: plan
+    }));
+  };
+
+  const handleTogglePlanWorkout = (workoutKey: string) => {
+    setState((prev) => {
+      if (!prev.activePlan) return prev;
+      const exists = prev.activePlan.completedKeys.includes(workoutKey);
+      return {
+        ...prev,
+        activePlan: {
+          ...prev.activePlan,
+          completedKeys: exists
+            ? prev.activePlan.completedKeys.filter((k) => k !== workoutKey)
+            : [...prev.activePlan.completedKeys, workoutKey]
+        }
+      };
+    });
+  };
+
   const handleAddManualActivity = (activity: StravaActivity) => {
     setState((prev) => ({
       ...prev,
@@ -238,6 +359,7 @@ export default function App() {
     { id: 'today', label: 'Hoy', icon: <Home className="w-5 h-5" /> },
     { id: 'running', label: 'Entrenos', icon: <Activity className="w-5 h-5" /> },
     { id: 'nutrition', label: 'Diario', icon: <Utensils className="w-5 h-5" /> },
+    { id: 'strength', label: 'Fuerza', icon: <Dumbbell className="w-5 h-5" /> },
     { id: 'profile', label: 'Perfil', icon: <Settings className="w-5 h-5" /> }
   ];
 
@@ -277,11 +399,22 @@ export default function App() {
             dailyLog={currentLog}
             dailyLogs={state.dailyLogs}
             activities={state.activities}
+            activePlan={state.activePlan}
             onQuickWater={handleQuickWater}
             onSetClearUrine={handleSetClearUrine}
             onSetWeight={handleSetWeight}
+            onUpdateCheckin={handleUpdateDailyCheckin}
+            onTogglePlanWorkout={handleTogglePlanWorkout}
             onInspectActivity={handleInspectActivity}
             onNavigateTab={setActiveTab}
+            onOpenInjuries={() => {
+              setStrengthView('injuries');
+              setActiveTab('strength');
+            }}
+            onOpenRoutine={() => {
+              setStrengthView('routine');
+              setActiveTab('strength');
+            }}
           />
         )}
 
@@ -290,11 +423,14 @@ export default function App() {
             profile={state.profile}
             strava={state.strava}
             activities={state.activities}
+            activePlan={state.activePlan}
             syncing={syncing}
             syncError={syncError}
             onSyncStrava={() => performSync()}
             onConnectOAuth={handleConnectStravaOAuth}
             onAddManualActivity={handleAddManualActivity}
+            onSetActivePlan={handleSetActivePlan}
+            onTogglePlanWorkout={handleTogglePlanWorkout}
             selectedActivity={selectedActivity}
             onSelectActivity={setSelectedActivity}
             onGoToProfile={() => setActiveTab('profile')}
@@ -307,12 +443,32 @@ export default function App() {
             profile={state.profile}
             dailyLog={currentLog}
             dailyLogs={state.dailyLogs}
+            activePlan={state.activePlan}
+            hasRunToday={dayActivities.length > 0}
             stravaDayKcal={stravaDayKcal}
+            favoriteFoodIds={state.favoriteFoodIds}
+            recentFoodIds={state.recentFoodIds}
+            customRecipes={state.customRecipes}
             onAddMeal={handleAddMeal}
+            onEditMeal={handleEditMeal}
             onDeleteMeal={handleDeleteMeal}
+            onCopyFromDate={handleCopyFromDate}
+            onToggleFavoriteFood={handleToggleFavoriteFood}
+            onSaveRecipe={handleSaveRecipe}
+            onDeleteRecipe={handleDeleteRecipe}
             onQuickWater={handleQuickWater}
             onSetClearUrine={handleSetClearUrine}
             onSetWeight={handleSetWeight}
+          />
+        )}
+
+        {activeTab === 'strength' && (
+          <StrengthTab
+            selectedDate={selectedDate}
+            dailyLog={currentLog}
+            dailyLogs={state.dailyLogs}
+            initialView={strengthView}
+            onUpdateCheckin={handleUpdateDailyCheckin}
           />
         )}
 
@@ -332,9 +488,9 @@ export default function App() {
         )}
       </main>
 
-      {/* Fixed Bottom Tab Bar */}
+      {/* Fixed 5-Tab Bottom Bar */}
       <nav className="fixed bottom-0 inset-x-0 z-30 bg-[#0B0F17]/90 backdrop-blur-xl border-t border-white/10 safe-bottom">
-        <div className="max-w-md mx-auto grid grid-cols-4 px-2 py-1.5">
+        <div className="max-w-md mx-auto grid grid-cols-5 px-1 py-1.5">
           {navItems.map((item) => {
             const active = activeTab === item.id;
             return (

@@ -1,0 +1,167 @@
+[
+  {
+    "id": "whey_protein",
+    "name_es": "Proteína de suero (Whey)",
+    "name_en": "Whey Protein",
+    "category": "performance_muscle",
+    "evidence_level": "beneficial",
+    "purpose": "Completar los objetivos diarios de proteína de forma práctica y económica ('comida en polvo') y aportar aminoácidos antes del entrenamiento en ayunas.",
+    "dosage": "25 g antes del entrenamiento en ayunas; o la cantidad necesaria para completar los gramos diarios de proteína.",
+    "timing": "30 minutos antes del entrenamiento en ayunas (según tabla resumen), o en cualquier momento del día para cuadrar macronutrientes.",
+    "notes": "Calificación en el libro: A (Beneficioso). Perfil de aminoácidos de máxima calidad. Para opciones veganas o sin lácteos, una mezcla 70:30 de proteína de guisante y arroz imita de forma aproximada el perfil del suero. Verificar en etiqueta ~11 % de leucina (~2,75 g por cada 25 g de proteína) y ~25 % de BCAAs (~6,25 g por cada 25 g de proteína).",
+    "cautions": "Evitar marcas que practiquen 'amino spiking' (adición de aminoácidos baratos para inflar el contenido proteico declarado) y evitar mezclas patentadas que oculten proporciones.",
+    "images": [
+      "assets/ilustraciones/nutricion/suplementacion/p142_fig1.jpg"
+    ]
+  },
+  {
+    "id": "creatine_monohydrate",
+    "name_es": "Monohidrato de creatina",
+    "name_en": "Creatine Monohydrate",
+    "category": "performance_muscle",
+    "evidence_level": "beneficial",
+    "purpose": "Potenciar la vía de los fosfágenos (fosfocreatina en los primeros ~10 segundos de actividad) para mejorar fuerza, potencia y masa muscular con uso crónico.",
+    "dosage": "5 g/día.",
+    "timing": "Todos los días, a cualquier hora del día. No requiere fase de carga ni ciclados/descansos.",
+    "notes": "Calificación en el libro: A (Beneficioso). Uno de los dos únicos suplementos ergogénicos con amplísima evidencia científica. Elegir siempre la forma monohidrato por ser la más probada, eficaz y económica frente a variantes comerciales más caras.",
+    "cautions": "Evitar consumirla junto con cafeína por posible efecto de interferencia (si entrenas por la mañana con cafeína, tomar la creatina por la tarde o noche).",
+    "images": [
+      "assets/ilustraciones/nutricion/suplementacion/p142_fig1.jpg"
+    ]
+  },
+  {
+    "id": "caffeine",
+    "name_es": "Cafeína",
+    "name_en": "Caffeine",
+    "category": "performance_muscle",
+    "evidence_level": "beneficial",
+    "purpose": "Mejorar de forma aguda el rendimiento en entrenamiento de fuerza y resistencia muscular reduciendo la percepción de la fatiga.",
+    "dosage": "200–600 mg (1,8–2,7 mg/lb o 4–6 mg/kg de peso corporal).",
+    "timing": "Aproximadamente 60 minutos antes del entrenamiento.",
+    "notes": "Calificación en el libro: A- en el texto (falta mayor investigación crónica a largo plazo) y Beneficioso en la tabla resumen. Comprar de forma aislada (p. ej. tabletas de 200 mg); en los suplementos pre-entrenamiento comerciales, la cafeína explica el ~90 % del efecto agudo.",
+    "cautions": "Evitar a última hora de la tarde o por la noche para no perjudicar la duración ni la calidad del sueño. Los metabolizadores lentos pueden requerir dosis más bajas o tomas aún más tempranas.",
+    "images": [
+      "assets/ilustraciones/nutricion/suplementacion/p142_fig1.jpg"
+    ]
+  },
+  {
+    "id": "beta_alanine",
+    "name_es": "Beta-alanina",
+    "name_en": "Beta-Alanine",
+    "category": "performance_muscle",
+    "evidence_level": "conditionally_beneficial",
+    "purpose": "Mejorar el rendimiento anaeróbico en esfuerzos de alta intensidad sostenida de ~0,5 a 10 minutos de duración.",
+    "dosage": "3–4 g/día.",
+    "timing": "Toma diaria continuada (sin horario específico indicado en la guía).",
+    "notes": "Calificación en el libro: C (Condicionalmente beneficioso). Efecto pequeño; útil principalmente en modalidades con esfuerzos prolongados de alta intensidad (como CrossFit) si entra en el presupuesto.",
+    "cautions": "Poco probable que aporte un beneficio significativo a powerlifters o fisicoculturistas; el autor no considera necesario tomarla.",
+    "images": [
+      "assets/ilustraciones/nutricion/suplementacion/p142_fig1.jpg"
+    ]
+  },
+  {
+    "id": "citrulline_malate",
+    "name_es": "Citrulina malato",
+    "name_en": "Citrulline Malate",
+    "category": "performance_muscle",
+    "evidence_level": "conditionally_beneficial",
+    "purpose": "Aumentar el óxido nítrico (vasodilatación y flujo sanguíneo hacia el músculo activo) y ayudar a eliminar el amoníaco (marcador de fatiga muscular).",
+    "dosage": "8 g.",
+    "timing": "Aproximadamente 60 minutos antes del entrenamiento.",
+    "notes": "Calificación en el libro: C (Condicionalmente beneficioso). La evidencia se inclina ligeramente a favor de su eficacia cuando se dosifica adecuadamente (estudios con resultado nulo usaron infradosificación). Opcional si entra en presupuesto.",
+    "cautions": "Sin indicios de efectos perjudiciales sobre el rendimiento; evitar mezclas patentadas donde su dosis quede oculta o por debajo de 8 g.",
+    "images": [
+      "assets/ilustraciones/nutricion/suplementacion/p142_fig1.jpg"
+    ]
+  },
+  {
+    "id": "bcaa_eaa",
+    "name_es": "BCAAs y EAAs (Aminoácidos ramificados y esenciales)",
+    "name_en": "BCAAs & EAAs",
+    "category": "not_recommended",
+    "evidence_level": "not_recommended",
+    "purpose": "Comercializados para estimular la síntesis proteica o entrenar en ayunas.",
+    "dosage": "No recomendada (excluido por falta de eficacia práctica).",
+    "timing": "No recomendado.",
+    "notes": "Calificación en el libro: C- en el texto y 'No a ambos' en la tabla resumen. Veredicto: pérdida de dinero. Si el consumo diario de proteína es adecuado no aportan beneficio; si es insuficiente, la solución es aumentar la proteína completa. En ayunas, un batido de 25 g de proteína de suero es más eficaz.",
+    "cautions": "Gasto innecesario frente a proteína completa o proteína de suero.",
+    "images": [
+      "assets/ilustraciones/nutricion/suplementacion/p142_fig1.jpg"
+    ]
+  },
+  {
+    "id": "glutamine",
+    "name_es": "Glutamina",
+    "name_en": "Glutamine",
+    "category": "not_recommended",
+    "evidence_level": "not_recommended",
+    "purpose": "Comercializada en culturismo y fitness para recuperación, masa muscular y composición corporal.",
+    "dosage": "No recomendada.",
+    "timing": "No recomendado.",
+    "notes": "Calificación en el libro: S en el texto y 'No a ambos' en la tabla resumen. Veredicto: pérdida de dinero. Es el aminoácido más abundante del cuerpo y no es esencial (el organismo lo sintetiza). No hay pruebas de mejora en composición corporal ni rendimiento; el supuesto uso gastrointestinal en preparación de competición es meramente especulativo.",
+    "cautions": "Gasto innecesario sin respaldo científico.",
+    "images": [
+      "assets/ilustraciones/nutricion/suplementacion/p142_fig1.jpg"
+    ]
+  },
+  {
+    "id": "hmb",
+    "name_es": "HMB (β-hidroxi-β-metilbutirato)",
+    "name_en": "HMB (Beta-hydroxy beta-methylbutyrate)",
+    "category": "not_recommended",
+    "evidence_level": "not_recommended",
+    "purpose": "Metabolito de la leucina investigado como presunto agente anticatabólico para aumentar fuerza y masa magra.",
+    "dosage": "No recomendada.",
+    "timing": "No recomendado.",
+    "notes": "Calificación en el libro: S en el texto y 'No a ambos' en la tabla resumen. Veredicto: pérdida de dinero. La única investigación que muestra beneficios fue financiada por una empresa vendedora y sus datos fueron seriamente cuestionados en tres cartas distintas al editor (una firmada por 17 autores, incluido Eric Helms).",
+    "cautions": "Evidencia sesgada y cuestionada; no justifica su compra.",
+    "images": [
+      "assets/ilustraciones/nutricion/suplementacion/p142_fig1.jpg"
+    ]
+  },
+  {
+    "id": "multivitamin",
+    "name_es": "Multivitamínicos y multiminerales",
+    "name_en": "Multivitamins & Multiminerals",
+    "category": "health",
+    "evidence_level": "beneficial",
+    "purpose": "Cubrir posibles carencias subclínicas de micronutrientes (como zinc para el metabolismo, hierro para la fuerza y calcio para la salud ósea) y aportar un pequeño beneficio protector a largo plazo.",
+    "dosage": "Dosis regular diaria (1 comprimido/día).",
+    "timing": "Diariamente, preferiblemente tras confirmar necesidad con análisis de sangre.",
+    "notes": "Calificación en el libro: A (Beneficioso). Uso seguro en dosis estándar de un comprimido diario.",
+    "cautions": "Realizar un análisis de sangre previo para no suplementar micronutrientes en exceso ni ignorar deficiencias existentes. Evitar paquetes en bolsas gigantes o de múltiples píldoras por riesgo de megadosis vitamínicas con consecuencias negativas.",
+    "images": [
+      "assets/ilustraciones/nutricion/suplementacion/p142_fig1.jpg"
+    ]
+  },
+  {
+    "id": "omega_3_epa_dha",
+    "name_es": "Ácidos grasos esenciales Omega-3 (EPA y DHA)",
+    "name_en": "Essential Fatty Acids (EPA & DHA)",
+    "category": "health",
+    "evidence_level": "conditionally_beneficial",
+    "purpose": "Aportar beneficios cardiovasculares y de salud general: reducción de síntomas de depresión, menor riesgo de muerte cardíaca, disminución de la presión arterial y reducción de la circunferencia de la cintura.",
+    "dosage": "1–2 g combinados de EPA y DHA al día.",
+    "timing": "Diariamente cuando la ingesta dietética de pescado graso sea insuficiente.",
+    "notes": "Calificación en el libro: C (Condicionalmente beneficioso). Innecesario si se consume pescado graso 2 veces por semana o más. Como alternativa para quienes no comen pescado, existen suplementos de algas.",
+    "cautions": "Revisar la etiqueta nutricional: 1 g de aceite de pescado no equivale a 1 g combinado de EPA y DHA; la concentración real varía mucho entre productos.",
+    "images": [
+      "assets/ilustraciones/nutricion/suplementacion/p142_fig1.jpg"
+    ]
+  },
+  {
+    "id": "vitamin_d3",
+    "name_es": "Vitamina D3",
+    "name_en": "Vitamin D3",
+    "category": "health",
+    "evidence_level": "conditionally_beneficial",
+    "purpose": "Prevenir o corregir la insuficiencia de vitamina D cuando la exposición solar es insuficiente, apoyando la función inmunológica y la salud ósea.",
+    "dosage": "20–80 UI/kg/día (9–36 UI/lb/día; en la tabla impresa del libro aparece la errata '9-36 UI/lg') si 25(OH)D < 75 nmol/L (30 ng/ml).",
+    "timing": "Diariamente durante periodos de baja exposición solar o insuficiencia confirmada en analítica.",
+    "notes": "Calificación en el libro: C (Condicionalmente beneficioso). La vitamina D3 es la forma de mejor absorción. La luz solar a través de una ventana no sintetiza vitamina D. Corregir deficiencias reduce riesgos de osteoporosis y mejora la inmunidad, aunque no está claro su efecto directo en el entrenamiento de fuerza.",
+    "cautions": "Realizar análisis de sangre previo (25(OH)D). La pauta debe ajustarse o suspenderse por completo en meses de verano o climas con suficiente exposición solar.",
+    "images": [
+      "assets/ilustraciones/nutricion/suplementacion/p142_fig1.jpg"
+    ]
+  }
+]

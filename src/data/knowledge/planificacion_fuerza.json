@@ -1,0 +1,127 @@
+{
+  "source_pages": [98, 99],
+  "rationale": {
+    "benefits": [
+      "Mejora el rendimiento y la economía de carrera.",
+      "Reduce el riesgo de lesión aumentando la potencia y robustez frente a impactos repetitivos y cargas crecientes.",
+      "Actúa como entrenamiento cruzado complementario."
+    ],
+    "tendon_stiffness": {
+      "elastic_energy_contribution": "Hasta la mitad del trabajo total de cada zancada proviene del almacenamiento y liberación de energía elástica en los tendones.",
+      "running_load_bw": "2.5-3x peso corporal durante contactos breves.",
+      "strength_advantage": "El entrenamiento pesado de resistencia aplica cargas mayores que la carrera durante más tiempo bajo tensión, aumentando la rigidez tendinosa para almacenar y liberar más energía."
+    }
+  },
+  "regimen_rules": {
+    "beginner_no_injury": {
+      "exercises_per_session": {
+        "min": 3,
+        "max": 5
+      },
+      "target_areas": [
+        "cadera",
+        "muslo",
+        "pantorrilla"
+      ],
+      "frequency_per_week": 2,
+      "minimum_weeks_for_gains": 6,
+      "rest_between_sets_min": {
+        "min": 2,
+        "max": 3
+      },
+      "execution": "Realizar las series y repeticiones indicadas en cada lado del cuerpo (trabajo unilateral), alternando lados entre series.",
+      "intensity_cue": "Usar suficiente resistencia para que los músculos lleguen fatigados al final de cada serie."
+    },
+    "rehabilitation": "Si se rehabilita una lesión específica, seguir las indicaciones de un fisioterapeuta."
+  },
+  "caution": {
+    "pain_threshold_stop": 3,
+    "pain_scale": "0-10",
+    "rule": "Si el dolor supera 3/10, suspender el ejercicio hasta recibir indicación médica o fisioterapéutica. Ante cualquier dolor durante la práctica, consultar a un fisioterapeuta."
+  },
+  "progression_criteria": {
+    "when_to_progress": "Cuando existan progresiones específicas en el ejercicio, seguirlas; en caso contrario, avanzar cuando el ejercicio ya no resulte exigente.",
+    "methods": [
+      "Pasar a una variación más difícil o a un ejercicio más avanzado.",
+      "Añadir peso con mancuernas (si la postura lo permite) o usando una mochila con peso.",
+      "Aumentar la resistencia de las bandas elásticas."
+    ]
+  },
+  "functional_classification": {
+    "propulsion_only": [
+      "hip_extension",
+      "step_up",
+      "hamstring_ball_roll_in"
+    ],
+    "grf_absorption_only": [
+      "hip_hike",
+      "step_down"
+    ],
+    "both_propulsion_and_grf_absorption": [
+      "lunge",
+      "box_jump",
+      "single_leg_hop",
+      "heel_drop",
+      "traditional_deadlift",
+      "romanian_deadlift",
+      "single_leg_ball_squat"
+    ],
+    "rule": "Incluir una combinación de ejercicios de absorción de GRF y de capacidad propulsiva en la rutina habitual."
+  },
+  "injury_prevention_and_rehab_mapping": {
+    "iliotibial_band_pain": [
+      "hip_hike",
+      "standing_hip_rotation",
+      "single_leg_ball_squat",
+      "step_down",
+      "step_up",
+      "hip_extension",
+      "lunge",
+      "box_jump"
+    ],
+    "patellofemoral_pain": [
+      "hip_hike",
+      "standing_hip_rotation",
+      "step_down",
+      "step_up",
+      "single_leg_ball_squat",
+      "traditional_deadlift",
+      "lunge",
+      "box_jump",
+      "single_leg_hop"
+    ],
+    "achilles_tendinopathy": [
+      "heel_drop",
+      "calf_stretch",
+      "single_leg_hop"
+    ],
+    "hamstring_tendinopathy": [
+      "hamstring_ball_roll_in",
+      "hip_extension",
+      "traditional_deadlift",
+      "romanian_deadlift"
+    ],
+    "plantar_heel_pain": [
+      "resisted_toe",
+      "foot_doming",
+      "ankle_turn_in",
+      "single_leg_hop"
+    ],
+    "ankle_sprains_and_chronic_instability": [
+      "ankle_turn_out",
+      "ankle_turn_in",
+      "resisted_toe",
+      "foot_doming",
+      "single_leg_hop"
+    ]
+  },
+  "equipment_recommended_home": [
+    "bandas de resistencia de intensidad creciente",
+    "cajón o escalón alto (30 cm / 12 in) y bajo (15 cm / 6 in)",
+    "esterilla de ejercicio",
+    "barra para peso muerto",
+    "mancuernas de distintos pesos",
+    "mochila para añadir pesos",
+    "pelota de ejercicio (55 cm / 21.5 in o 65 cm / 26 in de diámetro)"
+  ]
+}

@@ -19,7 +19,7 @@ def slugify(text: str) -> str:
     return slug or "alimento"
 
 
-def parse_num(raw: str | None) -> float:
+def parse_num(raw: str | None, decimals: int = 1) -> float:
     if raw is None:
         return 0.0
     s = raw.strip().replace(",", ".")
@@ -27,14 +27,18 @@ def parse_num(raw: str | None) -> float:
         return 0.0
     try:
         val = float(s)
-        return round(val, 1) if math.isfinite(val) else 0.0
+        return round(val, decimals) if math.isfinite(val) else 0.0
     except ValueError:
         return 0.0
 
 
 def main() -> None:
     app_dir = Path(__file__).resolve().parent.parent
-    xlsx_path = app_dir.parent / "composicion_nutricional_alimentos.xlsx"
+    candidates = [
+        app_dir.parent / "composicion_nutricional_alimentos.xlsx",
+        app_dir.parent.parent / "composicion_nutricional_alimentos.xlsx",
+    ]
+    xlsx_path = next((p for p in candidates if p.exists()), candidates[0])
     out_path = app_dir / "src" / "data" / "foods.json"
     out_path.parent.mkdir(parents=True, exist_ok=True)
 
@@ -74,8 +78,8 @@ def main() -> None:
         if not food_name or food_name.isdigit() or not nutrient:
             continue
 
-        per_100 = parse_num(vals[2])
-        per_serving = parse_num(vals[3])
+        per_100 = parse_num(vals[2], 2)
+        per_serving = parse_num(vals[3], 2)
         by_food.setdefault(food_name, {})[nutrient] = (per_100, per_serving)
 
     used_ids: set[str] = set()
@@ -89,6 +93,17 @@ def main() -> None:
         fat_100, _ = nutrients.get("Lípidos totales (g)", (0.0, 0.0))
         fiber_100, _ = nutrients.get("Fibra (g)", (0.0, 0.0))
         water_100, water_serv = nutrients.get("Agua (g)", (0.0, 0.0))
+
+        micros = {
+            "iron": round(nutrients.get("Hierro (mg)", (0.0, 0.0))[0], 2),
+            "calcium": round(nutrients.get("Calcio (mg)", (0.0, 0.0))[0], 1),
+            "magnesium": round(nutrients.get("Magnesio (mg)", (0.0, 0.0))[0], 1),
+            "zinc": round(nutrients.get("Zinc (mg)", (0.0, 0.0))[0], 2),
+            "sodium": round(nutrients.get("Sodio (mg)", (0.0, 0.0))[0], 1),
+            "potassium": round(nutrients.get("Potasio (mg)", (0.0, 0.0))[0], 1),
+            "vitC": round(nutrients.get("Vitamina C (mg)", (0.0, 0.0))[0], 1),
+            "vitD": round(nutrients.get("Vitamina D (μg)", (0.0, 0.0))[0], 2),
+        }
 
         if kcal_100 > 0 and kcal_serv > 0:
             serving_g = round((kcal_serv / kcal_100) * 100)
@@ -110,13 +125,14 @@ def main() -> None:
             {
                 "id": unique_id,
                 "name": name,
-                "kcal": kcal_100,
-                "protein": prot_100,
-                "carbs": carbs_100,
-                "fat": fat_100,
-                "fiber": fiber_100,
-                "water": water_100,
+                "kcal": round(kcal_100, 1),
+                "protein": round(prot_100, 1),
+                "carbs": round(carbs_100, 1),
+                "fat": round(fat_100, 1),
+                "fiber": round(fiber_100, 1),
+                "water": round(water_100, 1),
                 "servingG": serving_g,
+                "micros": micros,
             }
         )
 

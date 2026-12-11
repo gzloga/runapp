@@ -1,4 +1,4 @@
-const CACHE_NAME = 'runfuel-v1';
+const CACHE_NAME = 'runfuel-v2';
 const SHELL_URLS = ['./', './index.html', './manifest.webmanifest', './icons/apple-touch-icon.png'];
 
 self.addEventListener('install', (event) => {

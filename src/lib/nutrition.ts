@@ -2,6 +2,7 @@ import type {
   ActivityLevel,
   DailyLog,
   ExperienceLevel,
+  Micronutrients,
   NutritionGoal,
   Sex,
   UserProfile
@@ -425,3 +426,167 @@ export function getHydrationStatus(
     statusLabel
   };
 }
+
+export interface CycledNutritionResult extends NutritionTargets {
+  cyclingLabel: string | null;
+  dayType: 'training' | 'long_run' | 'rest';
+  periWorkoutTip: string | null;
+  trainingDayKcal: number;
+  restDayKcal: number;
+  trainingDayCarbsG: number;
+  restDayCarbsG: number;
+}
+
+export function calculateCycledTargets(
+  profile: UserProfile,
+  dayType: 'training' | 'long_run' | 'rest',
+  trainingDaysPerWeek = 3,
+  extraStravaKcal = 0
+): CycledNutritionResult {
+  const base = calculateNutritionTargets(profile, 0);
+  const safeTrainDays = Math.max(1, Math.min(6, trainingDaysPerWeek));
+  const restDays = 7 - safeTrainDays;
+  const maxDropFor20Cap = (0.2 * safeTrainDays) / restDays;
+  const requestedDrop = Math.min(0.2, Math.max(0, (profile.carbCycling?.restDayDropPct ?? 10) / 100));
+  const effectiveDrop = Math.min(requestedDrop, maxDropFor20Cap);
+
+  const restDayKcal = Math.max(1200, Math.round(base.baseTargetKcal * (1 - effectiveDrop)));
+  const trainingDayKcal = Math.round(
+    (base.baseTargetKcal * 7 - restDayKcal * restDays) / safeTrainDays
+  );
+
+  const buildDayMacros = (kcal: number, fatDeltaG: number) => {
+    const minFatG = profile.weightKg * 0.5;
+    const fatG = Math.max(roundTo5(minFatG), base.fatG + fatDeltaG);
+    const minCarbsG = profile.weightKg * 1.0;
+    const rem = Math.max(0, kcal - base.proteinG * 4 - fatG * 9);
+    const carbsG = Math.max(roundTo5(minCarbsG), roundTo5(rem / 4));
+    return { fatG, carbsG };
+  };
+
+  const trainMacros = buildDayMacros(trainingDayKcal, -5);
+  const restMacros = buildDayMacros(restDayKcal, 5);
+
+  const enabled = Boolean(profile.carbCycling?.enabled);
+  const stravaBonus = profile.addStravaCaloriesToTarget ? Math.round(extraStravaKcal) : 0;
+
+  let activeKcal = base.baseTargetKcal + stravaBonus;
+  let activeFatG = base.fatG;
+  let activeCarbsG = base.carbsG;
+  let cyclingLabel: string | null = null;
+
+  if (enabled) {
+    if (dayType === 'rest') {
+      activeKcal = restDayKcal + stravaBonus;
+      activeFatG = restMacros.fatG;
+      activeCarbsG = restMacros.carbsG;
+      cyclingLabel = `Día descanso (-${Math.round(effectiveDrop * 100)}% kcal)`;
+    } else {
+      activeKcal = trainingDayKcal + stravaBonus;
+      activeFatG = trainMacros.fatG;
+      activeCarbsG = trainMacros.carbsG;
+      cyclingLabel =
+        dayType === 'long_run' ? 'Tirada larga (+HC energía)' : 'Día entreno (+HC)';
+    }
+    if (stravaBonus > 0) {
+      activeCarbsG = roundTo5(activeCarbsG + stravaBonus / 4);
+    }
+  } else if (stravaBonus > 0) {
+    const withStrava = calculateNutritionTargets(profile, stravaBonus);
+    activeKcal = withStrava.targetKcal;
+    activeFatG = withStrava.fatG;
+    activeCarbsG = withStrava.carbsG;
+  }
+
+  let periWorkoutTip: string | null = null;
+  if (dayType !== 'rest') {
+    const postCho = Math.round(profile.weightKg * 1.5);
+    const postPro = Math.round(profile.weightKg * 0.3);
+    periWorkoutTip =
+      dayType === 'long_run'
+        ? `Tirada larga: come 2–3 h antes; si supera 90 min ingiere 30–60 g CHO/h y post-entreno (<2 h) ~${postCho} g CHO + ${postPro} g prot.`
+        : `Día de carrera: comida pre-entreno 2–3 h antes y recuperación (<2 h) con ~${postCho} g CHO + ${postPro} g proteína.`;
+  }
+
+  return {
+    ...base,
+    targetKcal: activeKcal,
+    fatG: activeFatG,
+    carbsG: activeCarbsG,
+    cyclingLabel,
+    dayType,
+    periWorkoutTip,
+    trainingDayKcal,
+    restDayKcal,
+    trainingDayCarbsG: trainMacros.carbsG,
+    restDayCarbsG: restMacros.carbsG
+  };
+}
+
+export const EMPTY_MICROS: Micronutrients = {
+  iron: 0,
+  calcium: 0,
+  magnesium: 0,
+  zinc: 0,
+  sodium: 0,
+  potassium: 0,
+  vitC: 0,
+  vitD: 0
+};
+
+export function scaleMicros(micros: Micronutrients | undefined, factor: number): Micronutrients {
+  if (!micros) return { ...EMPTY_MICROS };
+  return {
+    iron: Math.round(micros.iron * factor * 100) / 100,
+    calcium: Math.round(micros.calcium * factor * 10) / 10,
+    magnesium: Math.round(micros.magnesium * factor * 10) / 10,
+    zinc: Math.round(micros.zinc * factor * 100) / 100,
+    sodium: Math.round(micros.sodium * factor * 10) / 10,
+    potassium: Math.round(micros.potassium * factor * 10) / 10,
+    vitC: Math.round(micros.vitC * factor * 10) / 10,
+    vitD: Math.round(micros.vitD * factor * 100) / 100
+  };
+}
+
+export function sumDailyMicros(log: DailyLog | undefined): Micronutrients {
+  if (!log) return { ...EMPTY_MICROS };
+  return log.meals.reduce<Micronutrients>(
+    (acc, m) => {
+      const x = m.micros;
+      if (!x) return acc;
+      return {
+        iron: Math.round((acc.iron + x.iron) * 100) / 100,
+        calcium: Math.round((acc.calcium + x.calcium) * 10) / 10,
+        magnesium: Math.round((acc.magnesium + x.magnesium) * 10) / 10,
+        zinc: Math.round((acc.zinc + x.zinc) * 100) / 100,
+        sodium: Math.round((acc.sodium + x.sodium) * 10) / 10,
+        potassium: Math.round((acc.potassium + x.potassium) * 10) / 10,
+        vitC: Math.round((acc.vitC + x.vitC) * 10) / 10,
+        vitD: Math.round((acc.vitD + x.vitD) * 100) / 100
+      };
+    },
+    { ...EMPTY_MICROS }
+  );
+}
+
+export interface MicroRdiItem {
+  key: keyof Micronutrients;
+  label: string;
+  unit: string;
+  target: number;
+  deficitRisk: boolean;
+}
+
+export function getMicronutrientRDIs(sex: Sex): MicroRdiItem[] {
+  return [
+    { key: 'iron', label: 'Hierro', unit: 'mg', target: sex === 'female' ? 18 : 8, deficitRisk: true },
+    { key: 'calcium', label: 'Calcio', unit: 'mg', target: 1000, deficitRisk: true },
+    { key: 'magnesium', label: 'Magnesio', unit: 'mg', target: sex === 'female' ? 310 : 400, deficitRisk: true },
+    { key: 'zinc', label: 'Zinc', unit: 'mg', target: sex === 'female' ? 8 : 11, deficitRisk: true },
+    { key: 'vitD', label: 'Vitamina D', unit: 'µg', target: 15, deficitRisk: true },
+    { key: 'vitC', label: 'Vitamina C', unit: 'mg', target: sex === 'female' ? 75 : 90, deficitRisk: false },
+    { key: 'potassium', label: 'Potasio', unit: 'mg', target: sex === 'female' ? 2600 : 3400, deficitRisk: false },
+    { key: 'sodium', label: 'Sodio', unit: 'mg', target: 2000, deficitRisk: false }
+  ];
+}
+

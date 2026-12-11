@@ -33,6 +33,11 @@ export const DEFAULT_PROFILE: UserProfile = {
   fatPercent: 22,
   useHeightProteinRule: false,
   addStravaCaloriesToTarget: false,
+  carbCycling: {
+    enabled: false,
+    trainingDayBoostPct: 12,
+    restDayDropPct: 10
+  },
   rhr: 54,
   ltPaceSecPerKm: 285, // 4:45/km
   waterTargetMl: 2500
@@ -232,6 +237,10 @@ export function createInitialAppState(): AppState {
       athleteName: 'Modo Demo'
     },
     activities: createDemoActivities(),
-    dailyLogs: createDemoDailyLogs()
+    dailyLogs: createDemoDailyLogs(),
+    favoriteFoodIds: ['platano', 'huevo-de-gallina', 'arroz-blanco'],
+    recentFoodIds: [],
+    customRecipes: [],
+    activePlan: null
   };
 }

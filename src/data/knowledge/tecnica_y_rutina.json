@@ -1,0 +1,181 @@
+{
+  "running_cycle": {
+    "overview": {
+      "stance_percentage": 40,
+      "swing_percentage": 60,
+      "notes": "La mayoría de las lesiones ocurren durante la fase de apoyo (stance), donde se absorben y reciclan las fuerzas de reacción del suelo (GRF)."
+    },
+    "phases": [
+      {
+        "id": "early_loading",
+        "name_es": "Apoyo inicial (Carga temprana)",
+        "name_en": "Early Loading Phase",
+        "duration_note": "Primer 15-20 % de la fase de apoyo",
+        "mechanics": "Contacto inicial con el suelo, desaceleración vertical, atenuación de la GRF y almacenamiento de energía elástica en tendones y tejidos conectivos.",
+        "upper_body": "Torso y brazos rotan para contrarrestar las fuerzas del tren inferior y mantener el equilibrio.",
+        "upper_leg": "La cadera inicia el apoyo extendiéndose (glúteos e isquiotibiales); el cuádriceps se alarga excéntricamente para frenar la flexión de rodilla.",
+        "lower_leg": "El pie prona y el tobillo y la rodilla se flexionan para absorber la GRF."
+      },
+      {
+        "id": "midstance",
+        "name_es": "Apoyo medio",
+        "name_en": "Midstance Phase",
+        "duration_note": "Transición entre carga temprana y apoyo terminal",
+        "mechanics": "Transición de absorber GRF a liberar energía elástica reciclada mientras la extremidad soporta la carga máxima.",
+        "upper_body": "Torso y brazos mantienen el equilibrio rotacional e inician la transición hacia la propulsión.",
+        "upper_leg": "El cuádriceps pasa de alargarse a acortarse para extender la rodilla; glúteos e isquiotibiales se acortan para impulsar el cuerpo.",
+        "lower_leg": "Rodilla y tobillo alcanzan su flexión máxima y el pie su pronación máxima antes de extenderse y supinar para propulsar."
+      },
+      {
+        "id": "terminal_stance",
+        "name_es": "Apoyo terminal",
+        "name_en": "Terminal Stance Phase",
+        "duration_note": "Último 20 % de la fase de apoyo, culminando en el despegue (toe-off)",
+        "mechanics": "Cadera, rodilla y tobillo alcanzan extensión máxima para impulsar el cuerpo hacia delante y arriba; tras el despegue inicia la flexión para el balanceo.",
+        "upper_body": "Un brazo impulsa hacia delante y el otro hacia atrás para equilibrar los extremos opuestos del tren inferior.",
+        "upper_leg": "Cadera completamente extendida por acción de glúteos e isquiotibiales; flexores de cadera se estiran para asistir el recobro.",
+        "lower_leg": "Rodilla y tobillo en extensión completa con flexores plantares impulsando el pie fuera del suelo."
+      },
+      {
+        "id": "swing_and_float",
+        "name_es": "Fase de balanceo y vuelo",
+        "name_en": "Swing Phase and Float",
+        "duration_note": "Aproximadamente el 60 % del ciclo completo; incluye dos subfases de vuelo (float)",
+        "mechanics": "Flexión rápida de cadera para adelantar la pierna; en la subfase de vuelo ambos pies están en el aire (diferencia clave frente a caminar). En balanceo tardío la rodilla se extiende preparando el siguiente apoyo.",
+        "upper_body": "Torso y brazos rotan en dirección opuesta para preparar el apoyo contralateral.",
+        "upper_leg": "Glúteos e isquiotibiales se relajan; el retroceso elástico de los flexores de cadera ayuda a lanzar la pierna hacia delante.",
+        "lower_leg": "Rodilla y tobillo permanecen flexionados para acortar el péndulo de la pierna y reducir el esfuerzo."
+      }
+    ],
+    "images": [
+      "assets/ilustraciones/lesiones/ciclo_de_carrera_p066.jpg",
+      "assets/ilustraciones/lesiones/ciclo_de_carrera_p067.jpg",
+      "assets/ilustraciones/lesiones/ciclo_de_carrera_p068.jpg",
+      "assets/ilustraciones/lesiones/ciclo_de_carrera_p069.jpg"
+    ]
+  },
+  "running_form_cues": [
+    {
+      "id": "posture_tall",
+      "area": "postura",
+      "cue_es": "Mantente erguido e imagina un hilo que tira de tu cabeza hacia arriba; mira al horizonte.",
+      "cue_en": "Stay tall and maintain a forwards gaze",
+      "avoid_es": "Encorvarse hacia delante, inclinarse demasiado desde la cintura o mirar hacia abajo a los pies."
+    },
+    {
+      "id": "shoulders_relaxed",
+      "area": "hombros",
+      "cue_es": "Mantén los hombros bajos y relajados; imagina líneas horizontales paralelas entre hombros y caderas.",
+      "cue_en": "Keep shoulders low; keep hips and shoulders level and parallel",
+      "avoid_es": "Subir los hombros hacia las orejas por tensión."
+    },
+    {
+      "id": "arms_90_degrees",
+      "area": "brazos",
+      "cue_es": "Flexiona los codos a unos 90°, bracea adelante y atrás, con manos semicerradas sin tensión y palmas hacia dentro.",
+      "cue_en": "Elbows bent around 90°, swing forwards and back, unclenched fists",
+      "avoid_es": "Cruzar los brazos por delante del cuerpo o apretar los puños."
+    },
+    {
+      "id": "core_dissociation",
+      "area": "core",
+      "cue_es": "Mantén el core firme para minimizar la rotación excesiva; imagina un hilo tirando del ombligo hacia delante.",
+      "cue_en": "Strong core keeps hip and torso rotation to a minimum",
+      "avoid_es": "Rotación excesiva de torso o cadera y falta de estabilidad pélvica."
+    },
+    {
+      "id": "feet_and_stride",
+      "area": "pies_y_zancada",
+      "cue_es": "Aterriza suavemente justo por delante del centro de masas como si tus pies fueran resortes; no dejes que las piernas crucen la línea media.",
+      "cue_en": "Land feet lightly just in front of centre of mass; do not cross the midline",
+      "avoid_es": "Hacer overstriding (aterrizar muy por delante generando fuerzas de frenado) o cruzar los pies."
+    }
+  ],
+  "gait_adjustments": [
+    {
+      "id": "increase_cadence",
+      "target": "overstriding_y_oscilacion_vertical",
+      "recommendation": "Aumentar la cadencia un 5-10 % (por ejemplo con metrónomo) y usar la clave \"aterrizar suavemente\" o \"techo bajo\".",
+      "benefits": [
+        "Reduce fuerzas verticales y de frenado",
+        "Disminuye la demanda glútea y la carga en rodilla y tendón de Aquiles",
+        "Reduce la oscilación vertical"
+      ]
+    },
+    {
+      "id": "widen_step_width",
+      "target": "paso_estrecho",
+      "recommendation": "Aplicar la clave \"correr con las rodillas separadas\" para que se vea espacio entre las rodillas y los pies no crucen la línea media.",
+      "benefits": [
+        "Ayuda en dolor de banda iliotibial, dolor patelofemoral y disfunción del tibial posterior"
+      ]
+    }
+  ],
+  "running_routine": {
+    "pre_run": [
+      {
+        "step": 1,
+        "id": "warm_up_jog",
+        "name_es": "Trote de calentamiento",
+        "name_en": "Warm-up jog",
+        "duration_minutes": "10-15",
+        "purpose": "Elevar temperatura corporal, mejorar el flujo sanguíneo muscular y preparar el sistema neuromuscular.",
+        "exercises": []
+      },
+      {
+        "step": 2,
+        "id": "dynamic_stretches_and_drills",
+        "name_es": "Estiramientos dinámicos y drills",
+        "name_en": "Stretches and drills",
+        "duration_minutes": "10-15",
+        "purpose": "Llevar las articulaciones al rango de movimiento de carrera y preparar el sistema neuromuscular; reduce hasta un 50 % el riesgo de lesiones por sobreuso.",
+        "guidelines": {
+          "dynamic_stretches": "Empezar con rango corto y velocidad lenta, progresando a mayor amplitud y velocidad; detectar asimetrías.",
+          "drills": "Realizar 2-3 veces por semana en un tramo despejado de 40-50 m, 15-20 repeticiones por pierna."
+        },
+        "exercises": [
+          "forward_leg_swing",
+          "side_leg_swing",
+          "calf_stretch",
+          "running_as",
+          "running_bs",
+          "running_cs",
+          "strides",
+          "bounding",
+          "carioca"
+        ]
+      }
+    ],
+    "post_run": [
+      {
+        "step": 1,
+        "id": "recovery_jog",
+        "name_es": "Trote de recuperación",
+        "name_en": "Recovery jog",
+        "duration_minutes": "10-15",
+        "purpose": "Bajar progresivamente la frecuencia cardiaca y sumar volumen suave tras sesiones intensas (no necesario tras rodajes suaves).",
+        "exercises": []
+      },
+      {
+        "step": 2,
+        "id": "recovery_stretches",
+        "name_es": "Estiramientos de recuperación",
+        "name_en": "Recovery stretches",
+        "duration_minutes": "10",
+        "purpose": "Relajar tras entrenar, aliviar rigidez y mantener flexibilidad muscular y articular.",
+        "guidelines": {
+          "static_stretches": "Realizar solo después del ejercicio (evitar antes de correr); mantener cada estiramiento 30 segundos."
+        },
+        "exercises": [
+          "modified_pigeon",
+          "tfl_ball_release",
+          "piriformis_ball_release"
+        ]
+      }
+    ],
+    "images": [
+      "assets/ilustraciones/lesiones/rutina_de_carrera_p076.jpg",
+      "assets/ilustraciones/lesiones/rutina_de_carrera_p077.jpg"
+    ]
+  }
+}

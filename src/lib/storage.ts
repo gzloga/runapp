@@ -3,6 +3,10 @@ import { createInitialAppState, getEnvStravaDefaults } from './demoData';
 
 const STORAGE_KEY = 'runfuel_state_v1';
 
+function isValidNumericClientId(val: string | undefined): boolean {
+  return Boolean(val && /^\d+$/.test(val.trim()));
+}
+
 export function loadAppState(): AppState {
   const fallback = createInitialAppState();
   const envDefaults = getEnvStravaDefaults();
@@ -11,17 +15,36 @@ export function loadAppState(): AppState {
     if (!raw) return fallback;
     const parsed = JSON.parse(raw) as Partial<AppState>;
     const mergedStrava = { ...fallback.strava, ...(parsed.strava || {}) };
-    if (!mergedStrava.clientId && envDefaults.clientId) {
+    if (
+      isValidNumericClientId(envDefaults.clientId) &&
+      !isValidNumericClientId(mergedStrava.clientId)
+    ) {
       mergedStrava.clientId = envDefaults.clientId;
     }
     if (!mergedStrava.proxyBaseUrl && envDefaults.proxyBaseUrl) {
       mergedStrava.proxyBaseUrl = envDefaults.proxyBaseUrl;
     }
     return {
-      profile: { ...fallback.profile, ...(parsed.profile || {}) },
+      profile: {
+        ...fallback.profile,
+        ...(parsed.profile || {}),
+        carbCycling: {
+          ...fallback.profile.carbCycling,
+          ...(parsed.profile?.carbCycling || {})
+        }
+      },
       strava: mergedStrava,
       activities: Array.isArray(parsed.activities) ? parsed.activities : fallback.activities,
-      dailyLogs: parsed.dailyLogs && typeof parsed.dailyLogs === 'object' ? parsed.dailyLogs : fallback.dailyLogs
+      dailyLogs:
+        parsed.dailyLogs && typeof parsed.dailyLogs === 'object'
+          ? parsed.dailyLogs
+          : fallback.dailyLogs,
+      favoriteFoodIds: Array.isArray(parsed.favoriteFoodIds)
+        ? parsed.favoriteFoodIds
+        : fallback.favoriteFoodIds,
+      recentFoodIds: Array.isArray(parsed.recentFoodIds) ? parsed.recentFoodIds : [],
+      customRecipes: Array.isArray(parsed.customRecipes) ? parsed.customRecipes : [],
+      activePlan: parsed.activePlan ?? null
     };
   } catch {
     return fallback;
@@ -58,9 +81,22 @@ export function importStateJson(jsonText: string): AppState {
   }
   const fallback = createInitialAppState();
   return {
-    profile: { ...fallback.profile, ...parsed.profile },
+    profile: {
+      ...fallback.profile,
+      ...parsed.profile,
+      carbCycling: {
+        ...fallback.profile.carbCycling,
+        ...(parsed.profile.carbCycling || {})
+      }
+    },
     strava: { ...fallback.strava, ...(parsed.strava || {}) },
     activities: Array.isArray(parsed.activities) ? parsed.activities : [],
-    dailyLogs: parsed.dailyLogs && typeof parsed.dailyLogs === 'object' ? parsed.dailyLogs : {}
+    dailyLogs: parsed.dailyLogs && typeof parsed.dailyLogs === 'object' ? parsed.dailyLogs : {},
+    favoriteFoodIds: Array.isArray(parsed.favoriteFoodIds)
+      ? parsed.favoriteFoodIds
+      : fallback.favoriteFoodIds,
+    recentFoodIds: Array.isArray(parsed.recentFoodIds) ? parsed.recentFoodIds : [],
+    customRecipes: Array.isArray(parsed.customRecipes) ? parsed.customRecipes : [],
+    activePlan: parsed.activePlan ?? null
   };
 }

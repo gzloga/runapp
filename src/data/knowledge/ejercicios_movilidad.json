@@ -1,0 +1,492 @@
+[
+  {
+    "id": "forward_leg_swing",
+    "name_es": "Balanceo frontal de pierna",
+    "name_en": "Forward Leg Swing",
+    "category": "dynamic_stretch",
+    "muscles": [
+      "glúteo mayor",
+      "glúteo medio",
+      "isquiotibiales",
+      "gastrocnemio",
+      "sóleo",
+      "flexores de la cadera",
+      "recto femoral",
+      "tensor de la fascia lata",
+      "tibial anterior",
+      "oblicuo externo",
+      "recto abdominal"
+    ],
+    "equipment": [
+      "barandilla o respaldo de silla"
+    ],
+    "when": "pre_run",
+    "steps": [
+      "Colócate erguido sujetándote al apoyo con el brazo del mismo lado de la pierna que vas a balancear, cargando el peso en la pierna de apoyo recta y con ligera flexión en la rodilla objetivo.",
+      "Balancea la pierna objetivo hacia delante como un péndulo manteniendo una ligera flexión de rodilla, mientras llevas la mano contraria hacia los dedos del pie hasta sentir un estiramiento suave en la parte posterior del muslo, rodilla o pierna inferior.",
+      "Balancea la pierna hacia atrás dejando que su peso la lleve como un péndulo para estirar los flexores de la cadera, mientras el brazo contrario se balancea hacia atrás.",
+      "Repite el vaivén adelante-atrás en el plano sagital de forma fluida y continua."
+    ],
+    "dosage": {
+      "sets": 1,
+      "reps": "15-20+ por lado",
+      "duration_sec": null,
+      "notes": "Aumentar gradualmente la amplitud del balanceo conforme entras en calor."
+    },
+    "tips": [
+      "Mantén la pierna de apoyo recta y la rodilla objetivo con una flexión suave.",
+      "Permite cierta flexión/extensión lumbar y rotación del torso para un movimiento fluido.",
+      "Usa el impulso de péndulo sin forzar rebotes en frío."
+    ],
+    "variations": [
+      "Superar las 20 repeticiones aumentando progresivamente la altura del balanceo."
+    ],
+    "images": [
+      "assets/ilustraciones/movilidad/forward_leg_swing_p078.jpg",
+      "assets/ilustraciones/movilidad/forward_leg_swing_p079.jpg"
+    ]
+  },
+  {
+    "id": "side_leg_swing",
+    "name_es": "Balanceo lateral de pierna",
+    "name_en": "Side Leg Swing",
+    "category": "dynamic_stretch",
+    "muscles": [
+      "isquiotibiales mediales",
+      "aductores de la cadera",
+      "abductores de la cadera",
+      "rotadores externos de la cadera",
+      "glúteo mayor",
+      "iliopsoas",
+      "tensor de la fascia lata",
+      "cuádriceps",
+      "oblicuo externo"
+    ],
+    "equipment": [
+      "barandilla o respaldo de banco"
+    ],
+    "when": "pre_run",
+    "steps": [
+      "Inclínate ligeramente hacia delante sujetando el apoyo con ambas manos (agarre suave) y dejando espacio delante para que la pierna balancee libremente. Carga el peso sobre la pierna de apoyo recta.",
+      "Balancea la pierna objetivo hacia fuera en abducción como un péndulo, permitiendo una rotación externa al final (dedos hacia arriba) hasta sentir un estiramiento suave en aductores e isquiotibiales mediales.",
+      "Balancea la pierna cruzándola por delante de la pierna de apoyo, permitiendo una ligera rotación interna de cadera y pelvis al final para estirar glúteos y rotadores externos.",
+      "Mantén un movimiento fluido y continuo en el plano frontal, dejando que la pelvis acompañe."
+    ],
+    "dosage": {
+      "sets": 1,
+      "reps": "15-20+ por lado",
+      "duration_sec": null,
+      "notes": "Aumentar gradualmente el rango del balanceo conforme avanza el calentamiento."
+    },
+    "tips": [
+      "Mantén las manos relajadas sobre el apoyo y el pie de la pierna que balancea relajado.",
+      "Deja suficiente distancia respecto al apoyo para balancear sin obstáculos.",
+      "Activa los oblicuos para impulsar la rotación controlada del movimiento."
+    ],
+    "variations": [
+      "Ampliar progresivamente el rango de abducción y cruce durante la serie."
+    ],
+    "images": [
+      "assets/ilustraciones/movilidad/side_leg_swing_p080.jpg",
+      "assets/ilustraciones/movilidad/side_leg_swing_p081.jpg"
+    ]
+  },
+  {
+    "id": "calf_stretch",
+    "name_es": "Estiramiento dinámico de gemelo",
+    "name_en": "Calf Stretch",
+    "category": "dynamic_stretch",
+    "muscles": [
+      "gastrocnemio",
+      "sóleo",
+      "tendón de Aquiles",
+      "peroneo largo",
+      "tibial anterior",
+      "flexor largo del dedo gordo",
+      "cuádriceps",
+      "isquiotibiales"
+    ],
+    "equipment": [
+      "pared o barandilla estable"
+    ],
+    "when": "pre_run",
+    "steps": [
+      "Apoya las manos en la pared o barandilla y da pasos hacia atrás hasta formar un ángulo de ~45° en línea recta desde los talones hasta la coronilla, con pies juntos, talones ligeramente elevados y rodillas suaves.",
+      "Flexiona la rodilla izquierda y eleva el talón izquierdo cargando el peso en el antepié; simultáneamente empuja el talón derecho hacia el suelo extendiendo la rodilla derecha hasta sentir un estiramiento suave en la pantorrilla superior.",
+      "En cuanto sientas el estiramiento, invierte el movimiento sin mantenerlo: flexiona la rodilla derecha elevando el talón derecho mientras empujas el talón izquierdo hacia el suelo.",
+      "Alterna ambas piernas en un flujo continuo y repetitivo, bajando cada vez más el talón al entrar en calor."
+    ],
+    "dosage": {
+      "sets": 1,
+      "reps": "15-20+",
+      "duration_sec": null,
+      "notes": "No mantener el estiramiento estático; moverse de forma fluida entre fases."
+    },
+    "tips": [
+      "Mantén el cuerpo alineado y el peso sobre el antepié.",
+      "Cambia suavemente de pierna en cuanto percibas el estiramiento."
+    ],
+    "variations": [
+      "Estiramiento con rodilla flexionada (Bent knee stretch): acerca los pies al apoyo, elévate sobre los antepiés y ejecuta 15-20 repeticiones manteniendo las rodillas flexionadas para estirar el sóleo y el tendón de Aquiles."
+    ],
+    "images": [
+      "assets/ilustraciones/movilidad/calf_stretch_p082.jpg",
+      "assets/ilustraciones/movilidad/calf_stretch_p083.jpg"
+    ]
+  },
+  {
+    "id": "running_as",
+    "name_es": "Drills: Running As",
+    "name_en": "Running As",
+    "category": "drill",
+    "muscles": [
+      "flexores de la cadera",
+      "glúteos",
+      "isquiotibiales",
+      "pantorrilla",
+      "core",
+      "hombros"
+    ],
+    "equipment": [],
+    "when": "pre_run",
+    "steps": [
+      "Ponte erguido con ligera inclinación hacia delante (~10°) y mirada al frente. Eleva la rodilla derecha arriba (cadera a 90°, rodilla >90°, pie en dorsiflexión paralelo al suelo) mientras balanceas los brazos de forma exagerada.",
+      "Al impulsarte al siguiente paso, permite que el talón izquierdo se despegue del suelo para apoyar el peso sobre el antepié.",
+      "Devuelve rápidamente la pierna derecha al suelo ligeramente por delante del pie contrario, aterrizando sobre el antepié bajo tu centro de masa mientras impulsas el brazo contrario hacia atrás.",
+      "Mantente ligero de pies y avanza lentamente con pasos exagerados pero cortos."
+    ],
+    "dosage": {
+      "sets": 1,
+      "reps": "15-20 por pierna",
+      "duration_sec": null,
+      "notes": "Progresión lenta hacia delante con pasos pequeños y control postural."
+    },
+    "tips": [
+      "Mantén el pie elevado en dorsiflexión y paralelo al suelo.",
+      "Aterriza con el antepié bajo el centro de masa dando pasos cortos.",
+      "Conserva una ligera inclinación hacia delante (~10°)."
+    ],
+    "variations": [
+      "Progresar a Running Bs una vez dominada la coordinación brazo-pierna."
+    ],
+    "images": [
+      "assets/ilustraciones/movilidad/running_as_p084.jpg"
+    ]
+  },
+  {
+    "id": "running_bs",
+    "name_es": "Drills: Running Bs",
+    "name_en": "Running Bs",
+    "category": "drill",
+    "muscles": [
+      "isquiotibiales",
+      "flexores de la cadera",
+      "cuádriceps",
+      "pantorrilla",
+      "flexores dorsales del tobillo",
+      "core"
+    ],
+    "equipment": [],
+    "when": "pre_run",
+    "steps": [
+      "Ponte erguido con ligera inclinación hacia delante (~10°). Eleva la rodilla derecha arriba (cadera a 90°, rodilla >90°, tobillo en dorsiflexión) mientras balanceas los brazos en gesto exagerado de carrera y despegas el talón izquierdo.",
+      "Justo cuando empiezas a bajar la pierna hacia el suelo, extiende la rodilla con potencia para enderezar la pierna.",
+      "Barre rápidamente la pierna extendida hacia atrás por debajo de ti y aterriza con el antepié derecho bajo tu centro de masa, ligeramente por delante del pie izquierdo, impulsando el brazo izquierdo hacia atrás."
+    ],
+    "dosage": {
+      "sets": 1,
+      "reps": "15-20 por pierna (tramo corto equivalente)",
+      "duration_sec": null,
+      "notes": "Movimiento fluido similar a un skipping; priorizar suavidad y barrido activo."
+    },
+    "tips": [
+      "Mantén el tobillo en dorsiflexión durante la extensión de rodilla.",
+      "Busca un movimiento fluido y continuo evitando patadas rígidas hacia delante."
+    ],
+    "variations": [
+      "Dominar previamente Running As antes de introducir la extensión rápida de rodilla."
+    ],
+    "images": [
+      "assets/ilustraciones/movilidad/running_bs_p085.jpg"
+    ]
+  },
+  {
+    "id": "running_cs",
+    "name_es": "Drills: Running Cs",
+    "name_en": "Running Cs",
+    "category": "drill",
+    "muscles": [
+      "isquiotibiales",
+      "flexores de la cadera",
+      "cuádriceps",
+      "pantorrilla",
+      "hombros"
+    ],
+    "equipment": [],
+    "when": "pre_run",
+    "steps": [
+      "Ponte erguido con ligera inclinación hacia delante (~10°), hombros y codos relajados. Lleva rápidamente el talón derecho hacia el glúteo flexionando la rodilla al máximo, manteniendo la pierna izquierda recta al impulsarte sobre el antepié.",
+      "Tras una breve fase de vuelo, devuelve de inmediato la pierna derecha al suelo aterrizando con el antepié bajo tu centro de masa y ligeramente por delante del pie contrario.",
+      "Mueve los brazos en gesto de carrera (brazo contrario a la pierna elevada) o sujétalos a la altura de la cintura si te distrae."
+    ],
+    "dosage": {
+      "sets": 1,
+      "reps": "15-20 por pierna (tramo corto continuo)",
+      "duration_sec": null,
+      "notes": "Pasos cortos, rápidos y positivos."
+    },
+    "tips": [
+      "Mantén hombros y codos relajados.",
+      "Flexiona la rodilla todo lo posible dirigiendo el talón al glúteo sin arquear la espalda."
+    ],
+    "variations": [
+      "Sujetar las manos a la altura de la cintura para concentrarse en la cadencia y el trabajo de pies."
+    ],
+    "images": [
+      "assets/ilustraciones/movilidad/running_cs_p086.jpg"
+    ]
+  },
+  {
+    "id": "strides",
+    "name_es": "Progresiones (Strides)",
+    "name_en": "Strides",
+    "category": "drill",
+    "muscles": [
+      "glúteos",
+      "isquiotibiales",
+      "cuádriceps",
+      "flexores de la cadera",
+      "pantorrilla",
+      "core"
+    ],
+    "equipment": [],
+    "when": "pre_run",
+    "steps": [
+      "Comienza a un ritmo cómodo, erguido con ligera inclinación (~10°) y hombros relajados, aterrizando bajo las caderas con tu pisada natural (antepié o talón).",
+      "Al acelerar, impulsa con fuerza la pierna de apoyo hacia atrás (extensión completa de cadera), eleva el talón trasero y lleva la rodilla contraria con energía arriba y adelante, traccionando el pie hacia el suelo (clawing motion).",
+      "Mantén la técnica mientras alcanzas aproximadamente el 80 % de tu velocidad máxima durante los últimos 5-10 segundos, impulsando los brazos con firmeza."
+    ],
+    "dosage": {
+      "sets": null,
+      "reps": null,
+      "duration_sec": 10,
+      "notes": "Aceleración progresiva terminando con 5-10 segundos al ~80 % de la velocidad máxima."
+    },
+    "tips": [
+      "No esprintes al 100 %; busca fluidez y técnica al ~80 %.",
+      "Mantén los hombros relajados y la mirada al frente."
+    ],
+    "variations": [
+      "Exagerar ligeramente la propia mecánica de carrera a velocidad controlada."
+    ],
+    "images": [
+      "assets/ilustraciones/movilidad/strides_p087.jpg"
+    ]
+  },
+  {
+    "id": "bounding",
+    "name_es": "Saltos alternos (Bounding)",
+    "name_en": "Bounding",
+    "category": "drill",
+    "muscles": [
+      "glúteos",
+      "cuádriceps",
+      "isquiotibiales",
+      "pantorrilla",
+      "tendón de Aquiles",
+      "flexores de la cadera",
+      "core"
+    ],
+    "equipment": [],
+    "when": "pre_run",
+    "steps": [
+      "Al aterrizar, inclínate hacia delante desde el tobillo (~10°) con el peso sobre el antepié, rodilla y cadera ligeramente flexionadas y tobillo en dorsiflexión para absorber la GRF, preparando la rodilla contraria.",
+      "Empuja explosivamente en un gesto de carrera exagerado (extensión completa de cadera y rodilla y flexión plantar) proyectándote arriba y delante en un ángulo de 45°, elevando la rodilla contraria (cadera 90°, rodilla >90°) e impulsando los brazos.",
+      "Mantén brevemente la posición de sprint en el punto más alto del vuelo y aterriza suavemente para encadenar de inmediato el siguiente salto como un muelle."
+    ],
+    "dosage": {
+      "sets": null,
+      "reps": null,
+      "duration_sec": null,
+      "notes": "Ejecutar en tramos cortos buscando máxima altura y distancia con aterrizajes suaves y reactivos."
+    },
+    "tips": [
+      "Aterriza sobre el antepié absorbiendo el impacto con rodilla y tobillo flexionados.",
+      "Piensa en la pierna como un muelle que almacena GRF para el siguiente impulso."
+    ],
+    "variations": [
+      "Comenzar con saltos de amplitud moderada hasta dominar la absorción suave."
+    ],
+    "images": [
+      "assets/ilustraciones/movilidad/bounding_p088.jpg"
+    ]
+  },
+  {
+    "id": "carioca",
+    "name_es": "Carioca",
+    "name_en": "Carioca",
+    "category": "drill",
+    "muscles": [
+      "rotadores internos de la cadera",
+      "rotadores externos de la cadera",
+      "flexores de la cadera",
+      "aductores",
+      "abductores",
+      "pantorrilla",
+      "core"
+    ],
+    "equipment": [],
+    "when": "pre_run",
+    "steps": [
+      "Comienza ligeramente elevado sobre los antepiés, ágil y elástico. Para ir hacia la izquierda, da un paso lateral con el pie izquierdo hacia la izquierda.",
+      "Eleva la rodilla derecha (flexionando la cadera) y cruza el pie derecho por delante de tu cuerpo hacia la izquierda.",
+      "Vuelve a dar un paso lateral con el pie izquierdo hacia la izquierda; luego rota la cadera derecha hacia atrás y cruza la pierna derecha por detrás de la izquierda.",
+      "Contrarresta la rotación del tren inferior con los brazos. Desplázate primero en una dirección y regresa inmediatamente en la dirección opuesta para completar una serie."
+    ],
+    "dosage": {
+      "sets": 1,
+      "reps": "1 ida y vuelta por serie",
+      "duration_sec": null,
+      "notes": "Aumentar la velocidad de ejecución conforme se domina el patrón."
+    },
+    "tips": [
+      "Mantente ligero y elástico sobre los antepiés.",
+      "Usa los brazos para equilibrar la rotación de la cadera."
+    ],
+    "variations": [
+      "Incrementar progresivamente la velocidad del desplazamiento lateral."
+    ],
+    "images": [
+      "assets/ilustraciones/movilidad/carioca_p089.jpg"
+    ]
+  },
+  {
+    "id": "modified_pigeon",
+    "name_es": "Paloma modificada",
+    "name_en": "Modified Pigeon",
+    "category": "recovery_stretch",
+    "muscles": [
+      "piriforme",
+      "rotadores externos profundos de la cadera",
+      "glúteo mayor",
+      "glúteo medio",
+      "aductor mayor",
+      "tensor de la fascia lata",
+      "isquiotibiales",
+      "cuádriceps",
+      "extensores espinales"
+    ],
+    "equipment": [
+      "esterilla (opcional)"
+    ],
+    "when": "post_run",
+    "steps": [
+      "Colócate en cuadrupedia con codos rectos, muñecas bajo los hombros, rodillas bajo las caderas, espalda plana y columna neutra.",
+      "Pasa el pie derecho por delante de la rodilla izquierda de modo que la rodilla derecha quede alineada con el hombro izquierdo, permitiendo que la cadera derecha rote ligeramente hacia fuera.",
+      "Flexiona los codos bajo los hombros apoyándote en los antebrazos y desliza lentamente la pierna izquierda hacia atrás para bajar las caderas, dejando que el peso caiga sobre la parte lateral de la rodilla derecha.",
+      "Mantén el estiramiento cómodo 30-60 s dejando que el cuerpo se hunda gradualmente; vuelve deslizando la pierna izquierda hacia delante antes de repetir o descruzar."
+    ],
+    "dosage": {
+      "sets": 3,
+      "reps": "2-3 por pierna",
+      "duration_sec": 60,
+      "notes": "Mantener 30-60 segundos cada repetición en cada pierna."
+    },
+    "tips": [
+      "Mantén el torso cuadrado al suelo y la cabeza alineada con la espalda.",
+      "Ajusta suavemente el ángulo de la cadera y el peso hasta notar el estiramiento en cadera y glúteo."
+    ],
+    "variations": [
+      "Regular la profundidad deslizando más o menos la pierna trasera."
+    ],
+    "images": [
+      "assets/ilustraciones/movilidad/modified_pigeon_p090.jpg",
+      "assets/ilustraciones/movilidad/modified_pigeon_p091.jpg"
+    ]
+  },
+  {
+    "id": "tfl_ball_release",
+    "name_es": "Liberación de TFL con pelota",
+    "name_en": "TFL Ball Release",
+    "category": "recovery_stretch",
+    "muscles": [
+      "tensor de la fascia lata",
+      "iliopsoas",
+      "recto femoral",
+      "vasto lateral",
+      "vasto medial",
+      "glúteo mayor",
+      "aductor mayor",
+      "isquiotibiales"
+    ],
+    "equipment": [
+      "pelota de terapia dura tipo lacrosse",
+      "esterilla (opcional)"
+    ],
+    "when": "post_run",
+    "steps": [
+      "Túmbate de lado con piernas rectas apoyado sobre el antebrazo (codo a 90° bajo el hombro). Flexiona la rodilla superior, elévala en rotación externa y apoya el talón en el suelo por detrás de la rodilla recta; empuja con ese pie para levantar la cadera y coloca la pelota bajo el centro del TFL.",
+      "Dosifica la presión con la pierna elevada dejando que la cadera se hunda sobre la pelota. Al tolerar la presión, flexiona la cadera y la rodilla de la pierna inferior unos 30° manteniendo la pelota bajo el TFL.",
+      "Extiende lentamente la cadera y la rodilla inferiores hasta la posición inicial moviéndote de forma fluida y sin pausas.",
+      "Retira la pelota antes de deshacer la postura."
+    ],
+    "dosage": {
+      "sets": 1,
+      "reps": "10-12 por lado",
+      "duration_sec": null,
+      "notes": "Repetir 10-12 veces por lado o el tiempo necesario hasta sentir liberación del TFL."
+    },
+    "tips": [
+      "Usa una pelota dura tipo lacrosse en lugar de una de espuma blanda.",
+      "Comienza con presión ligera y auméntala gradualmente usando el pie trasero y el core."
+    ],
+    "variations": [
+      "Modular la carga descargando más o menos peso sobre la pierna superior."
+    ],
+    "images": [
+      "assets/ilustraciones/movilidad/tfl_ball_release_p092.jpg",
+      "assets/ilustraciones/movilidad/tfl_ball_release_p093.jpg"
+    ]
+  },
+  {
+    "id": "piriformis_ball_release",
+    "name_es": "Liberación de piriforme con pelota",
+    "name_en": "Piriformis Ball Release",
+    "category": "recovery_stretch",
+    "muscles": [
+      "piriforme",
+      "deltoides",
+      "tríceps",
+      "bíceps",
+      "extensores espinales"
+    ],
+    "equipment": [
+      "pelota de terapia dura tipo lacrosse",
+      "esterilla (opcional)"
+    ],
+    "when": "post_run",
+    "steps": [
+      "Siéntate con las piernas estiradas apoyándote en el brazo contrario. Flexiona la rodilla del lado objetivo colocando el talón junto a la pantorrilla de la pierna recta, presiona el pie para elevar la cadera y sitúa la pelota bajo el piriforme; apoya la mano del mismo lado sobre la rodilla elevada.",
+      "Deja caer gradualmente tu peso sobre la pelota y guía lentamente la rodilla hacia dentro con tu mano para rotar internamente la cadera objetivo, sintiendo una presión intensa en el piriforme.",
+      "Guía lentamente la rodilla hacia fuera para rotar externamente la cadera y liberar el piriforme, manteniendo relajados los flexores de cadera, cuádriceps e isquiotibiales.",
+      "Repite las rotaciones interna y externa moviendo la rodilla de lado a lado de forma fluida y continua."
+    ],
+    "dosage": {
+      "sets": 1,
+      "reps": "10-12 por pierna",
+      "duration_sec": null,
+      "notes": "Repetir 10-12 veces por pierna o el tiempo necesario hasta notar liberación."
+    },
+    "tips": [
+      "Mantén la pierna objetivo relajada; guía el movimiento con la mano sobre la rodilla.",
+      "Aumenta la presión sobre la pelota de forma gradual según tolere el cuerpo."
+    ],
+    "variations": [
+      "Incrementar progresivamente el peso apoyado sobre la pelota."
+    ],
+    "images": [
+      "assets/ilustraciones/movilidad/piriformis_ball_release_p094.jpg",
+      "assets/ilustraciones/movilidad/piriformis_ball_release_p095.jpg"
+    ]
+  }
+]

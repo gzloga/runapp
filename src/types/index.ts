@@ -8,6 +8,12 @@ export type ExperienceLevel = 'beginner' | 'novice' | 'intermediate' | 'advanced
 
 export type MealCategory = 'desayuno' | 'comida' | 'cena' | 'snacks';
 
+export interface CarbCyclingConfig {
+  enabled: boolean;
+  trainingDayBoostPct: number;
+  restDayDropPct: number;
+}
+
 export interface UserProfile {
   name: string;
   sex: Sex;
@@ -21,10 +27,22 @@ export interface UserProfile {
   fatPercent: number; // 15-25 for fat_loss, 20-30 for muscle_gain/recomp
   useHeightProteinRule: boolean;
   addStravaCaloriesToTarget: boolean;
+  carbCycling: CarbCyclingConfig;
   rhr: number; // resting heart rate (bpm)
   customMhr?: number;
   ltPaceSecPerKm: number; // Lactate threshold pace (sec/km)
   waterTargetMl: number; // daily target in ml
+}
+
+export interface Micronutrients {
+  iron: number;
+  calcium: number;
+  magnesium: number;
+  zinc: number;
+  sodium: number;
+  potassium: number;
+  vitC: number;
+  vitD: number;
 }
 
 export interface FoodItem {
@@ -37,6 +55,7 @@ export interface FoodItem {
   fiber: number;
   water: number;
   servingG: number;
+  micros?: Micronutrients;
 }
 
 export interface MealEntry {
@@ -50,7 +69,32 @@ export interface MealEntry {
   carbs: number;
   fat: number;
   fiber: number;
+  micros?: Micronutrients;
   createdAt: string;
+}
+
+export interface RecipeIngredient {
+  foodId?: string;
+  name: string;
+  grams: number;
+  kcal: number;
+  protein: number;
+  carbs: number;
+  fat: number;
+  fiber: number;
+  micros?: Micronutrients;
+}
+
+export interface CustomRecipe {
+  id: string;
+  name: string;
+  ingredients: RecipeIngredient[];
+  kcal: number;
+  protein: number;
+  carbs: number;
+  fat: number;
+  fiber: number;
+  micros?: Micronutrients;
 }
 
 export interface DailyLog {
@@ -59,6 +103,19 @@ export interface DailyLog {
   waterMl: number;
   clearUrineCount: number; // 0..5
   weightKg?: number;
+  painScore?: number; // 0..10
+  painArea?: string;
+  fatigueScore?: number; // 0..10
+  strengthDone?: boolean;
+  preRoutineDone?: boolean;
+  postRoutineDone?: boolean;
+}
+
+export interface ActiveTrainingPlan {
+  planId: string;
+  startDate: string; // YYYY-MM-DD
+  trainingWeekdays: [number, number, number]; // 0=Sun..6=Sat
+  completedKeys: string[]; // e.g. "w1-d1"
 }
 
 export interface StravaActivity {
@@ -98,6 +155,10 @@ export interface AppState {
   strava: StravaConfig;
   activities: StravaActivity[];
   dailyLogs: Record<string, DailyLog>;
+  favoriteFoodIds: string[];
+  recentFoodIds: string[];
+  customRecipes: CustomRecipe[];
+  activePlan: ActiveTrainingPlan | null;
 }
 
-export type ActiveTab = 'today' | 'running' | 'nutrition' | 'profile';
+export type ActiveTab = 'today' | 'running' | 'nutrition' | 'strength' | 'profile';

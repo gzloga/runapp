@@ -1,0 +1,359 @@
+[
+  {
+    "id": "patellofemoral_pain",
+    "name_es": "Dolor patelofemoral",
+    "name_en": "Patellofemoral Pain",
+    "body_area": "rodilla",
+    "description": "Conocido como \"rodilla del corredor\", es una inflamación e irritación alrededor de la rótula que provoca dolor alrededor, detrás o debajo de la rótula durante la carrera o en actividades cotidianas.",
+    "symptoms": [
+      "Dolor alrededor, detrás o debajo de la rótula",
+      "Intensidad variable de leve a severa",
+      "Dolor al correr o en actividades diarias como caminar, permanecer sentado, hacer sentadillas o subir y bajar escaleras"
+    ],
+    "risk_factors": [
+      "Aumentos excesivos o rápidos en la carga de entrenamiento",
+      "Aumento de la aducción de cadera",
+      "Valgo de rodilla",
+      "Anchura de paso estrecha",
+      "Correr sobre superficies duras",
+      "Carrera en bajada"
+    ],
+    "treatment": [
+      "Buscar ayuda profesional temprana",
+      "Reducción del dolor a corto plazo con vendaje (taping), rodillera/órtesis o plantillas estándar",
+      "Reducción temporal de la carga de entrenamiento",
+      "Reentrenamiento profesional de la pisada si existe factor biomecánico",
+      "Programa de estiramientos estáticos y ejercicios de fuerza para cadera y muslo"
+    ],
+    "return_to_run": [
+      "Usar el dolor como guía para volver a entrenar y progresar",
+      "Mantener la forma física con entrenamiento cruzado de bajo impacto (bicicleta estática o piscina) mientras se gana fuerza",
+      "Aumentar la carga de entrenamiento de forma gradual",
+      "Priorizar superficies blandas (como senderos) y evitar cuestas inicialmente"
+    ],
+    "recommended_exercises": [
+      "tfl_ball_release",
+      "hip_hike",
+      "step_down",
+      "step_up",
+      "standing_hip_rotation",
+      "single_leg_ball_squat"
+    ],
+    "red_flags": [
+      "Dolor superior a 3/10 durante o después de correr",
+      "Alteración de la pisada por evitación del dolor",
+      "Empeoramiento progresivo en actividades cotidianas como escaleras o sedestación"
+    ],
+    "images": [
+      "assets/ilustraciones/lesiones/patellofemoral_pain_p057.jpg"
+    ]
+  },
+  {
+    "id": "achilles_tendinopathy",
+    "name_es": "Tendinopatía aquílea",
+    "name_en": "Achilles Tendinopathy",
+    "body_area": "tobillo_y_pie",
+    "description": "Afección degenerativa provocada por cambios estructurales en el tendón de Aquiles, con dolor a lo largo del tendón o en su inserción en el calcáneo, con riesgo de cronificarse si no se trata pronto.",
+    "symptoms": [
+      "Dolor a lo largo de la porción estrecha del tendón (que puede engrosarse) o en su inserción en el calcáneo",
+      "Rigidez y dolor en el talón por la mañana o al inicio de la carrera",
+      "Los síntomas pueden disminuir una vez que el cuerpo entra en calor"
+    ],
+    "risk_factors": [
+      "Aumento rápido de la carga de entrenamiento (distancia, frecuencia o intensidad)",
+      "Factores biomecánicos individuales (como pisada de antepié)",
+      "Cambios bruscos de calzado",
+      "Correr sobre terrenos más duros"
+    ],
+    "treatment": [
+      "Tratamiento temprano para maximizar la recuperación completa",
+      "Medicación antiinflamatoria para alivio del dolor si es necesaria",
+      "Reducción temporal de la carga de entrenamiento",
+      "Uso de calzado con talón más alto o cuñas para descargar el tendón",
+      "Programa de estiramientos dinámicos de gemelo y entrenamiento de fuerza para el tendón de Aquiles"
+    ],
+    "return_to_run": [
+      "Si se detecta pronto, reducir la carga puede calmar el tendón en 5-10 días antes de subir gradualmente",
+      "Tener en cuenta que los síntomas de sobrecarga tendinosa pueden tardar hasta 24 horas en aparecer",
+      "Mantener la condición física con entrenamiento cruzado de bajo impacto en piscina o bicicleta",
+      "Evitar el trabajo de velocidad y las cuestas arriba hasta que el tendón haya sanado"
+    ],
+    "recommended_exercises": [
+      "calf_stretch",
+      "heel_drop",
+      "single_leg_hop"
+    ],
+    "red_flags": [
+      "Dolor o rigidez que aparece o empeora 24 horas después de correr",
+      "Engrosamiento visible o dolor agudo creciente en el tendón",
+      "Dolor superior a 3/10 o alteración de la pisada"
+    ],
+    "images": [
+      "assets/ilustraciones/lesiones/achilles_tendinopathy_p058.jpg"
+    ]
+  },
+  {
+    "id": "medial_tibial_stress_syndrome",
+    "name_es": "Síndrome de estrés tibial medial (MTSS)",
+    "name_en": "Medial Tibial Stress Syndrome (MTSS)",
+    "body_area": "espinilla",
+    "description": "Conocido como \"shin splints\", provoca dolor difuso a lo largo del borde interno de la tibia durante el ejercicio con carga de peso, donde se insertan el sóleo y el tibial posterior.",
+    "symptoms": [
+      "Dolor de leve a severo en la cara interna de la tibia durante el ejercicio con carga de peso",
+      "Zona sensible al tacto de forma difusa a lo largo de al menos 5 cm (2 pulgadas)"
+    ],
+    "risk_factors": [
+      "Correr en superficies duras o con peralte lateral (cambered surfaces)",
+      "Impacto acumulado por aumento repentino de la carga de entrenamiento",
+      "Aumento de la pronación o abducción del pie",
+      "Anchura de paso estrecha",
+      "Cadencia baja (< 170 pasos/min)",
+      "Cambio de superficie, zapatillas nuevas o aumento de intensidad"
+    ],
+    "treatment": [
+      "Reducción temporal de la carga de entrenamiento",
+      "Programa de exposición gradual a la carga (incrementos progresivos adaptados al historial, superficie y calzado)",
+      "Reentrenamiento de la pisada si existe factor biomecánico",
+      "Entrenamiento de fuerza para sóleo y tibial posterior"
+    ],
+    "return_to_run": [
+      "Usar el dolor como guía para aumentar el entrenamiento",
+      "Mantener la forma física con entrenamiento cruzado en piscina o bicicleta mientras se mejora la tolerancia al impacto",
+      "Incrementar la carga gradualmente, idealmente sobre superficies blandas como senderos",
+      "Evitar correr cuesta abajo o sobre superficies peraltadas"
+    ],
+    "recommended_exercises": [
+      "heel_drop",
+      "ankle_turn_out",
+      "ankle_turn_in"
+    ],
+    "red_flags": [
+      "Dolor muy focalizado en un punto (< 5 cm) o dolor nocturno/en reposo (sospecha de fractura por estrés)",
+      "Dolor superior a 3/10 o cambio en la pisada"
+    ],
+    "images": [
+      "assets/ilustraciones/lesiones/medial_tibial_stress_syndrome_p059.jpg"
+    ]
+  },
+  {
+    "id": "plantar_heel_pain",
+    "name_es": "Dolor plantar del talón",
+    "name_en": "Plantar Heel Pain",
+    "body_area": "tobillo_y_pie",
+    "description": "Conjunto de afecciones en la cara inferior del talón, siendo la fascitis plantar la más común, con dolor en la parte anterior del calcáneo donde se tensa la fascia plantar.",
+    "symptoms": [
+      "Dolor al cargar peso sobre el talón, especialmente por la mañana y tras periodos de inactividad",
+      "El dolor puede ceder temporalmente durante la carrera",
+      "Sensibilidad extrema al tacto en la parte anterior del calcáneo"
+    ],
+    "risk_factors": [
+      "Aumento rápido de la carga de entrenamiento (distancia, frecuencia o intensidad)",
+      "Correr sobre terreno duro",
+      "Uso de calzado nuevo o inadecuado (deportivo o diario)",
+      "Factores biomecánicos individuales"
+    ],
+    "treatment": [
+      "Usar calzado con soporte o plantillas estándar para redistribuir la presión fuera del talón",
+      "Introducir calzado nuevo gradualmente rotándolo con el antiguo",
+      "Reducción temporal de la carga de entrenamiento",
+      "Programa de estiramientos de gemelo y ejercicios de fuerza para la fascia plantar y músculos intrínsecos del pie"
+    ],
+    "return_to_run": [
+      "La recuperación depende de la severidad y duración previa del dolor",
+      "Tener en cuenta que si se sobrecarga la fascia plantar los síntomas pueden tardar hasta 24 horas en aparecer",
+      "Mantener la forma física con entrenamiento cruzado en piscina o bicicleta",
+      "Evitar el trabajo de velocidad hasta la curación completa"
+    ],
+    "recommended_exercises": [
+      "calf_stretch",
+      "foot_doming",
+      "resisted_toe",
+      "heel_drop"
+    ],
+    "red_flags": [
+      "Dolor agudo matutino creciente o que empeora 24 horas después de entrenar",
+      "Dolor superior a 3/10 al caminar o correr que altera la pisada"
+    ],
+    "images": [
+      "assets/ilustraciones/lesiones/plantar_heel_pain_p060.jpg"
+    ]
+  },
+  {
+    "id": "iliotibial_band_pain",
+    "name_es": "Dolor de la banda iliotibial",
+    "name_en": "Iliotibial Band Pain",
+    "body_area": "rodilla",
+    "description": "Dolor en la cara externa de la rodilla provocado por la compresión de estructuras profundas bajo la banda iliotibial durante el apoyo medio.",
+    "symptoms": [
+      "Dolor en la cara externa de la rodilla al flexionarse en el apoyo medio",
+      "Dolor agudo y debilitante",
+      "Empeora con frecuencia al correr cuesta abajo de forma prolongada"
+    ],
+    "risk_factors": [
+      "Aumento rápido del volumen de entrenamiento, especialmente con bajadas",
+      "Caída pélvica contralateral",
+      "Aumento de la aducción de cadera",
+      "Anchura de paso estrecha",
+      "Valgo de rodilla"
+    ],
+    "treatment": [
+      "Entrenamiento de fuerza para los abductores de cadera",
+      "Estiramientos dinámicos y de recuperación incluyendo liberación del tensor de la fascia lata (TFL), ya que la banda iliotibial no puede estirarse directamente",
+      "Reducción de la carga disminuyendo volumen y evitando bajadas",
+      "Reentrenamiento de la pisada si existe factor biomecánico"
+    ],
+    "return_to_run": [
+      "La recuperación depende de la duración previa del dolor",
+      "No correr con dolor: limitar las salidas a distancias sin dolor",
+      "Evitar volver demasiado pronto a volúmenes altos de entrenamiento para no reactivar la lesión"
+    ],
+    "recommended_exercises": [
+      "forward_leg_swing",
+      "modified_pigeon",
+      "tfl_ball_release",
+      "piriformis_ball_release",
+      "hip_hike",
+      "step_down",
+      "step_up",
+      "standing_hip_rotation",
+      "hip_extension",
+      "single_leg_ball_squat"
+    ],
+    "red_flags": [
+      "Dolor lateral punzante en la rodilla que impide continuar la carrera",
+      "Dolor superior a 3/10 o cambio en la pisada"
+    ],
+    "images": [
+      "assets/ilustraciones/lesiones/iliotibial_band_pain_p061.jpg"
+    ]
+  },
+  {
+    "id": "deep_gluteal_syndrome",
+    "name_es": "Síndrome glúteo profundo",
+    "name_en": "Deep Gluteal Syndrome",
+    "body_area": "cadera",
+    "description": "Antes conocido como síndrome del piriforme, es un dolor profundo en el glúteo causado por el atrapamiento o compresión del nervio ciático a su salida de la cadera.",
+    "symptoms": [
+      "Dolor profundo en el glúteo",
+      "Posible dolor ciático o calambres irradiados por la parte posterior del muslo",
+      "Se agrava con periodos prolongados de carrera y al permanecer sentado"
+    ],
+    "risk_factors": [
+      "Aumentos significativos en la duración o intensidad de la carrera",
+      "Antecedente de dolor lumbar o traumatismo (caída o parto)",
+      "Variaciones anatómicas del músculo piriforme"
+    ],
+    "treatment": [
+      "Reducir el tiempo que se pasa sentado",
+      "Ejercicios de deslizamiento neural del ciático (sciatic flossing) combinados con terapia manual/masaje por un fisioterapeuta",
+      "Programa progresivo de fuerza para abductores, extensores y rotadores externos de cadera",
+      "Estiramientos dinámicos y estáticos de la parte posterior de la cadera para aliviar tensión sobre el nervio"
+    ],
+    "return_to_run": [
+      "Reducir la carga de entrenamiento, pero no dejar de correr por completo",
+      "Evitar inicialmente tiradas largas, trabajo de velocidad y cuestas arriba",
+      "Dedicar más tiempo al calentamiento dinámico, especialmente balanceos frontales y laterales de pierna"
+    ],
+    "recommended_exercises": [
+      "forward_leg_swing",
+      "side_leg_swing",
+      "modified_pigeon",
+      "tfl_ball_release",
+      "piriformis_ball_release",
+      "hip_hike",
+      "step_up",
+      "standing_hip_rotation",
+      "hip_extension",
+      "single_leg_ball_squat"
+    ],
+    "red_flags": [
+      "Pérdida de fuerza, hormigueo persistente o entumecimiento en pierna o pie",
+      "Dolor ciático intenso superior a 3/10 que empeora al correr"
+    ],
+    "images": [
+      "assets/ilustraciones/lesiones/deep_gluteal_syndrome_p062.jpg"
+    ]
+  },
+  {
+    "id": "gluteal_tendinopathy",
+    "name_es": "Tendinopatía glútea",
+    "name_en": "Gluteal Tendinopathy",
+    "body_area": "cadera",
+    "description": "A menudo denominada bursitis trocantérea mayor, produce dolor y sensibilidad en el lateral de la cadera donde se inserta el tendón común de los glúteos medio y menor en el fémur.",
+    "symptoms": [
+      "Dolor y sensibilidad en la cara lateral de la cadera sobre la inserción femoral",
+      "Síntomas a menudo incapacitantes: incomodidad al correr, caminar o tumbarse sobre el lado afectado"
+    ],
+    "risk_factors": [
+      "Estrés repetitivo sobre el tendón glúteo cuando la tasa de carga supera su capacidad",
+      "Carrera en bajada",
+      "Aumento de la aducción de cadera",
+      "Valgo de rodilla"
+    ],
+    "treatment": [
+      "Reentrenamiento profesional de la pisada si existe factor biomecánico",
+      "Estiramientos estáticos para la parte posterior de la cadera",
+      "Ejercicios de fuerza para la musculatura abductora de la cadera"
+    ],
+    "return_to_run": [
+      "Reducir la carga de entrenamiento sin dejar de correr por completo y progresar según síntomas",
+      "Tener en cuenta que el dolor tendinoso puede tardar hasta 24 horas en manifestarse tras sobrecarga",
+      "Mantener la condición física con entrenamiento cruzado en piscina o bicicleta",
+      "Correr en terreno más blando y evitar trabajo de velocidad y bajadas"
+    ],
+    "recommended_exercises": [
+      "modified_pigeon",
+      "tfl_ball_release",
+      "piriformis_ball_release",
+      "hip_hike",
+      "step_down",
+      "step_up",
+      "standing_hip_rotation",
+      "hip_extension",
+      "single_leg_ball_squat",
+      "lunge"
+    ],
+    "red_flags": [
+      "Dolor lateral de cadera que empeora 24 horas después de entrenar o impide dormir sobre ese lado",
+      "Dolor superior a 3/10 o caída pélvica marcada"
+    ],
+    "images": [
+      "assets/ilustraciones/lesiones/gluteal_tendinopathy_p062.jpg"
+    ]
+  },
+  {
+    "id": "stress_fracture",
+    "name_es": "Fractura por estrés",
+    "name_en": "Stress Fracture",
+    "body_area": "hueso_general",
+    "description": "Fisuras óseas inducidas por fatiga debidas a sobreentrenamiento y descanso insuficiente. Afectan sobre todo a tibia (la mitad de los casos), pie, cadera y sacro.",
+    "symptoms": [
+      "Dolor óseo localizado en tibia, pie (metatarsianos), cadera o sacro",
+      "Dolor que empeora con el impacto y limita la carrera o la carga de peso"
+    ],
+    "risk_factors": [
+      "Sobrecarga acumulada por aumento repentino de volumen o intensidad",
+      "Tasas de carga elevadas (asociadas a fracturas tibiales)",
+      "Patrón de pisada de antepié (asociado a fracturas en metatarsianos)",
+      "Nutrición deficiente, estado hormonal alterado y déficit energético prolongado (RED-S)"
+    ],
+    "treatment": [
+      "Detener la carrera de inmediato, reducir el apoyo de peso y buscar ayuda médica temprana",
+      "Reposo como tratamiento principal",
+      "Según estadio y gravedad, reanudar apoyo de peso temprano (a veces con bota ortopédica) para mantener masa y resistencia ósea"
+    ],
+    "return_to_run": [
+      "Reconstruir la carga de entrenamiento de forma gradual y progresiva",
+      "Seguir un programa caminar-correr (walk-run) para reintroducir el impacto",
+      "Poder saltar a una pierna durante 30 segundos cada día sin dolor durante una semana antes de reanudar la carrera"
+    ],
+    "recommended_exercises": [],
+    "red_flags": [
+      "Cualquier sospecha de fractura por estrés (dolor óseo focalizado, dolor en reposo o nocturno, dolor al saltar)",
+      "Signos de déficit energético crónico o alteraciones hormonales compatibles con RED-S"
+    ],
+    "images": [
+      "assets/ilustraciones/lesiones/stress_fracture_p063.jpg"
+    ]
+  }
+]

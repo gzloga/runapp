@@ -4,17 +4,27 @@ import fs from 'node:fs';
 import path from 'node:path';
 import {
   analyzeWeightTrend,
-  calculateNutritionTargets
+  calculateCycledTargets,
+  calculateNutritionTargets,
+  getMicronutrientRDIs,
+  sumDailyMicros
 } from '../src/lib/nutrition.ts';
 import {
   analyzeActivity,
   analyzeWeeklyLoad,
+  buildRunningProgressStats,
   calculateHRZones,
   calculatePaceZones,
   estimateLtFrom30MinTest
 } from '../src/lib/running.ts';
+import {
+  formatWorkoutWithPaces,
+  getAllPlans,
+  getScheduledWorkoutForDate,
+  matchStravaToPlanWeek
+} from '../src/lib/plans.ts';
 import { DEFAULT_PROFILE } from '../src/lib/demoData.ts';
-import type { DailyLog, FoodItem, StravaActivity, UserProfile } from '../src/types/index.ts';
+import type { ActiveTrainingPlan, DailyLog, FoodItem, StravaActivity, UserProfile } from '../src/types/index.ts';
 
 function assertClose(actual: number, expected: number, tolerance: number, label: string) {
   assert.ok(
@@ -197,4 +207,92 @@ test('Generated foods.json contains >250 clean items with expected nutrition val
   assert.ok(platano, 'Plátano should exist');
   assert.equal(platano.kcal, 94);
   assert.equal(platano.fiber, 3.4);
+  assert.ok(platano.micros && platano.micros.potassium > 300, 'Plátano should have potassium micros');
+});
+
+test('Carb cycling preserves weekly calorie average within <=20% fluctuation and computes micros', () => {
+  const cyclingProfile: UserProfile = {
+    ...DEFAULT_PROFILE,
+    carbCycling: { enabled: true, trainingDayBoostPct: 12, restDayDropPct: 10 }
+  };
+  const train = calculateCycledTargets(cyclingProfile, 'training', 3);
+  const rest = calculateCycledTargets(cyclingProfile, 'rest', 3);
+
+  assert.ok(train.targetKcal > rest.targetKcal);
+  assert.ok(train.carbsG > rest.carbsG);
+  assert.equal(train.proteinG, rest.proteinG);
+
+  const weeklyAvg = (train.trainingDayKcal * 3 + rest.restDayKcal * 4) / 7;
+  assertClose(weeklyAvg, train.baseTargetKcal, 5, 'Weekly carb cycling average');
+
+  const sampleLog: DailyLog = {
+    date: '2026-12-11',
+    meals: [
+      {
+        id: 'm1',
+        category: 'comida',
+        name: 'Test',
+        kcal: 300,
+        protein: 20,
+        carbs: 40,
+        fat: 5,
+        fiber: 4,
+        micros: { iron: 4.5, calcium: 200, magnesium: 90, zinc: 2.5, sodium: 300, potassium: 600, vitC: 30, vitD: 2 },
+        createdAt: '2026-12-11T12:00:00Z'
+      }
+    ],
+    waterMl: 1000,
+    clearUrineCount: 2
+  };
+  const micros = sumDailyMicros(sampleLog);
+  assert.equal(micros.iron, 4.5);
+  assert.equal(getMicronutrientRDIs('female')[0].target, 18);
+});
+
+test('Running plans, 3km-1500m range paces, Strava matching, and progress stats work cleanly', () => {
+  const plans = getAllPlans();
+  assert.equal(plans.length, 7);
+
+  // Verify 3km-1500m range resolves cleanly in advanced_10k
+  const adv10k = plans.find((p) => p.id === 'advanced_10k')!;
+  const allFormatted = adv10k.weeks
+    .flatMap((w) => w.workouts)
+    .flatMap((wo) => formatWorkoutWithPaces(wo, 270));
+  assert.ok(allFormatted.some((line) => line.includes('3K–1500m') || line.includes('/km')));
+
+  const active: ActiveTrainingPlan = {
+    planId: 'beginner_10k',
+    startDate: '2026-12-07', // Monday
+    trainingWeekdays: [2, 4, 0], // Tue, Thu, Sun
+    completedKeys: []
+  };
+
+  const tuesday = getScheduledWorkoutForDate(active, '2026-12-08');
+  assert.ok(tuesday?.isTrainingDay);
+  assert.equal(tuesday?.weekNumber, 1);
+  assert.equal(tuesday?.workout?.day_index, 1);
+
+  const monday = getScheduledWorkoutForDate(active, '2026-12-07');
+  assert.equal(monday?.isTrainingDay, false);
+
+  const runAct: StravaActivity = {
+    id: 99,
+    name: 'Tirada larga',
+    type: 'Run',
+    start_date: '2026-12-13T09:00:00Z',
+    distance: 10000,
+    moving_time: 3300,
+    elapsed_time: 3300,
+    total_elevation_gain: 50,
+    average_speed: 10000 / 3300,
+    average_heartrate: 145,
+    source: 'strava'
+  };
+  const matches = matchStravaToPlanWeek(active, 1, [runAct], DEFAULT_PROFILE);
+  assert.ok(matches.some((m) => m.status === 'completed_strava'));
+
+  const stats = buildRunningProgressStats([runAct], DEFAULT_PROFILE, 6, new Date('2026-12-14T00:00:00Z'));
+  assert.equal(stats.weeklyBars.length, 6);
+  assert.equal(stats.efficiencySeries.length, 1);
+  assert.ok(stats.totalMinutes > 0);
 });

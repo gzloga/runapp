@@ -1,0 +1,332 @@
+{
+  "module": "nutrient_timing",
+  "book_chapter": 4,
+  "book_pages": [88, 126],
+  "pdf_pages": [87, 125],
+  "core_principles": [
+    "No hacer nada estúpido o extremo que comprometa el descanso, la masa muscular o los niveles inferiores de la pirámide nutricional.",
+    "Priorizar la adherencia: elegir la distribución de comidas y horarios más fácil de mantener a largo plazo.",
+    "Evitar estrategias complicadas salvo necesidad deportiva específica (atletas con múltiples sesiones diarias o competidores de fisicoculturismo)."
+  ],
+  "meal_frequency": {
+    "optimal_by_goal": {
+      "fat_loss": {
+        "min_meals": 2,
+        "max_meals": 3,
+        "rationale": "Comidas más grandes y saciantes con menor presupuesto calórico; sin evidencia definitiva de que >2 comidas mejore la retención muscular en déficit."
+      },
+      "muscle_gain": {
+        "min_meals": 3,
+        "max_meals": 4,
+        "rationale": "Facilita ingerir el superávit sin malestar digestivo; la investigación sugiere ligero beneficio frente a <=2 comidas para crecimiento muscular."
+      },
+      "body_recomposition": {
+        "min_meals": 3,
+        "max_meals": 4,
+        "rationale": "Equilibra la síntesis proteica repartida a lo largo del día con comodidad digestiva."
+      },
+      "competitive_bodybuilding": {
+        "min_meals": 3,
+        "max_meals": 4,
+        "notes": "Pueden optar por el rango superior (4+ comidas) si no perjudica la adherencia."
+      }
+    },
+    "diminishing_returns_threshold_meals": 4,
+    "practical_observation": "En más de 1.000 clientes durante 9 años (~80% en definición), no se observaron diferencias apreciables entre hacer 2 y 4 comidas al día.",
+    "liquid_calories_note": "En volumen, si 2–3 comidas sólidas generan demasiada saciedad o hinchazón, pasar a 3–4 comidas o usar batidos/snacks líquidos.",
+    "extremes_to_avoid": {
+      "one_meal_per_day": {
+        "recommended": false,
+        "reasons": [
+          "Subóptimo para retener masa muscular en definición y para ganar músculo en volumen.",
+          "Dificulta alcanzar los requerimientos diarios de fruta, verdura, fibra y micronutrientes por capacidad gástrica."
+        ],
+        "exception": "Solo aceptable a corto plazo en personas con obesidad si es la única vía para controlar antojos y perder peso; no recomendable a largo plazo."
+      },
+      "more_than_six_meals_per_day": {
+        "recommended": false,
+        "reasons": [
+          "Basado en bro-ciencia tradicional sin ventaja adicional sobre 3–4 comidas para población recreativa.",
+          "Complica la preparación y registro reduciendo la adherencia."
+        ],
+        "exception": "Atletas con múltiples sesiones de entrenamiento en el mismo día que necesitan evitar entrenar llenos y reponer glucógeno rápido entre sesiones."
+      }
+    }
+  },
+  "peri_workout_timing": {
+    "core_rules": [
+      {
+        "id": "avoid_strict_fasted_training",
+        "title": "No entrenar completamente en ayunas",
+        "protocol": "Tomar batido de proteína de suero de leche (whey protein) 30–60 min antes de entrenar si se entrena al despertar sin comida previa.",
+        "whey_digestion_rate_g_per_hour": [8, 10],
+        "preferred_over": "bcaa_eaa",
+        "dosing": {
+          "standard_pre_workout_g": 25,
+          "second_shake_if_first_meal_after_hours": 3,
+          "second_shake_g": 25,
+          "single_shake_alternative_g": 50,
+          "optional_carbs_g": [30, 60],
+          "optional_carbs_example": "1–2 plátanos o fuente de carbohidratos de digestión fácil (útil al final de una definición para mantener la intensidad).",
+          "avoid_fat_pre_workout": true
+        }
+      },
+      {
+        "id": "even_meal_spacing",
+        "title": "Repartir las comidas de manera uniforme",
+        "two_meals_interval_hours": [7, 9],
+        "three_meals_example": "Desayuno, almuerzo y cena espaciados regularmente; evitar agrupar todas las comidas en pocas horas."
+      },
+      {
+        "id": "even_macro_distribution",
+        "title": "Repartir los macronutrientes de manera uniforme",
+        "myths_debunked": [
+          "No es imprescindible un batido inmediato post-entreno si hubo comida previa con aminoácidos aún en sangre.",
+          "No es obligatorio ingerir carbohidratos justo antes o después de entrenar si el glucógeno previo está cubierto.",
+          "Evitar concentrar grasas solo por la mañana y carbohidratos solo por la noche (o viceversa)."
+        ]
+      }
+    ],
+    "sleep_and_digestion_adjustments": {
+      "morning_carb_lethargy": "Si los carbohidratos matutinos causan somnolencia, desplazar parte de los carbohidratos a la cena y aumentar grasas en el desayuno (o en el almuerzo si se salta el desayuno).",
+      "heavy_dinner_sleep_disturbance": "Si cenar abundante provoca sudoración o incomodidad, cenar 1–2 horas antes de dormir o reducir el tamaño de la cena reasignando calorías a otra comida.",
+      "night_fat_gain_myth": "Comer antes de dormir no hace engordar por sí mismo.",
+      "late_night_training": "Evitar entrenar de noche si perjudica el sueño; tras entrenar tarde, preferir proteína de liberación lenta (caseína o pechuga de pollo) + plátano."
+    },
+    "schedule_templates": [
+      {
+        "id": "early_morning_0600",
+        "name": "Entrenamiento en ayunas temprano en la mañana",
+        "training_time": "06:00",
+        "notes": "Opción más popular en personas con trabajo a tiempo completo y familia; requiere acostarse más temprano de forma consistente.",
+        "variants": {
+          "skip_breakfast": [
+            { "time": "05:30", "event": "25 g proteína de suero (plátano opcional)" },
+            { "time": "06:00", "event": "Entrenamiento" },
+            { "time": "08:30", "event": "25 g proteína de suero" },
+            { "time": "12:00", "event": "Almuerzo" },
+            { "time": "20:00", "event": "Cena" }
+          ],
+          "with_breakfast": [
+            { "time": "05:30", "event": "25 g proteína de suero" },
+            { "time": "06:00", "event": "Entrenamiento" },
+            { "time": "07:00", "event": "Desayuno" },
+            { "time": "13:00", "event": "Almuerzo" },
+            { "time": "20:00", "event": "Cena" }
+          ]
+        }
+      },
+      {
+        "id": "mid_morning_0900",
+        "name": "Entrenamiento a media mañana",
+        "training_time": "09:00",
+        "notes": "Ideal para trabajar concentrado temprano antes de entrenar.",
+        "variants": {
+          "skip_breakfast": [
+            { "time": "08:30", "event": "25 g proteína de suero" },
+            { "time": "09:00", "event": "Entrenamiento" },
+            { "time": "12:00", "event": "Almuerzo" },
+            { "time": "20:00", "event": "Cena" }
+          ],
+          "with_breakfast": [
+            { "time": "07:00", "event": "Desayuno ligero" },
+            { "time": "09:00", "event": "Entrenamiento" },
+            { "time": "12:00", "event": "Almuerzo" },
+            { "time": "20:00", "event": "Cena" }
+          ]
+        }
+      },
+      {
+        "id": "lunch_1200",
+        "name": "Entrenamiento a la hora del almuerzo",
+        "training_time": "12:00",
+        "notes": "Frecuente con gimnasio cerca de la oficina; conviene preparar el almuerzo la noche anterior.",
+        "variants": {
+          "skip_breakfast": [
+            { "time": "11:30", "event": "25 g proteína de suero" },
+            { "time": "12:00", "event": "Entrenamiento" },
+            { "time": "13:00", "event": "Almuerzo" },
+            { "time": "20:00", "event": "Cena" }
+          ],
+          "with_breakfast": [
+            { "time": "07:00", "event": "Desayuno" },
+            { "time": "12:00", "event": "Entrenamiento" },
+            { "time": "13:00", "event": "Almuerzo" },
+            { "time": "20:00", "event": "Cena" }
+          ]
+        }
+      },
+      {
+        "id": "early_afternoon_1400",
+        "name": "Entrenamiento a primera hora de la tarde",
+        "training_time": "14:00",
+        "notes": "Almuerzo ligero previo para evitar pesadez durante la sesión.",
+        "variants": {
+          "skip_breakfast": [
+            { "time": "12:00", "event": "Almuerzo ligero" },
+            { "time": "14:00", "event": "Entrenamiento" },
+            { "time": "~15:30", "event": "25 g proteína de suero + plátano" },
+            { "time": "20:00", "event": "Cena" }
+          ],
+          "with_breakfast": [
+            { "time": "07:00", "event": "Desayuno" },
+            { "time": "12:00", "event": "Almuerzo ligero" },
+            { "time": "14:00", "event": "Entrenamiento" },
+            { "time": "~15:30", "event": "25 g proteína de suero + plátano" },
+            { "time": "20:00", "event": "Cena" }
+          ]
+        }
+      },
+      {
+        "id": "afternoon_1700",
+        "name": "Entrenamiento por la tarde",
+        "training_time": "~17:00",
+        "notes": "Totalmente compatible; si los imprevistos laborales impiden cumplir, valorar pasar a entrenar por la mañana.",
+        "variants": {
+          "skip_breakfast": [
+            { "time": "12:00", "event": "Almuerzo" },
+            { "time": "~17:00", "event": "Entrenamiento" },
+            { "time": "20:00", "event": "Cena" }
+          ],
+          "with_breakfast": [
+            { "time": "07:00", "event": "Desayuno" },
+            { "time": "13:00", "event": "Almuerzo" },
+            { "time": "~17:00", "event": "Entrenamiento" },
+            { "time": "20:00", "event": "Cena" }
+          ]
+        }
+      },
+      {
+        "id": "late_evening_2100",
+        "name": "Entrenamiento a última hora de la tarde/noche",
+        "training_time": "~21:00",
+        "notes": "Evitar si afecta a la duración o calidad del sueño. Post-entreno preferir proteína lenta (caseína o pechuga de pollo) + plátano.",
+        "variants": {
+          "skip_breakfast": [
+            { "time": "12:00", "event": "Almuerzo" },
+            { "time": "19:00", "event": "Cena ligera" },
+            { "time": "~21:00", "event": "Entrenamiento" },
+            { "time": "22:00", "event": "50 g proteína (caseína o pollo) + plátano" }
+          ],
+          "with_breakfast": [
+            { "time": "07:00", "event": "Desayuno" },
+            { "time": "13:00", "event": "Almuerzo" },
+            { "time": "19:00", "event": "Cena ligera" },
+            { "time": "~21:00", "event": "Entrenamiento" },
+            { "time": "22:00", "event": "50 g proteína (caseína o pollo) + plátano" }
+          ]
+        }
+      }
+    ]
+  },
+  "intermittent_fasting": {
+    "protocols": [
+      {
+        "id": "alternate_day_fasting",
+        "name": "Ayuno en días alternos",
+        "recommended": false,
+        "structure": "Alternar un día con alimentación normal y un día completo en ayuno (ej. Mar, Jue, Sáb sin comer).",
+        "risks": "Puede fomentar atracones y conductas disfuncionales hacia la comida."
+      },
+      {
+        "id": "protocol_5_2",
+        "name": "Protocolo 5:2",
+        "recommended": false,
+        "structure": "Dos períodos de ~24 h sin comer por semana en días no consecutivos (saltando 3 comidas seguidas: ej. cena Lun + desayuno/almuerzo Mar y cena Vie + desayuno/almuerzo Sáb; siempre se come algo cada día).",
+        "risks": "Horarios irregulares que dificultan regular el hambre."
+      },
+      {
+        "id": "protocol_16_8",
+        "name": "Ayuno intermitente 16:8",
+        "recommended": true,
+        "best_for_goals": ["fat_loss"],
+        "fasting_hours": 16,
+        "feeding_window_hours": {
+          "default": 8,
+          "minimum_suggested": 6
+        },
+        "structure": "Saltarse una comida fija cada día (normalmente el desayuno) y realizar las comidas dentro de una ventana alimentaria (ej. 12:00 a 20:00).",
+        "caveat": "A medio/largo plazo puede ser necesario contar calorías porque los mecanismos compensatorios impulsan a comer más en las comidas restantes."
+      },
+      {
+        "id": "leangains",
+        "name": "Protocolo Leangains",
+        "author": "Martin Berkhan",
+        "recommended": true,
+        "optional": true,
+        "best_for_goals": ["fat_loss"],
+        "structure": "Base 16:8 (saltarse el desayuno) combinada con ciclado de calorías y macros: más calorías y carbohidratos (y menos grasa) en días de entrenamiento; menos calorías y carbohidratos (y más grasa) en días de descanso.",
+        "adaptation_days": [5, 7],
+        "pros": [
+          "Menor tiempo de preparación de comidas.",
+          "Menor probabilidad de error al contar macros.",
+          "Comidas más grandes y psicológicamente más saciantes.",
+          "Supresión del hambre matutina tras 5–7 días de adaptación.",
+          "Mayor capacidad de atención y concentración matutina reportada."
+        ],
+        "cons": [
+          "Posible mayor riesgo teórico de pérdida muscular en déficit (evitar en competidores de élite, sin problemas observados en sujetos recreativos).",
+          "Menos óptimo en volumen por la dificultad de espaciar comidas e ingerir suficiente alimento.",
+          "Contraindicado si existe historial de trastornos de la conducta alimentaria.",
+          "Añade complejidad semanal que puede dificultar la adherencia en algunas personas."
+        ]
+      }
+    ]
+  },
+  "cycling_and_refeeds": {
+    "evidence_note": "No tienen respaldo sólido para mejorar composición corporal en principiantes e intermedios frente a ingesta diaria constante; su utilidad principal es romper la monotonía y mejorar la adherencia (y potencialmente en avanzados/competidores).",
+    "calorie_cycling": {
+      "training_vs_rest": {
+        "rest_day_calorie_reduction_pct": 20,
+        "max_recommended_fluctuation_pct": 20,
+        "warning": "Evitar fluctuaciones mayores al 20% entre días de entreno y descanso para no comprometer la adherencia ni los resultados a largo plazo."
+      },
+      "weekend_flexibility": {
+        "purpose": "Evitar el ciclado involuntario de fin de semana manteniendo el promedio calórico semanal.",
+        "calorie_example": "Reducir 300 kcal/día de lunes a viernes (-1.500 kcal) para disponer de +750 kcal/día sábado y domingo (+1.500 kcal).",
+        "macro_example": "Reducir 50 g de carbohidratos y 10 g de grasa/día de lunes a viernes (-1.450 kcal) para añadir 125 g de carbohidratos y 25 g de grasa sábado y domingo (+1.450 kcal)."
+      }
+    },
+    "macro_cycling": {
+      "protein_rule": "Mantener constante todos los días.",
+      "training_days": "Mayor cantidad de carbohidratos y menor cantidad de grasas.",
+      "rest_days": "Ingesta de grasas un 20% mayor que en días de entrenamiento; carbohidratos ajustados para completar el presupuesto calórico.",
+      "warning": "Evitar divisiones extremas de macros que puedan comprometer la recuperación y la adherencia."
+    },
+    "refeeds": {
+      "definition": "Días planificados con mayor ingesta de calorías y carbohidratos (a menudo por encima de mantenimiento) durante una fase de definición, con objetivos numéricos específicos de macros.",
+      "purpose": "Reponer glucógeno muscular y apoyar el rendimiento en entrenamiento.",
+      "typical_frequency": "1 día alto en carbohidratos por semana (o en cada día de entrenamiento en protocolos como Leangains).",
+      "fat_guideline": "Limitar moderadamente la ingesta de grasa en días de refeed.",
+      "key_distinction": "Si no existen objetivos cuantificados de macros, deja de ser un refeed y se convierte en un día trampa."
+    },
+    "cheat_days_and_cheat_meals": {
+      "recommended": false,
+      "risks": [
+        "Comer sin registro el fin de semana (o en un único día trampa de +2.500–3.000 kcal) anula por completo un déficit semanal de 500 kcal/día (2.500 kcal de lunes a viernes).",
+        "En volumen provoca una ganancia excesiva e innecesaria de grasa corporal."
+      ]
+    }
+  },
+  "images": [
+    "assets/ilustraciones/nutricion/timing/p087_fig1.jpg",
+    "assets/ilustraciones/nutricion/timing/p090_fig1.jpg",
+    "assets/ilustraciones/nutricion/timing/p092_fig1.jpg",
+    "assets/ilustraciones/nutricion/timing/p095_fig1.jpg",
+    "assets/ilustraciones/nutricion/timing/p099_fig1.jpg",
+    "assets/ilustraciones/nutricion/timing/p100_fig1.jpg",
+    "assets/ilustraciones/nutricion/timing/p100_fig2.jpg",
+    "assets/ilustraciones/nutricion/timing/p101_fig1.jpg",
+    "assets/ilustraciones/nutricion/timing/p101_fig2.jpg",
+    "assets/ilustraciones/nutricion/timing/p102_fig1.jpg",
+    "assets/ilustraciones/nutricion/timing/p104_fig1.jpg",
+    "assets/ilustraciones/nutricion/timing/p105_fig1.jpg",
+    "assets/ilustraciones/nutricion/timing/p106_fig1.jpg",
+    "assets/ilustraciones/nutricion/timing/p107_fig1.jpg",
+    "assets/ilustraciones/nutricion/timing/p112_fig1.jpg",
+    "assets/ilustraciones/nutricion/timing/p113_fig1.jpg",
+    "assets/ilustraciones/nutricion/timing/p114_fig1.jpg",
+    "assets/ilustraciones/nutricion/timing/p115_fig1.jpg",
+    "assets/ilustraciones/nutricion/timing/p117_fig1.jpg"
+  ]
+}

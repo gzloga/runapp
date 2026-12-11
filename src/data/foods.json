@@ -8,7 +8,17 @@
     "fat": 0.8,
     "fiber": 0.0,
     "water": 81.9,
-    "servingG": 112
+    "servingG": 112,
+    "micros": {
+      "iron": 0.3,
+      "calcium": 16.0,
+      "magnesium": 23.0,
+      "zinc": 0.4,
+      "sodium": 77.0,
+      "potassium": 320.0,
+      "vitC": 0.0,
+      "vitD": 0.0
+    }
   },
   {
     "id": "aceite-de-coco",
@@ -19,7 +29,17 @@
     "fat": 99.9,
     "fiber": 0.0,
     "water": 0.1,
-    "servingG": 10
+    "servingG": 10,
+    "micros": {
+      "iron": 0.0,
+      "calcium": 0.0,
+      "magnesium": 0.0,
+      "zinc": 0.0,
+      "sodium": 0.0,
+      "potassium": 0.0,
+      "vitC": 0.0,
+      "vitD": 0.0
+    }
   },
   {
     "id": "aceite-de-girasol",
@@ -30,7 +50,17 @@
     "fat": 99.9,
     "fiber": 0.0,
     "water": 0.1,
-    "servingG": 10
+    "servingG": 10,
+    "micros": {
+      "iron": 0.0,
+      "calcium": 0.0,
+      "magnesium": 0.0,
+      "zinc": 0.0,
+      "sodium": 0.0,
+      "potassium": 0.0,
+      "vitC": 0.0,
+      "vitD": 0.0
+    }
   },
   {
     "id": "aceite-de-maiz",
@@ -41,7 +71,17 @@
     "fat": 99.9,
     "fiber": 0.0,
     "water": 0.1,
-    "servingG": 10
+    "servingG": 10,
+    "micros": {
+      "iron": 0.0,
+      "calcium": 0.0,
+      "magnesium": 0.0,
+      "zinc": 0.0,
+      "sodium": 0.0,
+      "potassium": 0.0,
+      "vitC": 0.0,
+      "vitD": 0.0
+    }
   },
   {
     "id": "aceite-de-oliva",
@@ -52,7 +92,17 @@
     "fat": 99.9,
     "fiber": 0.0,
     "water": 0.1,
-    "servingG": 10
+    "servingG": 10,
+    "micros": {
+      "iron": 0.4,
+      "calcium": 0.0,
+      "magnesium": 0.0,
+      "zinc": 0.0,
+      "sodium": 0.0,
+      "potassium": 0.0,
+      "vitC": 0.0,
+      "vitD": 0.0
+    }
   },
   {
     "id": "aceitunas-con-hueso",
@@ -63,7 +113,17 @@
     "fat": 20.0,
     "fiber": 4.4,
     "water": 73.8,
-    "servingG": 32
+    "servingG": 32,
+    "micros": {
+      "iron": 1.5,
+      "calcium": 63.0,
+      "magnesium": 12.0,
+      "zinc": 0.0,
+      "sodium": 2250.0,
+      "potassium": 91.0,
+      "vitC": 0.0,
+      "vitD": 0.0
+    }
   },
   {
     "id": "acelgas-frescas",
@@ -74,7 +134,17 @@
     "fat": 0.4,
     "fiber": 5.6,
     "water": 87.5,
-    "servingG": 176
+    "servingG": 176,
+    "micros": {
+      "iron": 3.0,
+      "calcium": 113.0,
+      "magnesium": 71.0,
+      "zinc": 0.02,
+      "sodium": 147.0,
+      "potassium": 550.0,
+      "vitC": 20.0,
+      "vitD": 0.0
+    }
   },
   {
     "id": "agua-mineral-de-mesa",
@@ -85,7 +155,17 @@
     "fat": 0.0,
     "fiber": 0.0,
     "water": 98.0,
-    "servingG": 225
+    "servingG": 225,
+    "micros": {
+      "iron": 0.0,
+      "calcium": 8.0,
+      "magnesium": 1.2,
+      "zinc": 0.0,
+      "sodium": 1.1,
+      "potassium": 0.3,
+      "vitC": 0.0,
+      "vitD": 0.0
+    }
   },
   {
     "id": "aguacate",
@@ -96,7 +176,17 @@
     "fat": 12.0,
     "fiber": 1.8,
     "water": 78.8,
-    "servingG": 142
+    "servingG": 142,
+    "micros": {
+      "iron": 0.7,
+      "calcium": 16.0,
+      "magnesium": 41.0,
+      "zinc": 0.3,
+      "sodium": 2.0,
+      "potassium": 400.0,
+      "vitC": 17.0,
+      "vitD": 0.0
+    }
   },
   {
     "id": "ajo",
@@ -107,7 +197,17 @@
     "fat": 0.3,
     "fiber": 1.1,
     "water": 70.3,
-    "servingG": 5
+    "servingG": 5,
+    "micros": {
+      "iron": 1.5,
+      "calcium": 14.0,
+      "magnesium": 25.0,
+      "zinc": 1.0,
+      "sodium": 19.0,
+      "potassium": 529.0,
+      "vitC": 11.0,
+      "vitD": 0.0
+    }
   },
   {
     "id": "albaricoque",
@@ -118,7 +218,17 @@
     "fat": 0.0,
     "fiber": 2.1,
     "water": 87.6,
-    "servingG": 200
+    "servingG": 200,
+    "micros": {
+      "iron": 0.5,
+      "calcium": 17.0,
+      "magnesium": 12.0,
+      "zinc": 0.1,
+      "sodium": 1.0,
+      "potassium": 293.0,
+      "vitC": 7.0,
+      "vitD": 0.0
+    }
   },
   {
     "id": "alcachofas-frescas",
@@ -129,7 +239,17 @@
     "fat": 0.1,
     "fiber": 2.0,
     "water": 88.1,
-    "servingG": 109
+    "servingG": 109,
+    "micros": {
+      "iron": 1.5,
+      "calcium": 45.0,
+      "magnesium": 12.0,
+      "zinc": 0.1,
+      "sodium": 47.0,
+      "potassium": 430.0,
+      "vitC": 9.0,
+      "vitD": 0.0
+    }
   },
   {
     "id": "alcaparras",
@@ -140,7 +260,17 @@
     "fat": 0.9,
     "fiber": 3.2,
     "water": 88.6,
-    "servingG": 9
+    "servingG": 9,
+    "micros": {
+      "iron": 1.67,
+      "calcium": 40.0,
+      "magnesium": 33.0,
+      "zinc": 0.32,
+      "sodium": 2964.0,
+      "potassium": 40.0,
+      "vitC": 4.3,
+      "vitD": 0.0
+    }
   },
   {
     "id": "almejas",
@@ -151,7 +281,17 @@
     "fat": 0.5,
     "fiber": 0.0,
     "water": 88.8,
-    "servingG": 55
+    "servingG": 55,
+    "micros": {
+      "iron": 24.0,
+      "calcium": 128.0,
+      "magnesium": 51.0,
+      "zinc": 1.3,
+      "sodium": 56.0,
+      "potassium": 314.0,
+      "vitC": 0.0,
+      "vitD": 0.0
+    }
   },
   {
     "id": "almendra-sin-cascara",
@@ -162,7 +302,17 @@
     "fat": 53.5,
     "fiber": 14.3,
     "water": 8.7,
-    "servingG": 25
+    "servingG": 25,
+    "micros": {
+      "iron": 4.2,
+      "calcium": 254.0,
+      "magnesium": 258.0,
+      "zinc": 1.7,
+      "sodium": 6.0,
+      "potassium": 860.0,
+      "vitC": 0.0,
+      "vitD": 0.0
+    }
   },
   {
     "id": "alubias",
@@ -173,7 +323,17 @@
     "fat": 1.4,
     "fiber": 25.4,
     "water": 1.7,
-    "servingG": 70
+    "servingG": 70,
+    "micros": {
+      "iron": 6.7,
+      "calcium": 128.0,
+      "magnesium": 160.0,
+      "zinc": 4.0,
+      "sodium": 43.0,
+      "potassium": 1160.0,
+      "vitC": 0.0,
+      "vitD": 0.0
+    }
   },
   {
     "id": "anchoas-en-aceite",
@@ -184,7 +344,17 @@
     "fat": 9.3,
     "fiber": 0.0,
     "water": 81.0,
-    "servingG": 30
+    "servingG": 30,
+    "micros": {
+      "iron": 4.2,
+      "calcium": 273.0,
+      "magnesium": 54.8,
+      "zinc": 3.4,
+      "sodium": 3930.0,
+      "potassium": 230.0,
+      "vitC": 0.0,
+      "vitD": 11.8
+    }
   },
   {
     "id": "anguila",
@@ -195,7 +365,17 @@
     "fat": 15.5,
     "fiber": 0.0,
     "water": 68.2,
-    "servingG": 150
+    "servingG": 150,
+    "micros": {
+      "iron": 1.0,
+      "calcium": 30.0,
+      "magnesium": 19.0,
+      "zinc": 1.8,
+      "sodium": 89.0,
+      "potassium": 270.0,
+      "vitC": 0.0,
+      "vitD": 110.0
+    }
   },
   {
     "id": "angula",
@@ -206,7 +386,17 @@
     "fat": 15.5,
     "fiber": 0.0,
     "water": 68.2,
-    "servingG": 75
+    "servingG": 75,
+    "micros": {
+      "iron": 1.0,
+      "calcium": 30.0,
+      "magnesium": 19.0,
+      "zinc": 1.8,
+      "sodium": 89.0,
+      "potassium": 270.0,
+      "vitC": 0.0,
+      "vitD": 110.0
+    }
   },
   {
     "id": "apio",
@@ -217,7 +407,17 @@
     "fat": 0.2,
     "fiber": 1.8,
     "water": 95.4,
-    "servingG": 62
+    "servingG": 62,
+    "micros": {
+      "iron": 0.6,
+      "calcium": 55.0,
+      "magnesium": 15.0,
+      "zinc": 0.1,
+      "sodium": 126.0,
+      "potassium": 341.0,
+      "vitC": 7.0,
+      "vitD": 0.0
+    }
   },
   {
     "id": "arenque",
@@ -228,7 +428,17 @@
     "fat": 9.0,
     "fiber": 0.0,
     "water": 73.0,
-    "servingG": 122
+    "servingG": 122,
+    "micros": {
+      "iron": 1.0,
+      "calcium": 20.0,
+      "magnesium": 31.0,
+      "zinc": 0.5,
+      "sodium": 67.0,
+      "potassium": 340.0,
+      "vitC": 0.0,
+      "vitD": 22.5
+    }
   },
   {
     "id": "arenque-y-otros-pescados-ricos-en-grasas-salados-o-ahumados",
@@ -239,7 +449,17 @@
     "fat": 13.1,
     "fiber": 0.0,
     "water": 65.9,
-    "servingG": 70
+    "servingG": 70,
+    "micros": {
+      "iron": 1.5,
+      "calcium": 64.0,
+      "magnesium": 35.0,
+      "zinc": 0.5,
+      "sodium": 1880.0,
+      "potassium": 420.0,
+      "vitC": 0.0,
+      "vitD": 17.0
+    }
   },
   {
     "id": "arroz-blanco",
@@ -250,7 +470,17 @@
     "fat": 0.9,
     "fiber": 0.2,
     "water": 5.9,
-    "servingG": 70
+    "servingG": 70,
+    "micros": {
+      "iron": 0.5,
+      "calcium": 10.0,
+      "magnesium": 13.0,
+      "zinc": 0.2,
+      "sodium": 6.0,
+      "potassium": 110.0,
+      "vitC": 0.0,
+      "vitD": 0.0
+    }
   },
   {
     "id": "atun",
@@ -261,7 +491,17 @@
     "fat": 12.0,
     "fiber": 0.0,
     "water": 65.0,
-    "servingG": 150
+    "servingG": 150,
+    "micros": {
+      "iron": 1.3,
+      "calcium": 38.0,
+      "magnesium": 28.0,
+      "zinc": 1.1,
+      "sodium": 43.0,
+      "potassium": 40.0,
+      "vitC": 0.0,
+      "vitD": 25.0
+    }
   },
   {
     "id": "avellana-sin-cascara",
@@ -272,7 +512,17 @@
     "fat": 54.4,
     "fiber": 10.0,
     "water": 16.2,
-    "servingG": 25
+    "servingG": 25,
+    "micros": {
+      "iron": 4.0,
+      "calcium": 192.0,
+      "magnesium": 150.0,
+      "zinc": 1.3,
+      "sodium": 1.0,
+      "potassium": 350.0,
+      "vitC": 0.0,
+      "vitD": 0.0
+    }
   },
   {
     "id": "avestruz-filete",
@@ -283,7 +533,17 @@
     "fat": 3.2,
     "fiber": 0.0,
     "water": 74.5,
-    "servingG": 150
+    "servingG": 150,
+    "micros": {
+      "iron": 4.88,
+      "calcium": 6.0,
+      "magnesium": 22.0,
+      "zinc": 3.87,
+      "sodium": 86.0,
+      "potassium": 320.0,
+      "vitC": 0.0,
+      "vitD": 0.0
+    }
   },
   {
     "id": "azafran",
@@ -294,7 +554,17 @@
     "fat": 5.9,
     "fiber": 0.0,
     "water": 21.2,
-    "servingG": 5
+    "servingG": 5,
+    "micros": {
+      "iron": 11.1,
+      "calcium": 110.0,
+      "magnesium": 0.0,
+      "zinc": 0.0,
+      "sodium": 150.0,
+      "potassium": 1720.0,
+      "vitC": 0.0,
+      "vitD": 0.0
+    }
   },
   {
     "id": "azucar-blanco",
@@ -305,7 +575,17 @@
     "fat": 0.0,
     "fiber": 0.0,
     "water": 0.5,
-    "servingG": 12
+    "servingG": 12,
+    "micros": {
+      "iron": 0.0,
+      "calcium": 2.0,
+      "magnesium": 0.0,
+      "zinc": 0.0,
+      "sodium": 0.0,
+      "potassium": 2.0,
+      "vitC": 0.0,
+      "vitD": 0.0
+    }
   },
   {
     "id": "bacaladilla",
@@ -316,7 +596,17 @@
     "fat": 0.7,
     "fiber": 0.0,
     "water": 81.9,
-    "servingG": 128
+    "servingG": 128,
+    "micros": {
+      "iron": 0.3,
+      "calcium": 16.0,
+      "magnesium": 23.0,
+      "zinc": 0.4,
+      "sodium": 77.0,
+      "potassium": 320.0,
+      "vitC": 0.0,
+      "vitD": 0.0
+    }
   },
   {
     "id": "bacalao-fresco",
@@ -327,7 +617,17 @@
     "fat": 0.4,
     "fiber": 0.0,
     "water": 81.9,
-    "servingG": 150
+    "servingG": 150,
+    "micros": {
+      "iron": 0.44,
+      "calcium": 24.0,
+      "magnesium": 20.0,
+      "zinc": 0.4,
+      "sodium": 89.0,
+      "potassium": 274.0,
+      "vitC": 2.0,
+      "vitD": 1.3
+    }
   },
   {
     "id": "batata",
@@ -338,7 +638,17 @@
     "fat": 0.6,
     "fiber": 2.5,
     "water": 74.2,
-    "servingG": 119
+    "servingG": 119,
+    "micros": {
+      "iron": 0.7,
+      "calcium": 22.0,
+      "magnesium": 13.0,
+      "zinc": 0.3,
+      "sodium": 19.0,
+      "potassium": 320.0,
+      "vitC": 25.0,
+      "vitD": 0.0
+    }
   },
   {
     "id": "beicon-o-panceta-ahumada",
@@ -349,7 +659,17 @@
     "fat": 26.1,
     "fiber": 0.0,
     "water": 57.4,
-    "servingG": 75
+    "servingG": 75,
+    "micros": {
+      "iron": 1.0,
+      "calcium": 8.0,
+      "magnesium": 16.0,
+      "zinc": 1.2,
+      "sodium": 1400.0,
+      "potassium": 256.0,
+      "vitC": 0.0,
+      "vitD": 0.0
+    }
   },
   {
     "id": "berberecho",
@@ -360,7 +680,17 @@
     "fat": 0.5,
     "fiber": 0.0,
     "water": 88.8,
-    "servingG": 55
+    "servingG": 55,
+    "micros": {
+      "iron": 24.0,
+      "calcium": 128.0,
+      "magnesium": 51.0,
+      "zinc": 1.3,
+      "sodium": 56.0,
+      "potassium": 314.0,
+      "vitC": 0.0,
+      "vitD": 0.0
+    }
   },
   {
     "id": "berenjena",
@@ -371,7 +701,17 @@
     "fat": 0.2,
     "fiber": 1.2,
     "water": 93.0,
-    "servingG": 200
+    "servingG": 200,
+    "micros": {
+      "iron": 0.7,
+      "calcium": 11.0,
+      "magnesium": 12.0,
+      "zinc": 0.28,
+      "sodium": 2.0,
+      "potassium": 214.0,
+      "vitC": 6.0,
+      "vitD": 0.0
+    }
   },
   {
     "id": "berros",
@@ -382,7 +722,17 @@
     "fat": 1.0,
     "fiber": 3.0,
     "water": 92.6,
-    "servingG": 100
+    "servingG": 100,
+    "micros": {
+      "iron": 2.2,
+      "calcium": 170.0,
+      "magnesium": 15.0,
+      "zinc": 0.7,
+      "sodium": 49.0,
+      "potassium": 230.0,
+      "vitC": 62.0,
+      "vitD": 0.0
+    }
   },
   {
     "id": "besugo",
@@ -393,7 +743,17 @@
     "fat": 2.0,
     "fiber": 0.0,
     "water": 81.0,
-    "servingG": 110
+    "servingG": 110,
+    "micros": {
+      "iron": 0.8,
+      "calcium": 30.0,
+      "magnesium": 25.0,
+      "zinc": 0.5,
+      "sodium": 23.0,
+      "potassium": 310.0,
+      "vitC": 0.0,
+      "vitD": 0.19
+    }
   },
   {
     "id": "bogavante",
@@ -404,7 +764,17 @@
     "fat": 2.0,
     "fiber": 0.0,
     "water": 79.7,
-    "servingG": 190
+    "servingG": 190,
+    "micros": {
+      "iron": 0.7,
+      "calcium": 60.0,
+      "magnesium": 34.0,
+      "zinc": 2.3,
+      "sodium": 270.0,
+      "potassium": 220.0,
+      "vitC": 0.0,
+      "vitD": 0.0
+    }
   },
   {
     "id": "bolleria",
@@ -415,7 +785,17 @@
     "fat": 23.0,
     "fiber": 2.1,
     "water": 15.1,
-    "servingG": 90
+    "servingG": 90,
+    "micros": {
+      "iron": 1.0,
+      "calcium": 40.0,
+      "magnesium": 19.0,
+      "zinc": 0.6,
+      "sodium": 178.0,
+      "potassium": 78.0,
+      "vitC": 0.0,
+      "vitD": 1.23
+    }
   },
   {
     "id": "bonito",
@@ -426,7 +806,17 @@
     "fat": 6.0,
     "fiber": 0.0,
     "water": 73.0,
-    "servingG": 151
+    "servingG": 151,
+    "micros": {
+      "iron": 1.0,
+      "calcium": 35.0,
+      "magnesium": 28.0,
+      "zinc": 1.1,
+      "sodium": 39.0,
+      "potassium": 330.0,
+      "vitC": 0.0,
+      "vitD": 20.0
+    }
   },
   {
     "id": "bonito-del-norte",
@@ -437,7 +827,17 @@
     "fat": 4.0,
     "fiber": 0.0,
     "water": 70.0,
-    "servingG": 150
+    "servingG": 150,
+    "micros": {
+      "iron": 1.3,
+      "calcium": 8.0,
+      "magnesium": 23.0,
+      "zinc": 0.7,
+      "sodium": 39.0,
+      "potassium": 330.0,
+      "vitC": 0.0,
+      "vitD": 5.0
+    }
   },
   {
     "id": "boqueron",
@@ -448,7 +848,17 @@
     "fat": 6.3,
     "fiber": 0.0,
     "water": 76.1,
-    "servingG": 140
+    "servingG": 140,
+    "micros": {
+      "iron": 1.0,
+      "calcium": 30.0,
+      "magnesium": 29.0,
+      "zinc": 0.5,
+      "sodium": 116.0,
+      "potassium": 331.0,
+      "vitC": 0.0,
+      "vitD": 8.0
+    }
   },
   {
     "id": "brecol",
@@ -459,7 +869,17 @@
     "fat": 0.9,
     "fiber": 2.6,
     "water": 90.3,
-    "servingG": 121
+    "servingG": 121,
+    "micros": {
+      "iron": 1.7,
+      "calcium": 56.0,
+      "magnesium": 22.0,
+      "zinc": 0.6,
+      "sodium": 8.0,
+      "potassium": 370.0,
+      "vitC": 87.0,
+      "vitD": 0.0
+    }
   },
   {
     "id": "buey-de-mar",
@@ -470,7 +890,17 @@
     "fat": 1.0,
     "fiber": 0.0,
     "water": 72.5,
-    "servingG": 200
+    "servingG": 200,
+    "micros": {
+      "iron": 0.4,
+      "calcium": 46.0,
+      "magnesium": 45.0,
+      "zinc": 4.3,
+      "sodium": 295.0,
+      "potassium": 354.0,
+      "vitC": 0.0,
+      "vitD": 0.0
+    }
   },
   {
     "id": "buey-solomillo",
@@ -481,7 +911,17 @@
     "fat": 3.5,
     "fiber": 0.0,
     "water": 78.3,
-    "servingG": 150
+    "servingG": 150,
+    "micros": {
+      "iron": 5.0,
+      "calcium": 5.0,
+      "magnesium": 22.0,
+      "zinc": 1.8,
+      "sodium": 88.0,
+      "potassium": 290.0,
+      "vitC": 7.0,
+      "vitD": 0.0
+    }
   },
   {
     "id": "butifarra",
@@ -492,7 +932,17 @@
     "fat": 20.3,
     "fiber": 0.0,
     "water": 59.2,
-    "servingG": 49
+    "servingG": 49,
+    "micros": {
+      "iron": 2.1,
+      "calcium": 10.0,
+      "magnesium": 10.0,
+      "zinc": 1.3,
+      "sodium": 1060.0,
+      "potassium": 207.0,
+      "vitC": 0.0,
+      "vitD": 0.0
+    }
   },
   {
     "id": "bigaro-hervido",
@@ -503,7 +953,17 @@
     "fat": 1.2,
     "fiber": 0.0,
     "water": 68.3,
-    "servingG": 84
+    "servingG": 84,
+    "micros": {
+      "iron": 11.6,
+      "calcium": 130.0,
+      "magnesium": 305.0,
+      "zinc": 2.2,
+      "sodium": 875.0,
+      "potassium": 260.0,
+      "vitC": 0.0,
+      "vitD": 0.0
+    }
   },
   {
     "id": "caballa",
@@ -514,7 +974,17 @@
     "fat": 10.0,
     "fiber": 0.0,
     "water": 75.0,
-    "servingG": 120
+    "servingG": 120,
+    "micros": {
+      "iron": 1.0,
+      "calcium": 17.0,
+      "magnesium": 31.0,
+      "zinc": 0.5,
+      "sodium": 130.0,
+      "potassium": 360.0,
+      "vitC": 0.0,
+      "vitD": 16.0
+    }
   },
   {
     "id": "cabeza-de-jabali",
@@ -525,7 +995,17 @@
     "fat": 50.6,
     "fiber": 0.0,
     "water": 28.2,
-    "servingG": 50
+    "servingG": 50,
+    "micros": {
+      "iron": 2.2,
+      "calcium": 51.0,
+      "magnesium": 10.0,
+      "zinc": 1.3,
+      "sodium": 1060.0,
+      "potassium": 207.0,
+      "vitC": 0.0,
+      "vitD": 0.0
+    }
   },
   {
     "id": "cabracho",
@@ -536,7 +1016,17 @@
     "fat": 1.7,
     "fiber": 0.0,
     "water": 79.3,
-    "servingG": 100
+    "servingG": 100,
+    "micros": {
+      "iron": 0.4,
+      "calcium": 9.0,
+      "magnesium": 26.0,
+      "zinc": 0.1,
+      "sodium": 60.0,
+      "potassium": 405.0,
+      "vitC": 0.0,
+      "vitD": 0.0
+    }
   },
   {
     "id": "cabrito",
@@ -547,7 +1037,17 @@
     "fat": 4.0,
     "fiber": 0.0,
     "water": 76.7,
-    "servingG": 150
+    "servingG": 150,
+    "micros": {
+      "iron": 0.9,
+      "calcium": 9.0,
+      "magnesium": 0.0,
+      "zinc": 0.0,
+      "sodium": 82.0,
+      "potassium": 385.0,
+      "vitC": 0.0,
+      "vitD": 0.0
+    }
   },
   {
     "id": "cacahuete-sin-cascara",
@@ -558,7 +1058,17 @@
     "fat": 49.0,
     "fiber": 8.1,
     "water": 7.4,
-    "servingG": 25
+    "servingG": 25,
+    "micros": {
+      "iron": 2.0,
+      "calcium": 61.0,
+      "magnesium": 174.0,
+      "zinc": 3.0,
+      "sodium": 6.0,
+      "potassium": 680.0,
+      "vitC": 0.0,
+      "vitD": 0.0
+    }
   },
   {
     "id": "cacao-en-polvo-azucarado-8-grasa",
@@ -569,7 +1079,17 @@
     "fat": 8.1,
     "fiber": 0.0,
     "water": 15.0,
-    "servingG": 14
+    "servingG": 14,
+    "micros": {
+      "iron": 4.4,
+      "calcium": 40.0,
+      "magnesium": 0.0,
+      "zinc": 0.0,
+      "sodium": 950.0,
+      "potassium": 1500.0,
+      "vitC": 0.0,
+      "vitD": 0.0
+    }
   },
   {
     "id": "cafe-infusion",
@@ -580,7 +1100,17 @@
     "fat": 0.0,
     "fiber": 0.0,
     "water": 98.9,
-    "servingG": 50
+    "servingG": 50,
+    "micros": {
+      "iron": 0.2,
+      "calcium": 5.0,
+      "magnesium": 6.0,
+      "zinc": 0.0,
+      "sodium": 3.5,
+      "potassium": 66.0,
+      "vitC": 0.0,
+      "vitD": 0.0
+    }
   },
   {
     "id": "calabacin",
@@ -591,7 +1121,17 @@
     "fat": 0.2,
     "fiber": 0.5,
     "water": 96.5,
-    "servingG": 200
+    "servingG": 200,
+    "micros": {
+      "iron": 0.4,
+      "calcium": 24.0,
+      "magnesium": 8.0,
+      "zinc": 0.2,
+      "sodium": 1.0,
+      "potassium": 140.0,
+      "vitC": 22.0,
+      "vitD": 0.0
+    }
   },
   {
     "id": "calabaza",
@@ -602,7 +1142,17 @@
     "fat": 0.2,
     "fiber": 1.0,
     "water": 95.9,
-    "servingG": 133
+    "servingG": 133,
+    "micros": {
+      "iron": 0.4,
+      "calcium": 29.0,
+      "magnesium": 10.0,
+      "zinc": 0.2,
+      "sodium": 0.0,
+      "potassium": 130.0,
+      "vitC": 14.0,
+      "vitD": 0.0
+    }
   },
   {
     "id": "calamares-y-similares",
@@ -613,7 +1163,17 @@
     "fat": 1.3,
     "fiber": 0.0,
     "water": 81.7,
-    "servingG": 140
+    "servingG": 140,
+    "micros": {
+      "iron": 1.7,
+      "calcium": 78.0,
+      "magnesium": 36.0,
+      "zinc": 1.2,
+      "sodium": 425.0,
+      "potassium": 93.0,
+      "vitC": 4.7,
+      "vitD": 0.0
+    }
   },
   {
     "id": "callos-de-ternera",
@@ -624,7 +1184,17 @@
     "fat": 2.5,
     "fiber": 0.0,
     "water": 82.9,
-    "servingG": 151
+    "servingG": 151,
+    "micros": {
+      "iron": 1.3,
+      "calcium": 12.0,
+      "magnesium": 8.0,
+      "zinc": 1.5,
+      "sodium": 87.0,
+      "potassium": 316.0,
+      "vitC": 0.0,
+      "vitD": 0.0
+    }
   },
   {
     "id": "canela-molida",
@@ -635,7 +1205,17 @@
     "fat": 3.2,
     "fiber": 0.0,
     "water": 92.9,
-    "servingG": 5
+    "servingG": 5,
+    "micros": {
+      "iron": 38.1,
+      "calcium": 1228.0,
+      "magnesium": 55.6,
+      "zinc": 1.97,
+      "sodium": 26.3,
+      "potassium": 500.0,
+      "vitC": 28.5,
+      "vitD": 0.0
+    }
   },
   {
     "id": "cangrejo-de-rio",
@@ -646,7 +1226,17 @@
     "fat": 1.0,
     "fiber": 0.0,
     "water": 82.2,
-    "servingG": 92
+    "servingG": 92,
+    "micros": {
+      "iron": 0.84,
+      "calcium": 27.0,
+      "magnesium": 27.0,
+      "zinc": 1.3,
+      "sodium": 58.0,
+      "potassium": 302.0,
+      "vitC": 1.2,
+      "vitD": 0.0
+    }
   },
   {
     "id": "cangrejos-y-similares",
@@ -657,7 +1247,17 @@
     "fat": 5.1,
     "fiber": 0.0,
     "water": 75.4,
-    "servingG": 150
+    "servingG": 150,
+    "micros": {
+      "iron": 1.3,
+      "calcium": 30.0,
+      "magnesium": 48.0,
+      "zinc": 3.8,
+      "sodium": 370.0,
+      "potassium": 270.0,
+      "vitC": 0.0,
+      "vitD": 0.0
+    }
   },
   {
     "id": "canonigos",
@@ -668,7 +1268,17 @@
     "fat": 0.4,
     "fiber": 1.5,
     "water": 95.6,
-    "servingG": 100
+    "servingG": 100,
+    "micros": {
+      "iron": 2.0,
+      "calcium": 35.0,
+      "magnesium": 13.0,
+      "zinc": 0.54,
+      "sodium": 4.0,
+      "potassium": 421.0,
+      "vitC": 35.0,
+      "vitD": 0.0
+    }
   },
   {
     "id": "capon-asado",
@@ -679,7 +1289,17 @@
     "fat": 11.7,
     "fiber": 0.0,
     "water": 58.7,
-    "servingG": 148
+    "servingG": 148,
+    "micros": {
+      "iron": 1.49,
+      "calcium": 14.0,
+      "magnesium": 255.0,
+      "zinc": 11.74,
+      "sodium": 49.0,
+      "potassium": 255.0,
+      "vitC": 0.0,
+      "vitD": 0.0
+    }
   },
   {
     "id": "caqui",
@@ -690,7 +1310,17 @@
     "fat": 0.3,
     "fiber": 1.6,
     "water": 81.4,
-    "servingG": 174
+    "servingG": 174,
+    "micros": {
+      "iron": 0.24,
+      "calcium": 8.0,
+      "magnesium": 9.5,
+      "zinc": 0.1,
+      "sodium": 4.0,
+      "potassium": 190.0,
+      "vitC": 16.0,
+      "vitD": 0.0
+    }
   },
   {
     "id": "carabinero-gambon",
@@ -701,7 +1331,17 @@
     "fat": 1.7,
     "fiber": 0.0,
     "water": 71.5,
-    "servingG": 84
+    "servingG": 84,
+    "micros": {
+      "iron": 1.0,
+      "calcium": 79.0,
+      "magnesium": 34.0,
+      "zinc": 1.1,
+      "sodium": 190.0,
+      "potassium": 330.0,
+      "vitC": 0.0,
+      "vitD": 0.0
+    }
   },
   {
     "id": "caracoles",
@@ -712,7 +1352,17 @@
     "fat": 1.4,
     "fiber": 0.0,
     "water": 82.3,
-    "servingG": 40
+    "servingG": 40,
+    "micros": {
+      "iron": 10.6,
+      "calcium": 140.0,
+      "magnesium": 250.0,
+      "zinc": 4.4,
+      "sodium": 70.0,
+      "potassium": 382.0,
+      "vitC": 0.0,
+      "vitD": 0.0
+    }
   },
   {
     "id": "cardo",
@@ -723,7 +1373,17 @@
     "fat": 0.2,
     "fiber": 1.0,
     "water": 93.9,
-    "servingG": 74
+    "servingG": 74,
+    "micros": {
+      "iron": 1.5,
+      "calcium": 114.0,
+      "magnesium": 0.0,
+      "zinc": 0.0,
+      "sodium": 23.0,
+      "potassium": 400.0,
+      "vitC": 1.0,
+      "vitD": 0.0
+    }
   },
   {
     "id": "carne-de-caballo",
@@ -734,7 +1394,17 @@
     "fat": 1.0,
     "fiber": 0.0,
     "water": 78.0,
-    "servingG": 151
+    "servingG": 151,
+    "micros": {
+      "iron": 7.0,
+      "calcium": 12.0,
+      "magnesium": 23.0,
+      "zinc": 6.0,
+      "sodium": 44.0,
+      "potassium": 332.0,
+      "vitC": 0.0,
+      "vitD": 0.0
+    }
   },
   {
     "id": "carne-de-ternera-magra",
@@ -745,7 +1415,17 @@
     "fat": 5.4,
     "fiber": 0.0,
     "water": 73.9,
-    "servingG": 150
+    "servingG": 150,
+    "micros": {
+      "iron": 2.1,
+      "calcium": 8.0,
+      "magnesium": 18.0,
+      "zinc": 3.8,
+      "sodium": 61.0,
+      "potassium": 350.0,
+      "vitC": 0.0,
+      "vitD": 0.0
+    }
   },
   {
     "id": "carpa",
@@ -756,7 +1436,17 @@
     "fat": 5.6,
     "fiber": 0.0,
     "water": 76.3,
-    "servingG": 120
+    "servingG": 120,
+    "micros": {
+      "iron": 1.2,
+      "calcium": 41.0,
+      "magnesium": 29.0,
+      "zinc": 1.5,
+      "sodium": 49.0,
+      "potassium": 333.0,
+      "vitC": 1.6,
+      "vitD": 24.7
+    }
   },
   {
     "id": "castana",
@@ -767,7 +1457,17 @@
     "fat": 2.6,
     "fiber": 6.8,
     "water": 47.6,
-    "servingG": 30
+    "servingG": 30,
+    "micros": {
+      "iron": 0.9,
+      "calcium": 34.0,
+      "magnesium": 36.0,
+      "zinc": 0.5,
+      "sodium": 11.0,
+      "potassium": 500.0,
+      "vitC": 0.0,
+      "vitD": 0.0
+    }
   },
   {
     "id": "caviar",
@@ -778,7 +1478,17 @@
     "fat": 1.8,
     "fiber": 0.0,
     "water": 73.9,
-    "servingG": 11
+    "servingG": 11,
+    "micros": {
+      "iron": 1.6,
+      "calcium": 17.0,
+      "magnesium": 300.0,
+      "zinc": 0.95,
+      "sodium": 1500.0,
+      "potassium": 181.0,
+      "vitC": 20.0,
+      "vitD": 2.0
+    }
   },
   {
     "id": "cazon",
@@ -789,7 +1499,17 @@
     "fat": 0.9,
     "fiber": 0.0,
     "water": 78.5,
-    "servingG": 160
+    "servingG": 160,
+    "micros": {
+      "iron": 0.8,
+      "calcium": 34.0,
+      "magnesium": 49.0,
+      "zinc": 0.4,
+      "sodium": 79.0,
+      "potassium": 160.0,
+      "vitC": 0.0,
+      "vitD": 0.0
+    }
   },
   {
     "id": "cebolla-blanca",
@@ -800,7 +1520,17 @@
     "fat": 0.2,
     "fiber": 1.0,
     "water": 93.9,
-    "servingG": 152
+    "servingG": 152,
+    "micros": {
+      "iron": 1.5,
+      "calcium": 114.0,
+      "magnesium": 0.0,
+      "zinc": 0.0,
+      "sodium": 220.0,
+      "potassium": 392.0,
+      "vitC": 19.0,
+      "vitD": 0.0
+    }
   },
   {
     "id": "cebolleta",
@@ -811,7 +1541,17 @@
     "fat": 0.0,
     "fiber": 1.3,
     "water": 92.2,
-    "servingG": 152
+    "servingG": 152,
+    "micros": {
+      "iron": 0.8,
+      "calcium": 31.0,
+      "magnesium": 14.0,
+      "zinc": 0.1,
+      "sodium": 6.0,
+      "potassium": 278.0,
+      "vitC": 19.0,
+      "vitD": 0.0
+    }
   },
   {
     "id": "cebollino",
@@ -822,7 +1562,17 @@
     "fat": 0.5,
     "fiber": 2.3,
     "water": 92.3,
-    "servingG": 5
+    "servingG": 5,
+    "micros": {
+      "iron": 1.5,
+      "calcium": 86.0,
+      "magnesium": 40.0,
+      "zinc": 0.4,
+      "sodium": 3.0,
+      "potassium": 275.0,
+      "vitC": 60.0,
+      "vitD": 0.0
+    }
   },
   {
     "id": "centollo",
@@ -833,7 +1583,17 @@
     "fat": 5.2,
     "fiber": 0.0,
     "water": 74.7,
-    "servingG": 165
+    "servingG": 165,
+    "micros": {
+      "iron": 1.3,
+      "calcium": 29.0,
+      "magnesium": 48.0,
+      "zinc": 5.5,
+      "sodium": 370.0,
+      "potassium": 270.0,
+      "vitC": 0.0,
+      "vitD": 0.0
+    }
   },
   {
     "id": "cerdo-carne-magra",
@@ -844,7 +1604,17 @@
     "fat": 2.3,
     "fiber": 0.0,
     "water": 78.6,
-    "servingG": 151
+    "servingG": 151,
+    "micros": {
+      "iron": 0.0,
+      "calcium": 0.0,
+      "magnesium": 0.0,
+      "zinc": 0.0,
+      "sodium": 0.0,
+      "potassium": 0.0,
+      "vitC": 0.0,
+      "vitD": 0.0
+    }
   },
   {
     "id": "cerdo-carne-semigrasa",
@@ -855,7 +1625,17 @@
     "fat": 23.0,
     "fiber": 0.0,
     "water": 60.4,
-    "servingG": 160
+    "servingG": 160,
+    "micros": {
+      "iron": 1.3,
+      "calcium": 8.0,
+      "magnesium": 18.0,
+      "zinc": 1.8,
+      "sodium": 760.0,
+      "potassium": 370.0,
+      "vitC": 0.0,
+      "vitD": 0.0
+    }
   },
   {
     "id": "cereales-de-desayuno",
@@ -866,7 +1646,17 @@
     "fat": 0.9,
     "fiber": 3.0,
     "water": 5.1,
-    "servingG": 30
+    "servingG": 30,
+    "micros": {
+      "iron": 8.0,
+      "calcium": 0.0,
+      "magnesium": 0.0,
+      "zinc": 0.0,
+      "sodium": 700.0,
+      "potassium": 0.0,
+      "vitC": 0.0,
+      "vitD": 4.2
+    }
   },
   {
     "id": "cerezas-guindas",
@@ -877,7 +1667,17 @@
     "fat": 0.5,
     "fiber": 1.5,
     "water": 83.7,
-    "servingG": 131
+    "servingG": 131,
+    "micros": {
+      "iron": 0.4,
+      "calcium": 16.0,
+      "magnesium": 11.0,
+      "zinc": 0.12,
+      "sodium": 2.0,
+      "potassium": 255.0,
+      "vitC": 8.0,
+      "vitD": 0.0
+    }
   },
   {
     "id": "cerveza",
@@ -888,7 +1688,17 @@
     "fat": 0.0,
     "fiber": 0.0,
     "water": 97.3,
-    "servingG": 200
+    "servingG": 200,
+    "micros": {
+      "iron": 0.01,
+      "calcium": 7.0,
+      "magnesium": 6.0,
+      "zinc": 0.02,
+      "sodium": 11.0,
+      "potassium": 43.0,
+      "vitC": 0.0,
+      "vitD": 0.0
+    }
   },
   {
     "id": "champinon",
@@ -899,7 +1709,17 @@
     "fat": 0.3,
     "fiber": 2.5,
     "water": 91.4,
-    "servingG": 152
+    "servingG": 152,
+    "micros": {
+      "iron": 1.0,
+      "calcium": 9.0,
+      "magnesium": 14.0,
+      "zinc": 0.1,
+      "sodium": 5.0,
+      "potassium": 470.0,
+      "vitC": 4.0,
+      "vitD": 0.0
+    }
   },
   {
     "id": "chirimoya",
@@ -910,7 +1730,17 @@
     "fat": 0.2,
     "fiber": 1.9,
     "water": 76.9,
-    "servingG": 120
+    "servingG": 120,
+    "micros": {
+      "iron": 0.6,
+      "calcium": 30.0,
+      "magnesium": 0.0,
+      "zinc": 0.0,
+      "sodium": 4.0,
+      "potassium": 382.0,
+      "vitC": 18.0,
+      "vitD": 0.0
+    }
   },
   {
     "id": "chirlas",
@@ -921,7 +1751,17 @@
     "fat": 0.5,
     "fiber": 0.0,
     "water": 88.8,
-    "servingG": 55
+    "servingG": 55,
+    "micros": {
+      "iron": 24.0,
+      "calcium": 128.0,
+      "magnesium": 51.0,
+      "zinc": 1.3,
+      "sodium": 56.0,
+      "potassium": 43.0,
+      "vitC": 0.0,
+      "vitD": 0.0
+    }
   },
   {
     "id": "chistorra",
@@ -932,7 +1772,17 @@
     "fat": 49.0,
     "fiber": 0.0,
     "water": 32.8,
-    "servingG": 50
+    "servingG": 50,
+    "micros": {
+      "iron": 1.71,
+      "calcium": 12.6,
+      "magnesium": 22.7,
+      "zinc": 1.4,
+      "sodium": 1000.0,
+      "potassium": 232.0,
+      "vitC": 0.0,
+      "vitD": 0.0
+    }
   },
   {
     "id": "chocolate",
@@ -943,7 +1793,17 @@
     "fat": 30.6,
     "fiber": 0.0,
     "water": 5.2,
-    "servingG": 25
+    "servingG": 25,
+    "micros": {
+      "iron": 2.4,
+      "calcium": 38.0,
+      "magnesium": 100.0,
+      "zinc": 0.2,
+      "sodium": 11.0,
+      "potassium": 300.0,
+      "vitC": 0.0,
+      "vitD": 0.0
+    }
   },
   {
     "id": "chorizo-32-de-grasa",
@@ -954,7 +1814,17 @@
     "fat": 32.1,
     "fiber": 0.0,
     "water": 43.9,
-    "servingG": 48
+    "servingG": 48,
+    "micros": {
+      "iron": 2.4,
+      "calcium": 21.0,
+      "magnesium": 11.0,
+      "zinc": 1.2,
+      "sodium": 1060.0,
+      "potassium": 207.0,
+      "vitC": 0.0,
+      "vitD": 0.0
+    }
   },
   {
     "id": "churros",
@@ -965,7 +1835,17 @@
     "fat": 20.0,
     "fiber": 1.2,
     "water": 34.2,
-    "servingG": 90
+    "servingG": 90,
+    "micros": {
+      "iron": 0.6,
+      "calcium": 7.0,
+      "magnesium": 14.0,
+      "zinc": 0.4,
+      "sodium": 2.0,
+      "potassium": 146.0,
+      "vitC": 0.0,
+      "vitD": 0.0
+    }
   },
   {
     "id": "choped",
@@ -976,7 +1856,17 @@
     "fat": 27.0,
     "fiber": 0.0,
     "water": 56.0,
-    "servingG": 60
+    "servingG": 60,
+    "micros": {
+      "iron": 2.2,
+      "calcium": 13.0,
+      "magnesium": 9.0,
+      "zinc": 2.9,
+      "sodium": 668.0,
+      "potassium": 207.0,
+      "vitC": 0.0,
+      "vitD": 0.0
+    }
   },
   {
     "id": "ciervo",
@@ -987,7 +1877,17 @@
     "fat": 1.6,
     "fiber": 0.0,
     "water": 74.4,
-    "servingG": 150
+    "servingG": 150,
+    "micros": {
+      "iron": 3.3,
+      "calcium": 5.0,
+      "magnesium": 25.0,
+      "zinc": 2.4,
+      "sodium": 55.0,
+      "potassium": 340.0,
+      "vitC": 0.0,
+      "vitD": 0.0
+    }
   },
   {
     "id": "cigalas",
@@ -998,7 +1898,17 @@
     "fat": 1.4,
     "fiber": 0.0,
     "water": 78.5,
-    "servingG": 71
+    "servingG": 71,
+    "micros": {
+      "iron": 1.9,
+      "calcium": 220.0,
+      "magnesium": 76.0,
+      "zinc": 3.6,
+      "sodium": 146.0,
+      "potassium": 266.0,
+      "vitC": 0.0,
+      "vitD": 0.0
+    }
   },
   {
     "id": "ciruela",
@@ -1009,7 +1919,17 @@
     "fat": 0.0,
     "fiber": 2.1,
     "water": 86.3,
-    "servingG": 151
+    "servingG": 151,
+    "micros": {
+      "iron": 0.4,
+      "calcium": 14.0,
+      "magnesium": 8.0,
+      "zinc": 0.1,
+      "sodium": 2.0,
+      "potassium": 214.0,
+      "vitC": 3.0,
+      "vitD": 0.0
+    }
   },
   {
     "id": "coco-fresco",
@@ -1020,7 +1940,17 @@
     "fat": 36.0,
     "fiber": 10.5,
     "water": 46.6,
-    "servingG": 40
+    "servingG": 40,
+    "micros": {
+      "iron": 2.1,
+      "calcium": 13.0,
+      "magnesium": 52.0,
+      "zinc": 0.5,
+      "sodium": 17.0,
+      "potassium": 405.0,
+      "vitC": 2.0,
+      "vitD": 0.0
+    }
   },
   {
     "id": "codorniz",
@@ -1031,7 +1961,17 @@
     "fat": 1.6,
     "fiber": 0.0,
     "water": 75.4,
-    "servingG": 200
+    "servingG": 200,
+    "micros": {
+      "iron": 7.7,
+      "calcium": 46.0,
+      "magnesium": 36.0,
+      "zinc": 0.0,
+      "sodium": 40.0,
+      "potassium": 175.0,
+      "vitC": 0.0,
+      "vitD": 0.0
+    }
   },
   {
     "id": "coles",
@@ -1042,7 +1982,17 @@
     "fat": 0.3,
     "fiber": 3.3,
     "water": 89.7,
-    "servingG": 150
+    "servingG": 150,
+    "micros": {
+      "iron": 0.8,
+      "calcium": 40.0,
+      "magnesium": 13.0,
+      "zinc": 0.3,
+      "sodium": 12.0,
+      "potassium": 310.0,
+      "vitC": 65.0,
+      "vitD": 0.0
+    }
   },
   {
     "id": "coles-de-bruselas",
@@ -1053,7 +2003,17 @@
     "fat": 1.4,
     "fiber": 3.8,
     "water": 87.2,
-    "servingG": 200
+    "servingG": 200,
+    "micros": {
+      "iron": 0.7,
+      "calcium": 30.0,
+      "magnesium": 19.0,
+      "zinc": 0.7,
+      "sodium": 10.0,
+      "potassium": 375.0,
+      "vitC": 100.0,
+      "vitD": 0.0
+    }
   },
   {
     "id": "coliflor",
@@ -1064,7 +2024,17 @@
     "fat": 0.2,
     "fiber": 2.1,
     "water": 92.4,
-    "servingG": 193
+    "servingG": 193,
+    "micros": {
+      "iron": 1.0,
+      "calcium": 22.0,
+      "magnesium": 16.0,
+      "zinc": 0.3,
+      "sodium": 8.0,
+      "potassium": 350.0,
+      "vitC": 67.0,
+      "vitD": 0.0
+    }
   },
   {
     "id": "conejo-liebre",
@@ -1075,7 +2045,17 @@
     "fat": 4.6,
     "fiber": 0.0,
     "water": 72.4,
-    "servingG": 150
+    "servingG": 150,
+    "micros": {
+      "iron": 1.0,
+      "calcium": 22.0,
+      "magnesium": 25.0,
+      "zinc": 1.4,
+      "sodium": 67.0,
+      "potassium": 360.0,
+      "vitC": 0.0,
+      "vitD": 0.0
+    }
   },
   {
     "id": "congrio",
@@ -1086,7 +2066,17 @@
     "fat": 2.8,
     "fiber": 0.0,
     "water": 78.2,
-    "servingG": 150
+    "servingG": 150,
+    "micros": {
+      "iron": 0.7,
+      "calcium": 30.0,
+      "magnesium": 30.0,
+      "zinc": 0.0,
+      "sodium": 50.0,
+      "potassium": 340.0,
+      "vitC": 0.0,
+      "vitD": 22.0
+    }
   },
   {
     "id": "coquina",
@@ -1097,7 +2087,17 @@
     "fat": 1.0,
     "fiber": 0.0,
     "water": 81.8,
-    "servingG": 20
+    "servingG": 20,
+    "micros": {
+      "iron": 14.0,
+      "calcium": 46.0,
+      "magnesium": 0.0,
+      "zinc": 0.0,
+      "sodium": 56.0,
+      "potassium": 314.0,
+      "vitC": 0.0,
+      "vitD": 4.0
+    }
   },
   {
     "id": "cordero-chuleta",
@@ -1108,7 +2108,17 @@
     "fat": 17.0,
     "fiber": 0.0,
     "water": 65.0,
-    "servingG": 80
+    "servingG": 80,
+    "micros": {
+      "iron": 1.9,
+      "calcium": 9.0,
+      "magnesium": 16.0,
+      "zinc": 2.1,
+      "sodium": 61.0,
+      "potassium": 230.0,
+      "vitC": 0.0,
+      "vitD": 0.0
+    }
   },
   {
     "id": "cordero-paletilla",
@@ -1119,7 +2129,17 @@
     "fat": 18.7,
     "fiber": 0.0,
     "water": 63.4,
-    "servingG": 162
+    "servingG": 162,
+    "micros": {
+      "iron": 1.7,
+      "calcium": 8.0,
+      "magnesium": 22.0,
+      "zinc": 2.8,
+      "sodium": 58.0,
+      "potassium": 310.0,
+      "vitC": 0.0,
+      "vitD": 0.7
+    }
   },
   {
     "id": "corzo",
@@ -1130,7 +2150,17 @@
     "fat": 1.3,
     "fiber": 0.0,
     "water": 75.7,
-    "servingG": 123
+    "servingG": 123,
+    "micros": {
+      "iron": 3.0,
+      "calcium": 5.0,
+      "magnesium": 24.0,
+      "zinc": 4.0,
+      "sodium": 60.0,
+      "potassium": 309.0,
+      "vitC": 0.0,
+      "vitD": 0.0
+    }
   },
   {
     "id": "cuajada",
@@ -1141,7 +2171,17 @@
     "fat": 5.3,
     "fiber": 0.0,
     "water": 83.2,
-    "servingG": 126
+    "servingG": 126,
+    "micros": {
+      "iron": 0.0,
+      "calcium": 179.0,
+      "magnesium": 0.0,
+      "zinc": 0.0,
+      "sodium": 63.0,
+      "potassium": 217.0,
+      "vitC": 0.0,
+      "vitD": 0.05
+    }
   },
   {
     "id": "dorada",
@@ -1152,7 +2192,17 @@
     "fat": 1.0,
     "fiber": 0.0,
     "water": 82.0,
-    "servingG": 110
+    "servingG": 110,
+    "micros": {
+      "iron": 0.9,
+      "calcium": 30.0,
+      "magnesium": 25.0,
+      "zinc": 0.5,
+      "sodium": 31.0,
+      "potassium": 446.0,
+      "vitC": 0.0,
+      "vitD": 1.5
+    }
   },
   {
     "id": "datil-seco-con-hueso",
@@ -1163,7 +2213,17 @@
     "fat": 0.4,
     "fiber": 8.7,
     "water": 17.7,
-    "servingG": 30
+    "servingG": 30,
+    "micros": {
+      "iron": 2.0,
+      "calcium": 68.0,
+      "magnesium": 59.0,
+      "zinc": 0.3,
+      "sodium": 5.0,
+      "potassium": 750.0,
+      "vitC": 0.0,
+      "vitD": 0.0
+    }
   },
   {
     "id": "endibia",
@@ -1174,7 +2234,17 @@
     "fat": 0.2,
     "fiber": 1.3,
     "water": 93.4,
-    "servingG": 80
+    "servingG": 80,
+    "micros": {
+      "iron": 0.94,
+      "calcium": 58.5,
+      "magnesium": 6.3,
+      "zinc": 0.3,
+      "sodium": 10.0,
+      "potassium": 322.0,
+      "vitC": 10.0,
+      "vitD": 0.0
+    }
   },
   {
     "id": "escarola",
@@ -1185,7 +2255,17 @@
     "fat": 0.3,
     "fiber": 1.6,
     "water": 93.6,
-    "servingG": 62
+    "servingG": 62,
+    "micros": {
+      "iron": 1.3,
+      "calcium": 67.0,
+      "magnesium": 13.0,
+      "zinc": 0.3,
+      "sodium": 10.0,
+      "potassium": 387.0,
+      "vitC": 13.0,
+      "vitD": 0.0
+    }
   },
   {
     "id": "espinacas",
@@ -1196,7 +2276,17 @@
     "fat": 0.3,
     "fiber": 6.3,
     "water": 89.6,
-    "servingG": 203
+    "servingG": 203,
+    "micros": {
+      "iron": 4.0,
+      "calcium": 90.0,
+      "magnesium": 54.0,
+      "zinc": 0.5,
+      "sodium": 81.0,
+      "potassium": 423.0,
+      "vitC": 30.0,
+      "vitD": 0.0
+    }
   },
   {
     "id": "esparrago-blanco-fresco",
@@ -1207,7 +2297,17 @@
     "fat": 0.0,
     "fiber": 1.5,
     "water": 94.7,
-    "servingG": 78
+    "servingG": 78,
+    "micros": {
+      "iron": 1.1,
+      "calcium": 22.0,
+      "magnesium": 11.0,
+      "zinc": 0.3,
+      "sodium": 4.0,
+      "potassium": 207.0,
+      "vitC": 26.0,
+      "vitD": 0.0
+    }
   },
   {
     "id": "flan-de-huevo",
@@ -1218,7 +2318,17 @@
     "fat": 2.3,
     "fiber": 0.0,
     "water": 71.2,
-    "servingG": 125
+    "servingG": 125,
+    "micros": {
+      "iron": 0.0,
+      "calcium": 86.0,
+      "magnesium": 0.0,
+      "zinc": 0.0,
+      "sodium": 58.0,
+      "potassium": 118.0,
+      "vitC": 0.0,
+      "vitD": 0.12
+    }
   },
   {
     "id": "foie-gras-de-higado-de-cerdo-42-grasa",
@@ -1229,7 +2339,17 @@
     "fat": 42.0,
     "fiber": 0.0,
     "water": 39.0,
-    "servingG": 50
+    "servingG": 50,
+    "micros": {
+      "iron": 5.5,
+      "calcium": 23.0,
+      "magnesium": 12.0,
+      "zinc": 2.3,
+      "sodium": 738.0,
+      "potassium": 173.0,
+      "vitC": 0.0,
+      "vitD": 0.3
+    }
   },
   {
     "id": "frambuesa",
@@ -1240,7 +2360,17 @@
     "fat": 0.3,
     "fiber": 6.7,
     "water": 87.0,
-    "servingG": 150
+    "servingG": 150,
+    "micros": {
+      "iron": 0.7,
+      "calcium": 25.0,
+      "magnesium": 19.0,
+      "zinc": 0.3,
+      "sodium": 3.0,
+      "potassium": 170.0,
+      "vitC": 32.0,
+      "vitD": 0.0
+    }
   },
   {
     "id": "fresa-freson",
@@ -1251,7 +2381,17 @@
     "fat": 0.5,
     "fiber": 2.2,
     "water": 89.6,
-    "servingG": 142
+    "servingG": 142,
+    "micros": {
+      "iron": 0.8,
+      "calcium": 25.0,
+      "magnesium": 12.0,
+      "zinc": 0.1,
+      "sodium": 2.0,
+      "potassium": 190.0,
+      "vitC": 60.0,
+      "vitD": 0.0
+    }
   },
   {
     "id": "galletas",
@@ -1262,7 +2402,17 @@
     "fat": 14.0,
     "fiber": 5.0,
     "water": 2.5,
-    "servingG": 45
+    "servingG": 45,
+    "micros": {
+      "iron": 2.0,
+      "calcium": 115.0,
+      "magnesium": 32.0,
+      "zinc": 0.6,
+      "sodium": 410.0,
+      "potassium": 140.0,
+      "vitC": 0.0,
+      "vitD": 0.0
+    }
   },
   {
     "id": "gallina",
@@ -1273,7 +2423,17 @@
     "fat": 9.7,
     "fiber": 0.0,
     "water": 70.3,
-    "servingG": 140
+    "servingG": 140,
+    "micros": {
+      "iron": 1.1,
+      "calcium": 13.0,
+      "magnesium": 22.0,
+      "zinc": 1.0,
+      "sodium": 64.0,
+      "potassium": 248.0,
+      "vitC": 0.0,
+      "vitD": 0.0
+    }
   },
   {
     "id": "gallo",
@@ -1284,7 +2444,17 @@
     "fat": 1.9,
     "fiber": 0.0,
     "water": 82.3,
-    "servingG": 112
+    "servingG": 112,
+    "micros": {
+      "iron": 0.96,
+      "calcium": 33.6,
+      "magnesium": 42.1,
+      "zinc": 0.4,
+      "sodium": 150.0,
+      "potassium": 250.0,
+      "vitC": 0.0,
+      "vitD": 0.0
+    }
   },
   {
     "id": "gambas",
@@ -1295,7 +2465,17 @@
     "fat": 1.4,
     "fiber": 0.0,
     "water": 78.5,
-    "servingG": 71
+    "servingG": 71,
+    "micros": {
+      "iron": 1.9,
+      "calcium": 220.0,
+      "magnesium": 76.0,
+      "zinc": 3.6,
+      "sodium": 146.0,
+      "potassium": 266.0,
+      "vitC": 0.0,
+      "vitD": 0.0
+    }
   },
   {
     "id": "garbanzos",
@@ -1306,7 +2486,17 @@
     "fat": 5.0,
     "fiber": 15.0,
     "water": 5.6,
-    "servingG": 70
+    "servingG": 70,
+    "micros": {
+      "iron": 6.7,
+      "calcium": 145.0,
+      "magnesium": 160.0,
+      "zinc": 0.8,
+      "sodium": 26.0,
+      "potassium": 797.0,
+      "vitC": 4.0,
+      "vitD": 0.0
+    }
   },
   {
     "id": "gaseosas",
@@ -1317,7 +2507,17 @@
     "fat": 0.0,
     "fiber": 0.0,
     "water": 89.5,
-    "servingG": 226
+    "servingG": 226,
+    "micros": {
+      "iron": 0.0,
+      "calcium": 4.0,
+      "magnesium": 1.0,
+      "zinc": 0.0,
+      "sodium": 8.0,
+      "potassium": 1.0,
+      "vitC": 0.0,
+      "vitD": 0.0
+    }
   },
   {
     "id": "granada",
@@ -1328,7 +2528,17 @@
     "fat": 0.1,
     "fiber": 0.2,
     "water": 91.5,
-    "servingG": 97
+    "servingG": 97,
+    "micros": {
+      "iron": 0.6,
+      "calcium": 8.0,
+      "magnesium": 3.0,
+      "zinc": 0.3,
+      "sodium": 5.0,
+      "potassium": 275.0,
+      "vitC": 5.7,
+      "vitD": 0.0
+    }
   },
   {
     "id": "grelos",
@@ -1339,7 +2549,17 @@
     "fat": 0.0,
     "fiber": 3.9,
     "water": 93.3,
-    "servingG": 200
+    "servingG": 200,
+    "micros": {
+      "iron": 3.1,
+      "calcium": 98.0,
+      "magnesium": 10.0,
+      "zinc": 0.4,
+      "sodium": 7.0,
+      "potassium": 78.0,
+      "vitC": 40.0,
+      "vitD": 0.0
+    }
   },
   {
     "id": "grosella-roja",
@@ -1350,7 +2570,17 @@
     "fat": 0.2,
     "fiber": 3.5,
     "water": 90.4,
-    "servingG": 150
+    "servingG": 150,
+    "micros": {
+      "iron": 0.9,
+      "calcium": 29.0,
+      "magnesium": 13.0,
+      "zinc": 0.24,
+      "sodium": 1.3,
+      "potassium": 257.0,
+      "vitC": 36.0,
+      "vitD": 0.0
+    }
   },
   {
     "id": "guisantes-congelados",
@@ -1361,7 +2591,17 @@
     "fat": 0.4,
     "fiber": 7.8,
     "water": 76.5,
-    "servingG": 150
+    "servingG": 150,
+    "micros": {
+      "iron": 1.5,
+      "calcium": 25.0,
+      "magnesium": 27.0,
+      "zinc": 0.9,
+      "sodium": 3.0,
+      "potassium": 340.0,
+      "vitC": 18.0,
+      "vitD": 0.0
+    }
   },
   {
     "id": "guisantes-frescos-con-vaina",
@@ -1372,7 +2612,17 @@
     "fat": 0.5,
     "fiber": 5.2,
     "water": 75.2,
-    "servingG": 132
+    "servingG": 132,
+    "micros": {
+      "iron": 1.7,
+      "calcium": 24.0,
+      "magnesium": 35.0,
+      "zinc": 0.7,
+      "sodium": 1.0,
+      "potassium": 340.0,
+      "vitC": 23.0,
+      "vitD": 0.0
+    }
   },
   {
     "id": "habas-frescas-desgranadas",
@@ -1383,7 +2633,17 @@
     "fat": 0.4,
     "fiber": 4.2,
     "water": 82.2,
-    "servingG": 151
+    "servingG": 151,
+    "micros": {
+      "iron": 1.7,
+      "calcium": 23.0,
+      "magnesium": 28.0,
+      "zinc": 0.7,
+      "sodium": 120.0,
+      "potassium": 323.0,
+      "vitC": 24.0,
+      "vitD": 0.0
+    }
   },
   {
     "id": "halibut-o-fletan-en-filetes",
@@ -1394,7 +2654,17 @@
     "fat": 1.9,
     "fiber": 0.0,
     "water": 76.6,
-    "servingG": 150
+    "servingG": 150,
+    "micros": {
+      "iron": 0.5,
+      "calcium": 29.0,
+      "magnesium": 25.0,
+      "zinc": 0.4,
+      "sodium": 60.0,
+      "potassium": 410.0,
+      "vitC": 0.0,
+      "vitD": 0.0
+    }
   },
   {
     "id": "harina-de-trigo-blanca",
@@ -1405,7 +2675,17 @@
     "fat": 1.2,
     "fiber": 3.4,
     "water": 6.1,
-    "servingG": 35
+    "servingG": 35,
+    "micros": {
+      "iron": 1.1,
+      "calcium": 15.0,
+      "magnesium": 28.0,
+      "zinc": 0.8,
+      "sodium": 3.0,
+      "potassium": 130.0,
+      "vitC": 0.0,
+      "vitD": 0.0
+    }
   },
   {
     "id": "helados",
@@ -1416,7 +2696,17 @@
     "fat": 10.1,
     "fiber": 0.0,
     "water": 60.0,
-    "servingG": 100
+    "servingG": 100,
+    "micros": {
+      "iron": 0.2,
+      "calcium": 150.0,
+      "magnesium": 13.0,
+      "zinc": 0.4,
+      "sodium": 69.0,
+      "potassium": 160.0,
+      "vitC": 1.0,
+      "vitD": 0.0
+    }
   },
   {
     "id": "higos-brevas",
@@ -1427,7 +2717,17 @@
     "fat": 0.0,
     "fiber": 2.5,
     "water": 80.3,
-    "servingG": 102
+    "servingG": 102,
+    "micros": {
+      "iron": 0.6,
+      "calcium": 38.0,
+      "magnesium": 20.0,
+      "zinc": 0.3,
+      "sodium": 2.0,
+      "potassium": 270.0,
+      "vitC": 2.0,
+      "vitD": 0.0
+    }
   },
   {
     "id": "huevas-frescas",
@@ -1438,7 +2738,17 @@
     "fat": 1.8,
     "fiber": 0.0,
     "water": 73.9,
-    "servingG": 11
+    "servingG": 11,
+    "micros": {
+      "iron": 1.6,
+      "calcium": 17.0,
+      "magnesium": 20.0,
+      "zinc": 1.0,
+      "sodium": 91.0,
+      "potassium": 221.0,
+      "vitC": 20.0,
+      "vitD": 2.0
+    }
   },
   {
     "id": "huevo-de-gallina",
@@ -1449,7 +2759,17 @@
     "fat": 11.1,
     "fiber": 0.0,
     "water": 76.4,
-    "servingG": 56
+    "servingG": 56,
+    "micros": {
+      "iron": 1.9,
+      "calcium": 57.0,
+      "magnesium": 12.0,
+      "zinc": 1.3,
+      "sodium": 0.0,
+      "potassium": 130.0,
+      "vitC": 0.0,
+      "vitD": 1.75
+    }
   },
   {
     "id": "higado-de-ternera",
@@ -1460,7 +2780,17 @@
     "fat": 4.8,
     "fiber": 0.0,
     "water": 73.1,
-    "servingG": 125
+    "servingG": 125,
+    "micros": {
+      "iron": 8.0,
+      "calcium": 10.0,
+      "magnesium": 20.0,
+      "zinc": 4.8,
+      "sodium": 93.0,
+      "potassium": 330.0,
+      "vitC": 15.0,
+      "vitD": 0.6
+    }
   },
   {
     "id": "jabali-carne-de",
@@ -1471,7 +2801,17 @@
     "fat": 3.4,
     "fiber": 0.0,
     "water": 77.1,
-    "servingG": 150
+    "servingG": 150,
+    "micros": {
+      "iron": 0.0,
+      "calcium": 0.0,
+      "magnesium": 0.0,
+      "zinc": 0.0,
+      "sodium": 94.0,
+      "potassium": 359.0,
+      "vitC": 0.0,
+      "vitD": 0.0
+    }
   },
   {
     "id": "jamon-cocido",
@@ -1482,7 +2822,17 @@
     "fat": 10.8,
     "fiber": 0.0,
     "water": 69.8,
-    "servingG": 80
+    "servingG": 80,
+    "micros": {
+      "iron": 2.1,
+      "calcium": 9.6,
+      "magnesium": 17.5,
+      "zinc": 2.8,
+      "sodium": 970.0,
+      "potassium": 270.0,
+      "vitC": 0.0,
+      "vitD": 0.0
+    }
   },
   {
     "id": "jamon-serrano",
@@ -1493,7 +2843,17 @@
     "fat": 13.0,
     "fiber": 0.0,
     "water": 56.0,
-    "servingG": 80
+    "servingG": 80,
+    "micros": {
+      "iron": 2.3,
+      "calcium": 12.7,
+      "magnesium": 17.1,
+      "zinc": 2.2,
+      "sodium": 1110.0,
+      "potassium": 160.0,
+      "vitC": 0.0,
+      "vitD": 0.0
+    }
   },
   {
     "id": "judias-verdes",
@@ -1504,7 +2864,17 @@
     "fat": 0.2,
     "fiber": 2.9,
     "water": 89.6,
-    "servingG": 181
+    "servingG": 181,
+    "micros": {
+      "iron": 0.9,
+      "calcium": 40.0,
+      "magnesium": 26.0,
+      "zinc": 0.2,
+      "sodium": 2.0,
+      "potassium": 280.0,
+      "vitC": 24.0,
+      "vitD": 0.0
+    }
   },
   {
     "id": "jurel",
@@ -1515,7 +2885,17 @@
     "fat": 6.8,
     "fiber": 0.0,
     "water": 77.5,
-    "servingG": 142
+    "servingG": 142,
+    "micros": {
+      "iron": 1.0,
+      "calcium": 17.0,
+      "magnesium": 31.0,
+      "zinc": 0.5,
+      "sodium": 64.0,
+      "potassium": 360.0,
+      "vitC": 0.0,
+      "vitD": 16.0
+    }
   },
   {
     "id": "ketchup",
@@ -1526,7 +2906,17 @@
     "fat": 0.0,
     "fiber": 0.0,
     "water": 73.9,
-    "servingG": 10
+    "servingG": 10,
+    "micros": {
+      "iron": 1.2,
+      "calcium": 25.0,
+      "magnesium": 19.0,
+      "zinc": 0.1,
+      "sodium": 1120.0,
+      "potassium": 590.0,
+      "vitC": 2.0,
+      "vitD": 0.0
+    }
   },
   {
     "id": "kiwi",
@@ -1537,7 +2927,17 @@
     "fat": 0.5,
     "fiber": 1.9,
     "water": 85.9,
-    "servingG": 85
+    "servingG": 85,
+    "micros": {
+      "iron": 0.4,
+      "calcium": 25.0,
+      "magnesium": 15.0,
+      "zinc": 0.1,
+      "sodium": 4.0,
+      "potassium": 290.0,
+      "vitC": 59.0,
+      "vitD": 0.0
+    }
   },
   {
     "id": "lacon",
@@ -1548,7 +2948,17 @@
     "fat": 29.2,
     "fiber": 0.0,
     "water": 49.3,
-    "servingG": 100
+    "servingG": 100,
+    "micros": {
+      "iron": 1.8,
+      "calcium": 13.0,
+      "magnesium": 18.0,
+      "zinc": 2.3,
+      "sodium": 965.0,
+      "potassium": 270.0,
+      "vitC": 0.0,
+      "vitD": 0.0
+    }
   },
   {
     "id": "langosta",
@@ -1559,7 +2969,17 @@
     "fat": 2.0,
     "fiber": 0.0,
     "water": 79.7,
-    "servingG": 143
+    "servingG": 143,
+    "micros": {
+      "iron": 0.7,
+      "calcium": 60.0,
+      "magnesium": 34.0,
+      "zinc": 2.3,
+      "sodium": 270.0,
+      "potassium": 220.0,
+      "vitC": 0.0,
+      "vitD": 0.0
+    }
   },
   {
     "id": "langostino",
@@ -1570,7 +2990,17 @@
     "fat": 1.4,
     "fiber": 0.0,
     "water": 78.5,
-    "servingG": 71
+    "servingG": 71,
+    "micros": {
+      "iron": 1.9,
+      "calcium": 220.0,
+      "magnesium": 76.0,
+      "zinc": 3.6,
+      "sodium": 146.0,
+      "potassium": 266.0,
+      "vitC": 0.0,
+      "vitD": 0.0
+    }
   },
   {
     "id": "laurel",
@@ -1581,7 +3011,17 @@
     "fat": 8.4,
     "fiber": 0.0,
     "water": 35.4,
-    "servingG": 5
+    "servingG": 5,
+    "micros": {
+      "iron": 43.0,
+      "calcium": 830.0,
+      "magnesium": 120.0,
+      "zinc": 3.7,
+      "sodium": 23.0,
+      "potassium": 530.0,
+      "vitC": 0.0,
+      "vitD": 0.0
+    }
   },
   {
     "id": "leche-condensada",
@@ -1592,7 +3032,17 @@
     "fat": 9.3,
     "fiber": 0.0,
     "water": 25.9,
-    "servingG": 20
+    "servingG": 20,
+    "micros": {
+      "iron": 0.2,
+      "calcium": 284.0,
+      "magnesium": 27.0,
+      "zinc": 1.0,
+      "sodium": 130.0,
+      "potassium": 390.0,
+      "vitC": 1.0,
+      "vitD": 0.09
+    }
   },
   {
     "id": "leche-de-cabra",
@@ -1603,7 +3053,17 @@
     "fat": 3.9,
     "fiber": 0.0,
     "water": 88.2,
-    "servingG": 225
+    "servingG": 225,
+    "micros": {
+      "iron": 0.12,
+      "calcium": 110.0,
+      "magnesium": 13.0,
+      "zinc": 0.4,
+      "sodium": 40.0,
+      "potassium": 180.0,
+      "vitC": 1.5,
+      "vitD": 0.06
+    }
   },
   {
     "id": "leche-de-vaca-desnatada",
@@ -1614,7 +3074,17 @@
     "fat": 0.1,
     "fiber": 0.0,
     "water": 91.5,
-    "servingG": 226
+    "servingG": 226,
+    "micros": {
+      "iron": 0.1,
+      "calcium": 130.0,
+      "magnesium": 12.0,
+      "zinc": 0.3,
+      "sodium": 52.0,
+      "potassium": 150.0,
+      "vitC": 1.4,
+      "vitD": 0.0
+    }
   },
   {
     "id": "leche-de-vaca-entera",
@@ -1625,7 +3095,17 @@
     "fat": 3.6,
     "fiber": 0.0,
     "water": 88.1,
-    "servingG": 226
+    "servingG": 226,
+    "micros": {
+      "iron": 0.1,
+      "calcium": 121.0,
+      "magnesium": 12.0,
+      "zinc": 0.3,
+      "sodium": 50.0,
+      "potassium": 150.0,
+      "vitC": 1.8,
+      "vitD": 0.03
+    }
   },
   {
     "id": "lechuga",
@@ -1636,7 +3116,17 @@
     "fat": 0.3,
     "fiber": 1.5,
     "water": 95.3,
-    "servingG": 76
+    "servingG": 76,
+    "micros": {
+      "iron": 0.6,
+      "calcium": 40.0,
+      "magnesium": 12.0,
+      "zinc": 0.3,
+      "sodium": 9.0,
+      "potassium": 240.0,
+      "vitC": 12.0,
+      "vitD": 0.0
+    }
   },
   {
     "id": "lengua-de-ternera",
@@ -1647,7 +3137,17 @@
     "fat": 13.6,
     "fiber": 0.0,
     "water": 69.6,
-    "servingG": 119
+    "servingG": 119,
+    "micros": {
+      "iron": 3.1,
+      "calcium": 8.0,
+      "magnesium": 23.0,
+      "zinc": 2.7,
+      "sodium": 77.0,
+      "potassium": 210.0,
+      "vitC": 5.0,
+      "vitD": 0.0
+    }
   },
   {
     "id": "lenguado",
@@ -1658,7 +3158,17 @@
     "fat": 1.3,
     "fiber": 0.0,
     "water": 82.2,
-    "servingG": 110
+    "servingG": 110,
+    "micros": {
+      "iron": 0.7,
+      "calcium": 30.0,
+      "magnesium": 29.0,
+      "zinc": 0.4,
+      "sodium": 100.0,
+      "potassium": 230.0,
+      "vitC": 0.0,
+      "vitD": 0.0
+    }
   },
   {
     "id": "lentejas",
@@ -1669,7 +3179,17 @@
     "fat": 1.8,
     "fiber": 11.7,
     "water": 8.7,
-    "servingG": 70
+    "servingG": 70,
+    "micros": {
+      "iron": 7.1,
+      "calcium": 56.0,
+      "magnesium": 78.0,
+      "zinc": 3.1,
+      "sodium": 12.0,
+      "potassium": 737.0,
+      "vitC": 3.0,
+      "vitD": 0.0
+    }
   },
   {
     "id": "limon",
@@ -1680,7 +3200,17 @@
     "fat": 0.4,
     "fiber": 1.0,
     "water": 88.9,
-    "servingG": 70
+    "servingG": 70,
+    "micros": {
+      "iron": 0.4,
+      "calcium": 12.0,
+      "magnesium": 18.0,
+      "zinc": 0.12,
+      "sodium": 3.0,
+      "potassium": 149.0,
+      "vitC": 50.0,
+      "vitD": 0.0
+    }
   },
   {
     "id": "lombarda",
@@ -1691,7 +3221,17 @@
     "fat": 0.3,
     "fiber": 2.5,
     "water": 92.4,
-    "servingG": 163
+    "servingG": 163,
+    "micros": {
+      "iron": 0.4,
+      "calcium": 60.0,
+      "magnesium": 9.0,
+      "zinc": 0.1,
+      "sodium": 8.0,
+      "potassium": 250.0,
+      "vitC": 55.0,
+      "vitD": 0.0
+    }
   },
   {
     "id": "lomo-embuchado",
@@ -1702,7 +3242,17 @@
     "fat": 20.7,
     "fiber": 0.0,
     "water": 29.3,
-    "servingG": 48
+    "servingG": 48,
+    "micros": {
+      "iron": 3.7,
+      "calcium": 20.0,
+      "magnesium": 20.0,
+      "zinc": 2.6,
+      "sodium": 1470.0,
+      "potassium": 230.0,
+      "vitC": 0.0,
+      "vitD": 0.0
+    }
   },
   {
     "id": "lubina",
@@ -1713,7 +3263,17 @@
     "fat": 1.3,
     "fiber": 0.0,
     "water": 80.7,
-    "servingG": 135
+    "servingG": 135,
+    "micros": {
+      "iron": 1.1,
+      "calcium": 20.0,
+      "magnesium": 26.0,
+      "zinc": 0.8,
+      "sodium": 69.0,
+      "potassium": 340.0,
+      "vitC": 0.0,
+      "vitD": 0.0
+    }
   },
   {
     "id": "magdalenas",
@@ -1724,7 +3284,17 @@
     "fat": 22.4,
     "fiber": 1.0,
     "water": 31.0,
-    "servingG": 90
+    "servingG": 90,
+    "micros": {
+      "iron": 1.0,
+      "calcium": 40.0,
+      "magnesium": 19.0,
+      "zinc": 0.6,
+      "sodium": 178.0,
+      "potassium": 78.0,
+      "vitC": 0.0,
+      "vitD": 1.23
+    }
   },
   {
     "id": "mandarina",
@@ -1735,7 +3305,17 @@
     "fat": 0.0,
     "fiber": 1.9,
     "water": 88.3,
-    "servingG": 170
+    "servingG": 170,
+    "micros": {
+      "iron": 0.3,
+      "calcium": 36.0,
+      "magnesium": 11.0,
+      "zinc": 0.4,
+      "sodium": 2.0,
+      "potassium": 160.0,
+      "vitC": 35.0,
+      "vitD": 0.0
+    }
   },
   {
     "id": "manteca-de-cerdo",
@@ -1746,7 +3326,17 @@
     "fat": 99.5,
     "fiber": 0.0,
     "water": 0.5,
-    "servingG": 10
+    "servingG": 10,
+    "micros": {
+      "iron": 0.1,
+      "calcium": 1.0,
+      "magnesium": 1.0,
+      "zinc": 0.0,
+      "sodium": 2.0,
+      "potassium": 1.0,
+      "vitC": 0.0,
+      "vitD": 0.0
+    }
   },
   {
     "id": "mantequilla",
@@ -1757,7 +3347,17 @@
     "fat": 83.0,
     "fiber": 0.0,
     "water": 16.4,
-    "servingG": 15
+    "servingG": 15,
+    "micros": {
+      "iron": 0.2,
+      "calcium": 15.0,
+      "magnesium": 2.0,
+      "zinc": 0.15,
+      "sodium": 5.0,
+      "potassium": 16.0,
+      "vitC": 0.0,
+      "vitD": 0.76
+    }
   },
   {
     "id": "manzana",
@@ -1768,7 +3368,17 @@
     "fat": 0.0,
     "fiber": 2.0,
     "water": 85.7,
-    "servingG": 168
+    "servingG": 168,
+    "micros": {
+      "iron": 0.4,
+      "calcium": 6.0,
+      "magnesium": 5.0,
+      "zinc": 0.1,
+      "sodium": 2.0,
+      "potassium": 120.0,
+      "vitC": 10.0,
+      "vitD": 0.0
+    }
   },
   {
     "id": "margarina",
@@ -1779,7 +3389,17 @@
     "fat": 80.7,
     "fiber": 0.0,
     "water": 18.0,
-    "servingG": 14
+    "servingG": 14,
+    "micros": {
+      "iron": 0.2,
+      "calcium": 8.0,
+      "magnesium": 1.0,
+      "zinc": 0.0,
+      "sodium": 800.0,
+      "potassium": 7.0,
+      "vitC": 0.0,
+      "vitD": 0.0
+    }
   },
   {
     "id": "mayonesa-comercial",
@@ -1790,7 +3410,17 @@
     "fat": 78.9,
     "fiber": 0.0,
     "water": 19.2,
-    "servingG": 28
+    "servingG": 28,
+    "micros": {
+      "iron": 0.1,
+      "calcium": 16.0,
+      "magnesium": 7.0,
+      "zinc": 0.4,
+      "sodium": 450.0,
+      "potassium": 16.0,
+      "vitC": 0.0,
+      "vitD": 1.0
+    }
   },
   {
     "id": "maiz-desgranado-en-conserva",
@@ -1801,7 +3431,17 @@
     "fat": 1.2,
     "fiber": 3.9,
     "water": 81.3,
-    "servingG": 70
+    "servingG": 70,
+    "micros": {
+      "iron": 0.5,
+      "calcium": 4.0,
+      "magnesium": 23.0,
+      "zinc": 0.5,
+      "sodium": 270.0,
+      "potassium": 220.0,
+      "vitC": 1.0,
+      "vitD": 0.0
+    }
   },
   {
     "id": "maiz-en-mazorca-cruda-congelada",
@@ -1812,7 +3452,17 @@
     "fat": 0.8,
     "fiber": 2.8,
     "water": 71.8,
-    "servingG": 69
+    "servingG": 69,
+    "micros": {
+      "iron": 0.68,
+      "calcium": 4.0,
+      "magnesium": 32.0,
+      "zinc": 0.7,
+      "sodium": 5.0,
+      "potassium": 294.0,
+      "vitC": 7.2,
+      "vitD": 0.0
+    }
   },
   {
     "id": "mejillon",
@@ -1823,7 +3473,17 @@
     "fat": 1.9,
     "fiber": 0.0,
     "water": 87.3,
-    "servingG": 93
+    "servingG": 93,
+    "micros": {
+      "iron": 4.5,
+      "calcium": 80.0,
+      "magnesium": 23.0,
+      "zinc": 1.8,
+      "sodium": 210.0,
+      "potassium": 92.0,
+      "vitC": 0.0,
+      "vitD": 0.0
+    }
   },
   {
     "id": "mejillon-en-escabeche",
@@ -1834,7 +3494,17 @@
     "fat": 14.0,
     "fiber": 0.0,
     "water": 75.3,
-    "servingG": 68
+    "servingG": 68,
+    "micros": {
+      "iron": 3.7,
+      "calcium": 45.3,
+      "magnesium": 20.4,
+      "zinc": 1.6,
+      "sodium": 296.0,
+      "potassium": 282.0,
+      "vitC": 0.0,
+      "vitD": 0.0
+    }
   },
   {
     "id": "melocoton",
@@ -1845,7 +3515,17 @@
     "fat": 0.0,
     "fiber": 1.4,
     "water": 89.0,
-    "servingG": 176
+    "servingG": 176,
+    "micros": {
+      "iron": 0.4,
+      "calcium": 8.0,
+      "magnesium": 9.0,
+      "zinc": 0.06,
+      "sodium": 3.0,
+      "potassium": 260.0,
+      "vitC": 8.0,
+      "vitD": 0.0
+    }
   },
   {
     "id": "melocoton-en-almibar",
@@ -1856,7 +3536,17 @@
     "fat": 0.0,
     "fiber": 1.0,
     "water": 76.6,
-    "servingG": 150
+    "servingG": 150,
+    "micros": {
+      "iron": 0.4,
+      "calcium": 6.0,
+      "magnesium": 6.0,
+      "zinc": 0.03,
+      "sodium": 1.0,
+      "potassium": 150.0,
+      "vitC": 4.0,
+      "vitD": 0.0
+    }
   },
   {
     "id": "melon",
@@ -1867,7 +3557,17 @@
     "fat": 0.0,
     "fiber": 1.0,
     "water": 92.4,
-    "servingG": 179
+    "servingG": 179,
+    "micros": {
+      "iron": 0.4,
+      "calcium": 14.0,
+      "magnesium": 17.0,
+      "zinc": 0.1,
+      "sodium": 14.0,
+      "potassium": 320.0,
+      "vitC": 25.0,
+      "vitD": 0.0
+    }
   },
   {
     "id": "membrillo",
@@ -1878,7 +3578,17 @@
     "fat": 0.0,
     "fiber": 6.4,
     "water": 86.4,
-    "servingG": 121
+    "servingG": 121,
+    "micros": {
+      "iron": 0.4,
+      "calcium": 14.0,
+      "magnesium": 6.0,
+      "zinc": 0.0,
+      "sodium": 3.0,
+      "potassium": 200.0,
+      "vitC": 13.0,
+      "vitD": 0.0
+    }
   },
   {
     "id": "menta-yerbabuena-fresca",
@@ -1889,7 +3599,17 @@
     "fat": 0.7,
     "fiber": 0.0,
     "water": 86.4,
-    "servingG": 5
+    "servingG": 5,
+    "micros": {
+      "iron": 9.5,
+      "calcium": 210.0,
+      "magnesium": 0.0,
+      "zinc": 0.0,
+      "sodium": 15.0,
+      "potassium": 260.0,
+      "vitC": 31.0,
+      "vitD": 0.0
+    }
   },
   {
     "id": "merluza",
@@ -1900,7 +3620,17 @@
     "fat": 2.8,
     "fiber": 0.0,
     "water": 81.3,
-    "servingG": 160
+    "servingG": 160,
+    "micros": {
+      "iron": 0.8,
+      "calcium": 28.0,
+      "magnesium": 23.0,
+      "zinc": 0.3,
+      "sodium": 74.0,
+      "potassium": 363.0,
+      "vitC": 0.0,
+      "vitD": 0.0
+    }
   },
   {
     "id": "mermelada",
@@ -1911,7 +3641,17 @@
     "fat": 0.0,
     "fiber": 0.7,
     "water": 29.1,
-    "servingG": 20
+    "servingG": 20,
+    "micros": {
+      "iron": 0.4,
+      "calcium": 25.0,
+      "magnesium": 4.0,
+      "zinc": 0.0,
+      "sodium": 18.0,
+      "potassium": 44.0,
+      "vitC": 7.0,
+      "vitD": 0.0
+    }
   },
   {
     "id": "mero",
@@ -1922,7 +3662,17 @@
     "fat": 2.3,
     "fiber": 0.0,
     "water": 79.9,
-    "servingG": 120
+    "servingG": 120,
+    "micros": {
+      "iron": 0.4,
+      "calcium": 30.0,
+      "magnesium": 23.0,
+      "zinc": 0.5,
+      "sodium": 80.0,
+      "potassium": 255.0,
+      "vitC": 0.0,
+      "vitD": 0.0
+    }
   },
   {
     "id": "miel",
@@ -1933,7 +3683,17 @@
     "fat": 0.0,
     "fiber": 0.0,
     "water": 21.5,
-    "servingG": 30
+    "servingG": 30,
+    "micros": {
+      "iron": 0.4,
+      "calcium": 5.0,
+      "magnesium": 2.0,
+      "zinc": 0.9,
+      "sodium": 11.0,
+      "potassium": 51.0,
+      "vitC": 0.0,
+      "vitD": 0.0
+    }
   },
   {
     "id": "mollejas-de-cordero",
@@ -1944,7 +3704,17 @@
     "fat": 7.8,
     "fiber": 0.0,
     "water": 76.9,
-    "servingG": 125
+    "servingG": 125,
+    "micros": {
+      "iron": 1.7,
+      "calcium": 8.0,
+      "magnesium": 21.0,
+      "zinc": 1.9,
+      "sodium": 75.0,
+      "potassium": 420.0,
+      "vitC": 18.0,
+      "vitD": 0.0
+    }
   },
   {
     "id": "mora",
@@ -1955,7 +3725,17 @@
     "fat": 0.2,
     "fiber": 6.6,
     "water": 87.2,
-    "servingG": 151
+    "servingG": 151,
+    "micros": {
+      "iron": 0.7,
+      "calcium": 41.0,
+      "magnesium": 23.0,
+      "zinc": 0.2,
+      "sodium": 2.0,
+      "potassium": 160.0,
+      "vitC": 15.0,
+      "vitD": 0.0
+    }
   },
   {
     "id": "morcilla",
@@ -1966,7 +3746,17 @@
     "fat": 39.5,
     "fiber": 0.0,
     "water": 38.0,
-    "servingG": 73
+    "servingG": 73,
+    "micros": {
+      "iron": 14.0,
+      "calcium": 11.0,
+      "magnesium": 20.0,
+      "zinc": 0.0,
+      "sodium": 1060.0,
+      "potassium": 210.0,
+      "vitC": 0.0,
+      "vitD": 0.01
+    }
   },
   {
     "id": "mortadela",
@@ -1977,7 +3767,17 @@
     "fat": 27.0,
     "fiber": 0.0,
     "water": 56.0,
-    "servingG": 60
+    "servingG": 60,
+    "micros": {
+      "iron": 2.2,
+      "calcium": 13.0,
+      "magnesium": 9.0,
+      "zinc": 2.9,
+      "sodium": 668.0,
+      "potassium": 207.0,
+      "vitC": 0.0,
+      "vitD": 0.0
+    }
   },
   {
     "id": "mostaza",
@@ -1988,7 +3788,17 @@
     "fat": 4.4,
     "fiber": 0.0,
     "water": 84.5,
-    "servingG": 10
+    "servingG": 10,
+    "micros": {
+      "iron": 2.0,
+      "calcium": 84.0,
+      "magnesium": 48.0,
+      "zinc": 0.0,
+      "sodium": 1252.0,
+      "potassium": 130.0,
+      "vitC": 52.5,
+      "vitD": 0.0
+    }
   },
   {
     "id": "mozzarella",
@@ -1999,7 +3809,17 @@
     "fat": 16.1,
     "fiber": 0.0,
     "water": 64.4,
-    "servingG": 60
+    "servingG": 60,
+    "micros": {
+      "iron": 0.2,
+      "calcium": 632.0,
+      "magnesium": 24.0,
+      "zinc": 0.0,
+      "sodium": 373.0,
+      "potassium": 67.0,
+      "vitC": 0.0,
+      "vitD": 0.0
+    }
   },
   {
     "id": "nabos",
@@ -2010,7 +3830,17 @@
     "fat": 0.3,
     "fiber": 4.3,
     "water": 91.1,
-    "servingG": 100
+    "servingG": 100,
+    "micros": {
+      "iron": 0.4,
+      "calcium": 59.0,
+      "magnesium": 8.0,
+      "zinc": 0.08,
+      "sodium": 58.0,
+      "potassium": 240.0,
+      "vitC": 31.0,
+      "vitD": 0.0
+    }
   },
   {
     "id": "naranja",
@@ -2021,7 +3851,17 @@
     "fat": 0.0,
     "fiber": 2.0,
     "water": 88.6,
-    "servingG": 164
+    "servingG": 164,
+    "micros": {
+      "iron": 0.3,
+      "calcium": 36.0,
+      "magnesium": 12.0,
+      "zinc": 0.18,
+      "sodium": 3.0,
+      "potassium": 200.0,
+      "vitC": 50.0,
+      "vitD": 0.0
+    }
   },
   {
     "id": "nata",
@@ -2032,7 +3872,17 @@
     "fat": 48.2,
     "fiber": 0.0,
     "water": 48.3,
-    "servingG": 30
+    "servingG": 30,
+    "micros": {
+      "iron": 0.2,
+      "calcium": 50.0,
+      "magnesium": 4.0,
+      "zinc": 0.2,
+      "sodium": 27.0,
+      "potassium": 79.0,
+      "vitC": 1.0,
+      "vitD": 0.28
+    }
   },
   {
     "id": "natillas",
@@ -2043,7 +3893,17 @@
     "fat": 4.2,
     "fiber": 0.0,
     "water": 75.2,
-    "servingG": 135
+    "servingG": 135,
+    "micros": {
+      "iron": 0.1,
+      "calcium": 140.0,
+      "magnesium": 14.0,
+      "zinc": 0.4,
+      "sodium": 81.0,
+      "potassium": 160.0,
+      "vitC": 1.0,
+      "vitD": 0.03
+    }
   },
   {
     "id": "navaja-titulo-no-identificado-en-el-pdf",
@@ -2054,7 +3914,17 @@
     "fat": 1.0,
     "fiber": 0.0,
     "water": 79.0,
-    "servingG": 101
+    "servingG": 101,
+    "micros": {
+      "iron": 1.62,
+      "calcium": 39.0,
+      "magnesium": 19.0,
+      "zinc": 0.51,
+      "sodium": 601.0,
+      "potassium": 46.0,
+      "vitC": 0.0,
+      "vitD": 0.0
+    }
   },
   {
     "id": "nueces-sin-cascara",
@@ -2065,7 +3935,17 @@
     "fat": 59.0,
     "fiber": 5.2,
     "water": 18.5,
-    "servingG": 25
+    "servingG": 25,
+    "micros": {
+      "iron": 2.3,
+      "calcium": 77.0,
+      "magnesium": 140.0,
+      "zinc": 2.1,
+      "sodium": 3.0,
+      "potassium": 690.0,
+      "vitC": 0.0,
+      "vitD": 0.0
+    }
   },
   {
     "id": "nuez-moscada",
@@ -2076,7 +3956,17 @@
     "fat": 36.3,
     "fiber": 0.0,
     "water": 57.9,
-    "servingG": 5
+    "servingG": 5,
+    "micros": {
+      "iron": 3.0,
+      "calcium": 184.0,
+      "magnesium": 183.0,
+      "zinc": 2.2,
+      "sodium": 16.2,
+      "potassium": 350.0,
+      "vitC": 3.0,
+      "vitD": 0.0
+    }
   },
   {
     "id": "necora-y-similares",
@@ -2087,7 +3977,17 @@
     "fat": 5.1,
     "fiber": 0.0,
     "water": 75.4,
-    "servingG": 150
+    "servingG": 150,
+    "micros": {
+      "iron": 1.3,
+      "calcium": 30.0,
+      "magnesium": 48.0,
+      "zinc": 3.8,
+      "sodium": 370.0,
+      "potassium": 270.0,
+      "vitC": 0.0,
+      "vitD": 0.0
+    }
   },
   {
     "id": "niscalo",
@@ -2098,7 +3998,17 @@
     "fat": 0.8,
     "fiber": 4.7,
     "water": 92.7,
-    "servingG": 92
+    "servingG": 92,
+    "micros": {
+      "iron": 6.5,
+      "calcium": 8.0,
+      "magnesium": 14.0,
+      "zinc": 0.5,
+      "sodium": 3.0,
+      "potassium": 507.0,
+      "vitC": 6.0,
+      "vitD": 0.0
+    }
   },
   {
     "id": "nispero",
@@ -2109,7 +4019,17 @@
     "fat": 0.5,
     "fiber": 10.2,
     "water": 78.3,
-    "servingG": 180
+    "servingG": 180,
+    "micros": {
+      "iron": 0.4,
+      "calcium": 30.0,
+      "magnesium": 11.0,
+      "zinc": 0.18,
+      "sodium": 6.0,
+      "potassium": 250.0,
+      "vitC": 2.0,
+      "vitD": 0.0
+    }
   },
   {
     "id": "oregano-seco",
@@ -2120,7 +4040,17 @@
     "fat": 10.3,
     "fiber": 0.0,
     "water": 29.2,
-    "servingG": 5
+    "servingG": 5,
+    "micros": {
+      "iron": 44.0,
+      "calcium": 1580.0,
+      "magnesium": 270.0,
+      "zinc": 4.4,
+      "sodium": 15.0,
+      "potassium": 1670.0,
+      "vitC": 0.0,
+      "vitD": 0.0
+    }
   },
   {
     "id": "ostra",
@@ -2131,7 +4061,17 @@
     "fat": 1.4,
     "fiber": 0.0,
     "water": 88.4,
-    "servingG": 45
+    "servingG": 45,
+    "micros": {
+      "iron": 6.5,
+      "calcium": 130.0,
+      "magnesium": 44.0,
+      "zinc": 52.0,
+      "sodium": 510.0,
+      "potassium": 260.0,
+      "vitC": 0.0,
+      "vitD": 0.0
+    }
   },
   {
     "id": "palitos-de-cangrejo-congelados",
@@ -2142,7 +4082,17 @@
     "fat": 0.4,
     "fiber": 0.0,
     "water": 83.0,
-    "servingG": 100
+    "servingG": 100,
+    "micros": {
+      "iron": 0.8,
+      "calcium": 13.0,
+      "magnesium": 0.0,
+      "zinc": 0.3,
+      "sodium": 143.0,
+      "potassium": 112.0,
+      "vitC": 0.0,
+      "vitD": 0.0
+    }
   },
   {
     "id": "palometa",
@@ -2153,7 +4103,17 @@
     "fat": 5.0,
     "fiber": 0.0,
     "water": 75.0,
-    "servingG": 120
+    "servingG": 120,
+    "micros": {
+      "iron": 0.7,
+      "calcium": 25.0,
+      "magnesium": 28.0,
+      "zinc": 0.5,
+      "sodium": 110.0,
+      "potassium": 430.0,
+      "vitC": 0.0,
+      "vitD": 16.0
+    }
   },
   {
     "id": "pan-blanco-de-molde",
@@ -2164,7 +4124,17 @@
     "fat": 4.5,
     "fiber": 3.2,
     "water": 32.3,
-    "servingG": 40
+    "servingG": 40,
+    "micros": {
+      "iron": 2.3,
+      "calcium": 130.0,
+      "magnesium": 31.0,
+      "zinc": 0.7,
+      "sodium": 550.0,
+      "potassium": 110.0,
+      "vitC": 0.0,
+      "vitD": 0.0
+    }
   },
   {
     "id": "pan-blanco-de-trigo",
@@ -2175,7 +4145,17 @@
     "fat": 1.0,
     "fiber": 2.2,
     "water": 31.0,
-    "servingG": 50
+    "servingG": 50,
+    "micros": {
+      "iron": 1.7,
+      "calcium": 19.0,
+      "magnesium": 26.0,
+      "zinc": 2.0,
+      "sodium": 540.0,
+      "potassium": 100.0,
+      "vitC": 0.0,
+      "vitD": 0.0
+    }
   },
   {
     "id": "pan-integral-de-trigo",
@@ -2186,7 +4166,17 @@
     "fat": 1.4,
     "fiber": 8.5,
     "water": 33.1,
-    "servingG": 50
+    "servingG": 50,
+    "micros": {
+      "iron": 2.5,
+      "calcium": 21.0,
+      "magnesium": 91.0,
+      "zinc": 3.5,
+      "sodium": 540.0,
+      "potassium": 220.0,
+      "vitC": 0.0,
+      "vitD": 0.0
+    }
   },
   {
     "id": "pasas",
@@ -2197,7 +4187,17 @@
     "fat": 0.3,
     "fiber": 6.8,
     "water": 25.5,
-    "servingG": 30
+    "servingG": 30,
+    "micros": {
+      "iron": 1.5,
+      "calcium": 71.0,
+      "magnesium": 42.0,
+      "zinc": 0.1,
+      "sodium": 52.0,
+      "potassium": 860.0,
+      "vitC": 0.0,
+      "vitD": 0.0
+    }
   },
   {
     "id": "pasta",
@@ -2208,7 +4208,17 @@
     "fat": 1.8,
     "fiber": 4.0,
     "water": 6.4,
-    "servingG": 70
+    "servingG": 70,
+    "micros": {
+      "iron": 1.6,
+      "calcium": 25.0,
+      "magnesium": 53.0,
+      "zinc": 1.5,
+      "sodium": 11.0,
+      "potassium": 230.0,
+      "vitC": 0.0,
+      "vitD": 0.0
+    }
   },
   {
     "id": "patata",
@@ -2219,7 +4229,17 @@
     "fat": 0.2,
     "fiber": 2.0,
     "water": 77.3,
-    "servingG": 153
+    "servingG": 153,
+    "micros": {
+      "iron": 0.6,
+      "calcium": 9.0,
+      "magnesium": 25.0,
+      "zinc": 0.3,
+      "sodium": 7.0,
+      "potassium": 570.0,
+      "vitC": 18.0,
+      "vitD": 0.0
+    }
   },
   {
     "id": "patatas-fritas-de-bolsa",
@@ -2230,7 +4250,17 @@
     "fat": 19.5,
     "fiber": 1.0,
     "water": 5.9,
-    "servingG": 30
+    "servingG": 30,
+    "micros": {
+      "iron": 1.9,
+      "calcium": 25.0,
+      "magnesium": 86.0,
+      "zinc": 0.6,
+      "sodium": 800.0,
+      "potassium": 410.0,
+      "vitC": 6.0,
+      "vitD": 0.0
+    }
   },
   {
     "id": "pato",
@@ -2241,7 +4271,17 @@
     "fat": 14.0,
     "fiber": 0.0,
     "water": 64.0,
-    "servingG": 151
+    "servingG": 151,
+    "micros": {
+      "iron": 2.0,
+      "calcium": 10.0,
+      "magnesium": 15.0,
+      "zinc": 2.7,
+      "sodium": 80.0,
+      "potassium": 280.0,
+      "vitC": 3.0,
+      "vitD": 0.0
+    }
   },
   {
     "id": "pavo-deshuesado-sin-piel",
@@ -2252,7 +4292,17 @@
     "fat": 2.2,
     "fiber": 0.0,
     "water": 75.9,
-    "servingG": 150
+    "servingG": 150,
+    "micros": {
+      "iron": 0.8,
+      "calcium": 8.0,
+      "magnesium": 23.0,
+      "zinc": 1.7,
+      "sodium": 54.0,
+      "potassium": 300.0,
+      "vitC": 0.0,
+      "vitD": 0.0
+    }
   },
   {
     "id": "pepinillos-en-vinagre",
@@ -2263,7 +4313,17 @@
     "fat": 0.0,
     "fiber": 1.2,
     "water": 92.6,
-    "servingG": 56
+    "servingG": 56,
+    "micros": {
+      "iron": 1.6,
+      "calcium": 30.0,
+      "magnesium": 11.0,
+      "zinc": 0.3,
+      "sodium": 960.0,
+      "potassium": 110.0,
+      "vitC": 1.0,
+      "vitD": 0.0
+    }
   },
   {
     "id": "pepino",
@@ -2274,7 +4334,17 @@
     "fat": 0.2,
     "fiber": 0.5,
     "water": 96.7,
-    "servingG": 100
+    "servingG": 100,
+    "micros": {
+      "iron": 0.3,
+      "calcium": 17.0,
+      "magnesium": 9.0,
+      "zinc": 0.16,
+      "sodium": 3.0,
+      "potassium": 140.0,
+      "vitC": 10.0,
+      "vitD": 0.0
+    }
   },
   {
     "id": "pera",
@@ -2285,7 +4355,17 @@
     "fat": 0.0,
     "fiber": 2.3,
     "water": 86.7,
-    "servingG": 167
+    "servingG": 167,
+    "micros": {
+      "iron": 0.2,
+      "calcium": 12.0,
+      "magnesium": 7.0,
+      "zinc": 0.14,
+      "sodium": 2.0,
+      "potassium": 130.0,
+      "vitC": 3.0,
+      "vitD": 0.0
+    }
   },
   {
     "id": "percebes",
@@ -2296,7 +4376,17 @@
     "fat": 0.5,
     "fiber": 0.0,
     "water": 85.9,
-    "servingG": 31
+    "servingG": 31,
+    "micros": {
+      "iron": 0.3,
+      "calcium": 126.0,
+      "magnesium": 94.0,
+      "zinc": 0.5,
+      "sodium": 18.0,
+      "potassium": 330.0,
+      "vitC": 0.0,
+      "vitD": 0.0
+    }
   },
   {
     "id": "perdiz",
@@ -2307,7 +4397,17 @@
     "fat": 1.6,
     "fiber": 0.0,
     "water": 75.4,
-    "servingG": 140
+    "servingG": 140,
+    "micros": {
+      "iron": 7.7,
+      "calcium": 46.0,
+      "magnesium": 36.0,
+      "zinc": 0.0,
+      "sodium": 40.0,
+      "potassium": 175.0,
+      "vitC": 0.0,
+      "vitD": 0.0
+    }
   },
   {
     "id": "perejil-fresco",
@@ -2318,7 +4418,17 @@
     "fat": 1.3,
     "fiber": 5.0,
     "water": 88.0,
-    "servingG": 5
+    "servingG": 5,
+    "micros": {
+      "iron": 7.7,
+      "calcium": 200.0,
+      "magnesium": 23.0,
+      "zinc": 0.7,
+      "sodium": 33.0,
+      "potassium": 760.0,
+      "vitC": 190.0,
+      "vitD": 0.0
+    }
   },
   {
     "id": "pescadilla",
@@ -2329,7 +4439,17 @@
     "fat": 0.6,
     "fiber": 0.0,
     "water": 83.4,
-    "servingG": 151
+    "servingG": 151,
+    "micros": {
+      "iron": 0.8,
+      "calcium": 48.0,
+      "magnesium": 31.0,
+      "zinc": 0.7,
+      "sodium": 86.0,
+      "potassium": 200.0,
+      "vitC": 0.0,
+      "vitD": 0.0
+    }
   },
   {
     "id": "pez-espada",
@@ -2340,7 +4460,17 @@
     "fat": 4.3,
     "fiber": 0.0,
     "water": 78.7,
-    "servingG": 141
+    "servingG": 141,
+    "micros": {
+      "iron": 0.9,
+      "calcium": 19.0,
+      "magnesium": 57.0,
+      "zinc": 0.4,
+      "sodium": 102.0,
+      "potassium": 342.0,
+      "vitC": 0.0,
+      "vitD": 7.2
+    }
   },
   {
     "id": "pimenton",
@@ -2351,7 +4481,17 @@
     "fat": 13.0,
     "fiber": 0.0,
     "water": 37.3,
-    "servingG": 5
+    "servingG": 5,
+    "micros": {
+      "iron": 23.6,
+      "calcium": 180.0,
+      "magnesium": 190.0,
+      "zinc": 4.1,
+      "sodium": 34.0,
+      "potassium": 2340.0,
+      "vitC": 0.0,
+      "vitD": 0.0
+    }
   },
   {
     "id": "pimienta-negra",
@@ -2362,7 +4502,17 @@
     "fat": 3.3,
     "fiber": 0.0,
     "water": 10.5,
-    "servingG": 100
+    "servingG": 100,
+    "micros": {
+      "iron": 28.9,
+      "calcium": 437.0,
+      "magnesium": 194.0,
+      "zinc": 1.42,
+      "sodium": 44.0,
+      "potassium": 1259.0,
+      "vitC": 21.0,
+      "vitD": 0.0
+    }
   },
   {
     "id": "pimiento-morron",
@@ -2373,7 +4523,17 @@
     "fat": 0.4,
     "fiber": 2.1,
     "water": 89.4,
-    "servingG": 100
+    "servingG": 100,
+    "micros": {
+      "iron": 0.3,
+      "calcium": 9.0,
+      "magnesium": 14.0,
+      "zinc": 0.2,
+      "sodium": 70.0,
+      "potassium": 180.0,
+      "vitC": 81.0,
+      "vitD": 0.0
+    }
   },
   {
     "id": "pimiento-verde",
@@ -2384,7 +4544,17 @@
     "fat": 0.2,
     "fiber": 1.2,
     "water": 94.0,
-    "servingG": 83
+    "servingG": 83,
+    "micros": {
+      "iron": 0.5,
+      "calcium": 12.0,
+      "magnesium": 11.0,
+      "zinc": 0.2,
+      "sodium": 2.0,
+      "potassium": 210.0,
+      "vitC": 131.0,
+      "vitD": 0.0
+    }
   },
   {
     "id": "pipas-de-girasol-sin-cascara",
@@ -2395,7 +4565,17 @@
     "fat": 43.0,
     "fiber": 2.7,
     "water": 7.3,
-    "servingG": 35
+    "servingG": 35,
+    "micros": {
+      "iron": 6.4,
+      "calcium": 110.0,
+      "magnesium": 390.0,
+      "zinc": 5.1,
+      "sodium": 3.0,
+      "potassium": 710.0,
+      "vitC": 0.0,
+      "vitD": 0.0
+    }
   },
   {
     "id": "pistacho-con-cascara",
@@ -2406,7 +4586,17 @@
     "fat": 51.6,
     "fiber": 6.5,
     "water": 8.6,
-    "servingG": 27
+    "servingG": 27,
+    "micros": {
+      "iron": 7.2,
+      "calcium": 180.0,
+      "magnesium": 122.0,
+      "zinc": 2.8,
+      "sodium": 16.0,
+      "potassium": 811.0,
+      "vitC": 0.0,
+      "vitD": 0.0
+    }
   },
   {
     "id": "pina",
@@ -2417,7 +4607,17 @@
     "fat": 0.0,
     "fiber": 1.2,
     "water": 86.8,
-    "servingG": 92
+    "servingG": 92,
+    "micros": {
+      "iron": 0.5,
+      "calcium": 12.0,
+      "magnesium": 14.0,
+      "zinc": 0.15,
+      "sodium": 2.0,
+      "potassium": 250.0,
+      "vitC": 20.0,
+      "vitD": 0.0
+    }
   },
   {
     "id": "pinones-sin-cascara",
@@ -2428,7 +4628,17 @@
     "fat": 68.6,
     "fiber": 1.9,
     "water": 11.5,
-    "servingG": 25
+    "servingG": 25,
+    "micros": {
+      "iron": 5.6,
+      "calcium": 11.0,
+      "magnesium": 270.0,
+      "zinc": 6.5,
+      "sodium": 1.0,
+      "potassium": 780.0,
+      "vitC": 0.0,
+      "vitD": 0.0
+    }
   },
   {
     "id": "platano",
@@ -2439,7 +4649,17 @@
     "fat": 0.3,
     "fiber": 3.4,
     "water": 75.1,
-    "servingG": 105
+    "servingG": 105,
+    "micros": {
+      "iron": 0.6,
+      "calcium": 9.0,
+      "magnesium": 38.0,
+      "zinc": 0.23,
+      "sodium": 1.0,
+      "potassium": 350.0,
+      "vitC": 10.0,
+      "vitD": 0.0
+    }
   },
   {
     "id": "pollo",
@@ -2450,7 +4670,17 @@
     "fat": 9.7,
     "fiber": 0.0,
     "water": 70.3,
-    "servingG": 140
+    "servingG": 140,
+    "micros": {
+      "iron": 1.1,
+      "calcium": 13.0,
+      "magnesium": 22.0,
+      "zinc": 1.0,
+      "sodium": 64.0,
+      "potassium": 248.0,
+      "vitC": 0.0,
+      "vitD": 0.0
+    }
   },
   {
     "id": "pomelo",
@@ -2461,7 +4691,17 @@
     "fat": 0.1,
     "fiber": 1.6,
     "water": 90.7,
-    "servingG": 226
+    "servingG": 226,
+    "micros": {
+      "iron": 0.1,
+      "calcium": 23.0,
+      "magnesium": 9.0,
+      "zinc": 0.0,
+      "sodium": 3.0,
+      "potassium": 200.0,
+      "vitC": 36.0,
+      "vitD": 0.0
+    }
   },
   {
     "id": "puerro",
@@ -2472,7 +4712,17 @@
     "fat": 0.4,
     "fiber": 3.0,
     "water": 87.1,
-    "servingG": 150
+    "servingG": 150,
+    "micros": {
+      "iron": 1.0,
+      "calcium": 60.0,
+      "magnesium": 18.0,
+      "zinc": 0.23,
+      "sodium": 26.0,
+      "potassium": 260.0,
+      "vitC": 20.0,
+      "vitD": 0.0
+    }
   },
   {
     "id": "pulpo",
@@ -2483,7 +4733,17 @@
     "fat": 1.0,
     "fiber": 0.0,
     "water": 88.4,
-    "servingG": 118
+    "servingG": 118,
+    "micros": {
+      "iron": 1.7,
+      "calcium": 144.0,
+      "magnesium": 28.0,
+      "zinc": 1.7,
+      "sodium": 363.0,
+      "potassium": 230.0,
+      "vitC": 0.0,
+      "vitD": 0.0
+    }
   },
   {
     "id": "queso-de-burgos",
@@ -2494,7 +4754,17 @@
     "fat": 11.0,
     "fiber": 0.0,
     "water": 70.0,
-    "servingG": 60
+    "servingG": 60,
+    "micros": {
+      "iron": 0.62,
+      "calcium": 186.0,
+      "magnesium": 24.4,
+      "zinc": 2.0,
+      "sodium": 1200.0,
+      "potassium": 200.0,
+      "vitC": 0.0,
+      "vitD": 0.0
+    }
   },
   {
     "id": "queso-de-cabrales",
@@ -2505,7 +4775,17 @@
     "fat": 33.0,
     "fiber": 0.0,
     "water": 44.0,
-    "servingG": 38
+    "servingG": 38,
+    "micros": {
+      "iron": 0.7,
+      "calcium": 700.0,
+      "magnesium": 20.0,
+      "zinc": 0.0,
+      "sodium": 1067.0,
+      "potassium": 95.0,
+      "vitC": 0.0,
+      "vitD": 0.23
+    }
   },
   {
     "id": "queso-en-porciones",
@@ -2516,7 +4796,17 @@
     "fat": 25.5,
     "fiber": 0.0,
     "water": 54.0,
-    "servingG": 40
+    "servingG": 40,
+    "micros": {
+      "iron": 0.0,
+      "calcium": 276.0,
+      "magnesium": 30.0,
+      "zinc": 0.5,
+      "sodium": 935.0,
+      "potassium": 150.0,
+      "vitC": 0.0,
+      "vitD": 0.28
+    }
   },
   {
     "id": "queso-manchego-curado",
@@ -2527,7 +4817,17 @@
     "fat": 32.0,
     "fiber": 0.0,
     "water": 35.0,
-    "servingG": 38
+    "servingG": 38,
+    "micros": {
+      "iron": 0.6,
+      "calcium": 1200.0,
+      "magnesium": 50.0,
+      "zinc": 4.0,
+      "sodium": 670.0,
+      "potassium": 100.0,
+      "vitC": 0.0,
+      "vitD": 0.27
+    }
   },
   {
     "id": "quisquilla-camaron",
@@ -2538,7 +4838,17 @@
     "fat": 0.6,
     "fiber": 0.0,
     "water": 80.3,
-    "servingG": 70
+    "servingG": 70,
+    "micros": {
+      "iron": 1.6,
+      "calcium": 79.0,
+      "magnesium": 34.0,
+      "zinc": 1.5,
+      "sodium": 190.0,
+      "potassium": 330.0,
+      "vitC": 0.0,
+      "vitD": 0.0
+    }
   },
   {
     "id": "rabo-de-toro",
@@ -2549,7 +4859,17 @@
     "fat": 14.0,
     "fiber": 0.0,
     "water": 67.4,
-    "servingG": 180
+    "servingG": 180,
+    "micros": {
+      "iron": 1.9,
+      "calcium": 8.1,
+      "magnesium": 18.0,
+      "zinc": 3.6,
+      "sodium": 61.0,
+      "potassium": 264.0,
+      "vitC": 0.0,
+      "vitD": 0.0
+    }
   },
   {
     "id": "rape-tabla-1-de-2-pag-499",
@@ -2560,7 +4880,17 @@
     "fat": 1.9,
     "fiber": 0.0,
     "water": 84.6,
-    "servingG": 110
+    "servingG": 110,
+    "micros": {
+      "iron": 0.18,
+      "calcium": 21.0,
+      "magnesium": 18.0,
+      "zinc": 0.32,
+      "sodium": 296.0,
+      "potassium": 160.0,
+      "vitC": 0.0,
+      "vitD": 2.8
+    }
   },
   {
     "id": "rape-tabla-2-de-2-pag-501",
@@ -2571,7 +4901,17 @@
     "fat": 0.3,
     "fiber": 0.0,
     "water": 81.0,
-    "servingG": 108
+    "servingG": 108,
+    "micros": {
+      "iron": 1.0,
+      "calcium": 30.0,
+      "magnesium": 23.0,
+      "zinc": 0.5,
+      "sodium": 109.0,
+      "potassium": 235.0,
+      "vitC": 0.0,
+      "vitD": 0.0
+    }
   },
   {
     "id": "raya",
@@ -2582,7 +4922,17 @@
     "fat": 0.9,
     "fiber": 0.0,
     "water": 82.0,
-    "servingG": 110
+    "servingG": 110,
+    "micros": {
+      "iron": 1.0,
+      "calcium": 26.0,
+      "magnesium": 24.0,
+      "zinc": 0.5,
+      "sodium": 161.0,
+      "potassium": 274.0,
+      "vitC": 0.0,
+      "vitD": 0.0
+    }
   },
   {
     "id": "refrescos",
@@ -2593,7 +4943,17 @@
     "fat": 0.0,
     "fiber": 0.0,
     "water": 89.5,
-    "servingG": 226
+    "servingG": 226,
+    "micros": {
+      "iron": 0.0,
+      "calcium": 4.0,
+      "magnesium": 1.0,
+      "zinc": 0.0,
+      "sodium": 8.0,
+      "potassium": 1.0,
+      "vitC": 0.0,
+      "vitD": 0.0
+    }
   },
   {
     "id": "remolacha",
@@ -2604,7 +4964,17 @@
     "fat": 0.0,
     "fiber": 3.1,
     "water": 89.2,
-    "servingG": 200
+    "servingG": 200,
+    "micros": {
+      "iron": 0.8,
+      "calcium": 23.0,
+      "magnesium": 15.0,
+      "zinc": 0.4,
+      "sodium": 84.0,
+      "potassium": 300.0,
+      "vitC": 10.0,
+      "vitD": 0.0
+    }
   },
   {
     "id": "reo",
@@ -2615,7 +4985,17 @@
     "fat": 12.0,
     "fiber": 0.0,
     "water": 69.6,
-    "servingG": 134
+    "servingG": 134,
+    "micros": {
+      "iron": 0.7,
+      "calcium": 27.0,
+      "magnesium": 26.0,
+      "zinc": 0.8,
+      "sodium": 98.0,
+      "potassium": 310.0,
+      "vitC": 0.0,
+      "vitD": 8.0
+    }
   },
   {
     "id": "repollo",
@@ -2626,7 +5006,17 @@
     "fat": 0.3,
     "fiber": 3.3,
     "water": 89.7,
-    "servingG": 150
+    "servingG": 150,
+    "micros": {
+      "iron": 0.8,
+      "calcium": 40.0,
+      "magnesium": 13.0,
+      "zinc": 0.3,
+      "sodium": 12.0,
+      "potassium": 310.0,
+      "vitC": 65.0,
+      "vitD": 0.0
+    }
   },
   {
     "id": "requeson",
@@ -2637,7 +5027,17 @@
     "fat": 4.0,
     "fiber": 0.0,
     "water": 80.6,
-    "servingG": 100
+    "servingG": 100,
+    "micros": {
+      "iron": 0.1,
+      "calcium": 60.0,
+      "magnesium": 7.5,
+      "zinc": 0.5,
+      "sodium": 415.0,
+      "potassium": 72.0,
+      "vitC": 0.0,
+      "vitD": 0.02
+    }
   },
   {
     "id": "rinones",
@@ -2648,7 +5048,17 @@
     "fat": 5.1,
     "fiber": 0.0,
     "water": 78.9,
-    "servingG": 125
+    "servingG": 125,
+    "micros": {
+      "iron": 5.7,
+      "calcium": 10.0,
+      "magnesium": 15.0,
+      "zinc": 1.9,
+      "sodium": 220.0,
+      "potassium": 270.0,
+      "vitC": 11.0,
+      "vitD": 0.0
+    }
   },
   {
     "id": "rodaballo",
@@ -2659,7 +5069,17 @@
     "fat": 3.6,
     "fiber": 0.0,
     "water": 80.3,
-    "servingG": 110
+    "servingG": 110,
+    "micros": {
+      "iron": 1.0,
+      "calcium": 22.0,
+      "magnesium": 20.0,
+      "zinc": 0.5,
+      "sodium": 114.0,
+      "potassium": 290.0,
+      "vitC": 0.0,
+      "vitD": 0.0
+    }
   },
   {
     "id": "romero-seco",
@@ -2670,7 +5090,17 @@
     "fat": 15.2,
     "fiber": 24.1,
     "water": 9.3,
-    "servingG": 5
+    "servingG": 5,
+    "micros": {
+      "iron": 17.5,
+      "calcium": 750.0,
+      "magnesium": 150.0,
+      "zinc": 3.23,
+      "sodium": 50.0,
+      "potassium": 550.0,
+      "vitC": 50.0,
+      "vitD": 0.0
+    }
   },
   {
     "id": "rabanos",
@@ -2681,7 +5111,17 @@
     "fat": 0.1,
     "fiber": 1.0,
     "water": 95.3,
-    "servingG": 82
+    "servingG": 82,
+    "micros": {
+      "iron": 1.3,
+      "calcium": 34.0,
+      "magnesium": 11.0,
+      "zinc": 0.13,
+      "sodium": 59.0,
+      "potassium": 240.0,
+      "vitC": 20.0,
+      "vitD": 0.0
+    }
   },
   {
     "id": "sal-fina-de-mesa",
@@ -2692,7 +5132,17 @@
     "fat": 0.0,
     "fiber": 0.0,
     "water": 0.0,
-    "servingG": 100
+    "servingG": 100,
+    "micros": {
+      "iron": 0.2,
+      "calcium": 29.0,
+      "magnesium": 290.0,
+      "zinc": 0.0,
+      "sodium": 38850.0,
+      "potassium": 0.0,
+      "vitC": 0.0,
+      "vitD": 0.0
+    }
   },
   {
     "id": "salami",
@@ -2703,7 +5153,17 @@
     "fat": 42.0,
     "fiber": 0.0,
     "water": 37.7,
-    "servingG": 50
+    "servingG": 50,
+    "micros": {
+      "iron": 2.2,
+      "calcium": 17.0,
+      "magnesium": 12.0,
+      "zinc": 0.0,
+      "sodium": 1800.0,
+      "potassium": 240.0,
+      "vitC": 0.0,
+      "vitD": 0.07
+    }
   },
   {
     "id": "salchicas-tipo-frankfurt-27-de-grasa",
@@ -2714,7 +5174,17 @@
     "fat": 27.0,
     "fiber": 0.0,
     "water": 58.0,
-    "servingG": 120
+    "servingG": 120,
+    "micros": {
+      "iron": 1.8,
+      "calcium": 13.0,
+      "magnesium": 9.0,
+      "zinc": 1.4,
+      "sodium": 778.0,
+      "potassium": 180.0,
+      "vitC": 0.0,
+      "vitD": 0.0
+    }
   },
   {
     "id": "salchichas-frescas",
@@ -2725,7 +5195,17 @@
     "fat": 27.0,
     "fiber": 0.0,
     "water": 60.1,
-    "servingG": 120
+    "servingG": 120,
+    "micros": {
+      "iron": 2.2,
+      "calcium": 13.0,
+      "magnesium": 13.0,
+      "zinc": 1.2,
+      "sodium": 1060.0,
+      "potassium": 207.0,
+      "vitC": 0.0,
+      "vitD": 0.0
+    }
   },
   {
     "id": "salchichon",
@@ -2736,7 +5216,17 @@
     "fat": 38.1,
     "fiber": 0.0,
     "water": 34.1,
-    "servingG": 48
+    "servingG": 48,
+    "micros": {
+      "iron": 2.4,
+      "calcium": 15.0,
+      "magnesium": 10.0,
+      "zinc": 1.7,
+      "sodium": 1060.0,
+      "potassium": 207.0,
+      "vitC": 0.0,
+      "vitD": 0.0
+    }
   },
   {
     "id": "salmonete",
@@ -2747,7 +5237,17 @@
     "fat": 3.7,
     "fiber": 0.0,
     "water": 82.2,
-    "servingG": 148
+    "servingG": 148,
+    "micros": {
+      "iron": 0.7,
+      "calcium": 30.0,
+      "magnesium": 25.0,
+      "zinc": 0.5,
+      "sodium": 91.0,
+      "potassium": 340.0,
+      "vitC": 0.0,
+      "vitD": 0.8
+    }
   },
   {
     "id": "salmon",
@@ -2758,7 +5258,17 @@
     "fat": 12.0,
     "fiber": 0.0,
     "water": 69.6,
-    "servingG": 134
+    "servingG": 134,
+    "micros": {
+      "iron": 0.7,
+      "calcium": 27.0,
+      "magnesium": 26.0,
+      "zinc": 0.8,
+      "sodium": 98.0,
+      "potassium": 310.0,
+      "vitC": 0.0,
+      "vitD": 8.0
+    }
   },
   {
     "id": "salmon-ahumado",
@@ -2769,7 +5279,17 @@
     "fat": 4.5,
     "fiber": 0.0,
     "water": 70.1,
-    "servingG": 100
+    "servingG": 100,
+    "micros": {
+      "iron": 0.6,
+      "calcium": 19.0,
+      "magnesium": 32.0,
+      "zinc": 0.4,
+      "sodium": 1880.0,
+      "potassium": 420.0,
+      "vitC": 0.0,
+      "vitD": 19.0
+    }
   },
   {
     "id": "sandia",
@@ -2780,7 +5300,17 @@
     "fat": 0.0,
     "fiber": 0.5,
     "water": 94.6,
-    "servingG": 157
+    "servingG": 157,
+    "micros": {
+      "iron": 0.3,
+      "calcium": 7.0,
+      "magnesium": 11.0,
+      "zinc": 0.1,
+      "sodium": 4.0,
+      "potassium": 120.0,
+      "vitC": 5.0,
+      "vitD": 0.0
+    }
   },
   {
     "id": "sangre-de-cerdo",
@@ -2791,7 +5321,17 @@
     "fat": 1.0,
     "fiber": 0.0,
     "water": 81.0,
-    "servingG": 125
+    "servingG": 125,
+    "micros": {
+      "iron": 52.0,
+      "calcium": 8.0,
+      "magnesium": 10.0,
+      "zinc": 0.0,
+      "sodium": 207.0,
+      "potassium": 174.0,
+      "vitC": 2.0,
+      "vitD": 0.0
+    }
   },
   {
     "id": "sardinas",
@@ -2802,7 +5342,17 @@
     "fat": 7.5,
     "fiber": 0.0,
     "water": 74.4,
-    "servingG": 136
+    "servingG": 136,
+    "micros": {
+      "iron": 1.1,
+      "calcium": 43.0,
+      "magnesium": 29.0,
+      "zinc": 0.5,
+      "sodium": 100.0,
+      "potassium": 24.0,
+      "vitC": 0.0,
+      "vitD": 8.0
+    }
   },
   {
     "id": "sardinas-en-aceite",
@@ -2813,7 +5363,17 @@
     "fat": 15.0,
     "fiber": 0.0,
     "water": 62.8,
-    "servingG": 82
+    "servingG": 82,
+    "micros": {
+      "iron": 3.2,
+      "calcium": 400.0,
+      "magnesium": 52.0,
+      "zinc": 3.0,
+      "sodium": 650.0,
+      "potassium": 430.0,
+      "vitC": 0.0,
+      "vitD": 7.0
+    }
   },
   {
     "id": "sargo",
@@ -2824,7 +5384,17 @@
     "fat": 4.4,
     "fiber": 0.0,
     "water": 80.6,
-    "servingG": 108
+    "servingG": 108,
+    "micros": {
+      "iron": 1.0,
+      "calcium": 30.0,
+      "magnesium": 30.0,
+      "zinc": 0.5,
+      "sodium": 77.0,
+      "potassium": 350.0,
+      "vitC": 0.0,
+      "vitD": 0.0
+    }
   },
   {
     "id": "sepia",
@@ -2835,7 +5405,17 @@
     "fat": 0.7,
     "fiber": 0.0,
     "water": 83.2,
-    "servingG": 118
+    "servingG": 118,
+    "micros": {
+      "iron": 3.4,
+      "calcium": 59.0,
+      "magnesium": 30.0,
+      "zinc": 1.2,
+      "sodium": 370.0,
+      "potassium": 310.0,
+      "vitC": 0.0,
+      "vitD": 0.0
+    }
   },
   {
     "id": "sesos-de-cordero",
@@ -2846,7 +5426,17 @@
     "fat": 8.0,
     "fiber": 0.0,
     "water": 81.7,
-    "servingG": 100
+    "servingG": 100,
+    "micros": {
+      "iron": 2.8,
+      "calcium": 12.0,
+      "magnesium": 13.0,
+      "zinc": 1.2,
+      "sodium": 210.0,
+      "potassium": 190.0,
+      "vitC": 19.0,
+      "vitD": 0.0
+    }
   },
   {
     "id": "setas",
@@ -2857,7 +5447,17 @@
     "fat": 0.3,
     "fiber": 2.5,
     "water": 91.4,
-    "servingG": 152
+    "servingG": 152,
+    "micros": {
+      "iron": 1.0,
+      "calcium": 9.0,
+      "magnesium": 14.0,
+      "zinc": 0.1,
+      "sodium": 5.0,
+      "potassium": 470.0,
+      "vitC": 4.0,
+      "vitD": 0.0
+    }
   },
   {
     "id": "sidra",
@@ -2868,7 +5468,17 @@
     "fat": 0.0,
     "fiber": 0.0,
     "water": 96.0,
-    "servingG": 160
+    "servingG": 160,
+    "micros": {
+      "iron": 0.3,
+      "calcium": 6.0,
+      "magnesium": 3.0,
+      "zinc": 0.0,
+      "sodium": 7.0,
+      "potassium": 72.0,
+      "vitC": 0.0,
+      "vitD": 0.0
+    }
   },
   {
     "id": "sobrasada",
@@ -2879,7 +5489,17 @@
     "fat": 67.5,
     "fiber": 0.0,
     "water": 22.0,
-    "servingG": 48
+    "servingG": 48,
+    "micros": {
+      "iron": 1.9,
+      "calcium": 15.0,
+      "magnesium": 25.0,
+      "zinc": 1.5,
+      "sodium": 914.0,
+      "potassium": 259.0,
+      "vitC": 0.0,
+      "vitD": 0.0
+    }
   },
   {
     "id": "soja-seca",
@@ -2890,7 +5510,17 @@
     "fat": 18.6,
     "fiber": 15.7,
     "water": 14.0,
-    "servingG": 70
+    "servingG": 70,
+    "micros": {
+      "iron": 9.7,
+      "calcium": 240.0,
+      "magnesium": 250.0,
+      "zinc": 4.3,
+      "sodium": 5.0,
+      "potassium": 1730.0,
+      "vitC": 0.0,
+      "vitD": 0.0
+    }
   },
   {
     "id": "sesamo-semilla-de-ajonjoli",
@@ -2901,7 +5531,17 @@
     "fat": 58.0,
     "fiber": 7.9,
     "water": 15.0,
-    "servingG": 25
+    "servingG": 25,
+    "micros": {
+      "iron": 10.4,
+      "calcium": 670.0,
+      "magnesium": 370.0,
+      "zinc": 5.3,
+      "sodium": 20.0,
+      "potassium": 570.0,
+      "vitC": 0.0,
+      "vitD": 0.0
+    }
   },
   {
     "id": "tocino",
@@ -2912,7 +5552,17 @@
     "fat": 71.0,
     "fiber": 0.0,
     "water": 20.6,
-    "servingG": 50
+    "servingG": 50,
+    "micros": {
+      "iron": 0.7,
+      "calcium": 6.0,
+      "magnesium": 5.0,
+      "zinc": 0.4,
+      "sodium": 560.0,
+      "potassium": 75.0,
+      "vitC": 0.0,
+      "vitD": 0.0
+    }
   },
   {
     "id": "tomate",
@@ -2923,7 +5573,17 @@
     "fat": 0.1,
     "fiber": 1.4,
     "water": 94.0,
-    "servingG": 141
+    "servingG": 141,
+    "micros": {
+      "iron": 0.6,
+      "calcium": 11.0,
+      "magnesium": 10.0,
+      "zinc": 0.22,
+      "sodium": 3.0,
+      "potassium": 290.0,
+      "vitC": 26.0,
+      "vitD": 0.0
+    }
   },
   {
     "id": "tomate-frito",
@@ -2934,7 +5594,17 @@
     "fat": 5.9,
     "fiber": 3.0,
     "water": 86.8,
-    "servingG": 40
+    "servingG": 40,
+    "micros": {
+      "iron": 0.5,
+      "calcium": 15.0,
+      "magnesium": 13.0,
+      "zinc": 0.2,
+      "sodium": 10.0,
+      "potassium": 300.0,
+      "vitC": 10.0,
+      "vitD": 0.0
+    }
   },
   {
     "id": "tomillo-seco",
@@ -2945,7 +5615,17 @@
     "fat": 7.4,
     "fiber": 18.6,
     "water": 7.8,
-    "servingG": 5
+    "servingG": 5,
+    "micros": {
+      "iron": 123.6,
+      "calcium": 1890.0,
+      "magnesium": 220.0,
+      "zinc": 6.18,
+      "sodium": 55.0,
+      "potassium": 814.0,
+      "vitC": 0.0,
+      "vitD": 0.0
+    }
   },
   {
     "id": "trucha",
@@ -2956,7 +5636,17 @@
     "fat": 3.0,
     "fiber": 0.0,
     "water": 81.3,
-    "servingG": 104
+    "servingG": 104,
+    "micros": {
+      "iron": 1.0,
+      "calcium": 26.0,
+      "magnesium": 28.0,
+      "zinc": 0.8,
+      "sodium": 58.0,
+      "potassium": 250.0,
+      "vitC": 0.0,
+      "vitD": 0.0
+    }
   },
   {
     "id": "turron",
@@ -2967,7 +5657,17 @@
     "fat": 23.9,
     "fiber": 7.1,
     "water": 1.6,
-    "servingG": 35
+    "servingG": 35,
+    "micros": {
+      "iron": 2.1,
+      "calcium": 127.0,
+      "magnesium": 129.0,
+      "zinc": 0.8,
+      "sodium": 13.0,
+      "potassium": 209.0,
+      "vitC": 0.0,
+      "vitD": 0.0
+    }
   },
   {
     "id": "te-infusion-sin-azucar",
@@ -2978,7 +5678,17 @@
     "fat": 0.0,
     "fiber": 0.0,
     "water": 99.9,
-    "servingG": 225
+    "servingG": 225,
+    "micros": {
+      "iron": 0.0,
+      "calcium": 0.0,
+      "magnesium": 1.0,
+      "zinc": 0.0,
+      "sodium": 0.0,
+      "potassium": 17.0,
+      "vitC": 0.0,
+      "vitD": 0.0
+    }
   },
   {
     "id": "uvas-blancas",
@@ -2989,7 +5699,17 @@
     "fat": 0.0,
     "fiber": 0.9,
     "water": 82.4,
-    "servingG": 143
+    "servingG": 143,
+    "micros": {
+      "iron": 0.4,
+      "calcium": 17.0,
+      "magnesium": 10.0,
+      "zinc": 0.1,
+      "sodium": 2.0,
+      "potassium": 250.0,
+      "vitC": 4.0,
+      "vitD": 0.0
+    }
   },
   {
     "id": "vieira",
@@ -3000,7 +5720,17 @@
     "fat": 0.9,
     "fiber": 0.0,
     "water": 80.1,
-    "servingG": 44
+    "servingG": 44,
+    "micros": {
+      "iron": 2.4,
+      "calcium": 120.0,
+      "magnesium": 38.0,
+      "zinc": 1.3,
+      "sodium": 270.0,
+      "potassium": 480.0,
+      "vitC": 0.0,
+      "vitD": 0.0
+    }
   },
   {
     "id": "vinagre",
@@ -3011,7 +5741,17 @@
     "fat": 0.0,
     "fiber": 0.0,
     "water": 99.0,
-    "servingG": 5
+    "servingG": 5,
+    "micros": {
+      "iron": 0.5,
+      "calcium": 15.0,
+      "magnesium": 22.0,
+      "zinc": 0.1,
+      "sodium": 20.0,
+      "potassium": 89.0,
+      "vitC": 0.0,
+      "vitD": 0.0
+    }
   },
   {
     "id": "vino-de-mesa-tinto-blanco-rosado",
@@ -3022,7 +5762,17 @@
     "fat": 0.0,
     "fiber": 0.0,
     "water": 98.8,
-    "servingG": 90
+    "servingG": 90,
+    "micros": {
+      "iron": 0.7,
+      "calcium": 8.7,
+      "magnesium": 8.0,
+      "zinc": 0.1,
+      "sodium": 7.0,
+      "potassium": 110.0,
+      "vitC": 0.0,
+      "vitD": 0.0
+    }
   },
   {
     "id": "whisky",
@@ -3033,7 +5783,17 @@
     "fat": 0.0,
     "fiber": 0.0,
     "water": 99.6,
-    "servingG": 50
+    "servingG": 50,
+    "micros": {
+      "iron": 0.0,
+      "calcium": 0.0,
+      "magnesium": 0.0,
+      "zinc": 0.0,
+      "sodium": 0.0,
+      "potassium": 0.0,
+      "vitC": 0.0,
+      "vitD": 0.0
+    }
   },
   {
     "id": "yogur-entero-natural",
@@ -3044,7 +5804,17 @@
     "fat": 2.7,
     "fiber": 0.0,
     "water": 89.2,
-    "servingG": 125
+    "servingG": 125,
+    "micros": {
+      "iron": 0.09,
+      "calcium": 142.0,
+      "magnesium": 14.3,
+      "zinc": 0.59,
+      "sodium": 80.0,
+      "potassium": 280.0,
+      "vitC": 0.7,
+      "vitD": 0.06
+    }
   },
   {
     "id": "zanahoria",
@@ -3055,7 +5825,17 @@
     "fat": 0.2,
     "fiber": 2.9,
     "water": 88.7,
-    "servingG": 68
+    "servingG": 68,
+    "micros": {
+      "iron": 0.7,
+      "calcium": 41.0,
+      "magnesium": 13.0,
+      "zinc": 0.3,
+      "sodium": 77.0,
+      "potassium": 255.0,
+      "vitC": 6.0,
+      "vitD": 0.0
+    }
   },
   {
     "id": "zumo-de-citricos",
@@ -3066,6 +5846,16 @@
     "fat": 0.0,
     "fiber": 0.0,
     "water": 89.6,
-    "servingG": 226
+    "servingG": 226,
+    "micros": {
+      "iron": 0.2,
+      "calcium": 7.0,
+      "magnesium": 7.0,
+      "zinc": 0.0,
+      "sodium": 7.0,
+      "potassium": 1.0,
+      "vitC": 30.0,
+      "vitD": 0.0
+    }
   }
 ]

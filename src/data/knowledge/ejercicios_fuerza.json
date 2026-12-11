@@ -1,0 +1,940 @@
+[
+  {
+    "id": "foot_doming",
+    "name_es": "Elevación del arco plantar",
+    "name_en": "Foot Doming",
+    "group": "foot_ankle",
+    "muscles": [
+      "Musculatura intrínseca del pie",
+      "Abductor del dedo gordo",
+      "Abductor del quinto dedo",
+      "Flexor corto del dedo gordo",
+      "Flexor corto del quinto dedo",
+      "Lumbricales",
+      "Cuadrado plantar",
+      "Transverso del abdomen",
+      "Extensores espinales"
+    ],
+    "equipment": [
+      "Silla (nivel inicial)",
+      "Escalón de ejercicio (progresión)",
+      "Mancuernas o mochila con peso (progresión)"
+    ],
+    "prevents_injuries": [
+      "plantar_heel_pain"
+    ],
+    "steps": [
+      "Siéntate erguido con rodillas a 90°, pies a la anchura de los hombros, tobillos bajo las rodillas y pie en neutro subastragalino con peso repartido entre talón y antepié.",
+      "Acerca la base del dedo gordo hacia el talón para elevar el arco medial en forma de cúpula sin encoger los dedos ni despegar el borde externo del pie; mantén 5 segundos.",
+      "Relaja el pie para volver a la posición inicial y repite."
+    ],
+    "dosage": {
+      "sets": "3-4",
+      "reps": "10-12",
+      "rest_sec": "120-180",
+      "notes": "Mantener 5 segundos cada contracción. Realizar 2 sesiones/semana durante al menos 6 semanas."
+    },
+    "common_mistakes": [
+      "Encoger o flexionar los dedos en lugar de mantenerlos relajados.",
+      "Despegar el borde externo del pie o perder el reparto uniforme del peso.",
+      "Iniciar con el arco colapsado fuera de neutro subastragalino."
+    ],
+    "variations": [
+      {
+        "name_es": "Foot Doming dinámico (progresión postural)",
+        "name_en": "Dynamic Foot Doming",
+        "level": "progresion",
+        "description": "Progresar secuencialmente: de pie bilateral, de pie a una pierna, manteniendo sentadilla, manteniendo sentadilla unipodal, manteniendo Fase 1 al dar un paso adelante, subiendo/bajando un escalón y saltando (hopping). Se pueden añadir mancuernas."
+      }
+    ],
+    "progression_notes": "Aumentar la carga sobre el arco pasando de sentado a bipedestación, apoyo unipodal, sentadilla y movimientos dinámicos/saltos, añadiendo mancuernas progresivamente.",
+    "images": [
+      "assets/ilustraciones/fuerza/foot_doming_p100.jpg",
+      "assets/ilustraciones/fuerza/foot_doming_p101.jpg",
+      "assets/ilustraciones/fuerza/foot_doming_p102.jpg",
+      "assets/ilustraciones/fuerza/foot_doming_p103.jpg"
+    ]
+  },
+  {
+    "id": "resisted_toe",
+    "name_es": "Flexión de dedos con banda elástica",
+    "name_en": "Resisted Toe",
+    "group": "foot_ankle",
+    "muscles": [
+      "Flexor corto del dedo gordo",
+      "Abductor del dedo gordo",
+      "Aductor del dedo gordo",
+      "Flexor largo del dedo gordo",
+      "Musculatura intrínseca del pie",
+      "Transverso del abdomen",
+      "Extensores espinales"
+    ],
+    "equipment": [
+      "Banda de resistencia elástica",
+      "Silla (nivel inicial)",
+      "Separador de dedos (opcional para hallux valgus)"
+    ],
+    "prevents_injuries": [
+      "plantar_heel_pain"
+    ],
+    "steps": [
+      "Siéntate con pies a la anchura de los hombros y rodillas a 90°. Rodea el dedo gordo con la banda y apoya los antebrazos sobre los muslos para mantener tensión y elevar el dedo gordo.",
+      "Empuja hacia abajo contra la banda bajando lentamente el dedo gordo hasta el suelo; mantén 3 segundos.",
+      "Vuelve lentamente a la posición inicial controlando la tensión de la banda y repite."
+    ],
+    "dosage": {
+      "sets": "3-4",
+      "reps": "10-12",
+      "rest_sec": "120-180",
+      "notes": "Mantener 3 segundos presionando abajo en cada repetición."
+    },
+    "common_mistakes": [
+      "Despegar la base del antepié o el talón del suelo.",
+      "Colapsar el arco perdiendo el neutro subastragalino.",
+      "No usar separador de dedos cuando existe desviación del primer dedo (juanete)."
+    ],
+    "variations": [
+      {
+        "name_es": "Dedos individuales (dedos 2 a 5)",
+        "name_en": "Individual toes",
+        "level": "variacion",
+        "description": "Repetir rodeando los dedos 2 a 5. El 2.º dedo activa flexor corto de los dedos, lumbricales y cuadrado plantar; el 5.º dedo activa el abductor del quinto dedo para fortalecer el arco lateral."
+      },
+      {
+        "name_es": "De pie / Unipodal",
+        "name_en": "Standing / Single-leg",
+        "level": "progresion",
+        "description": "Tras aumentar la resistencia de la banda, ejecutar el ejercicio de pie sobre ambos pies y luego sobre una sola pierna."
+      }
+    ],
+    "progression_notes": "Primero aumentar la resistencia de la banda elástica; después progresar a bipedestación y posteriormente a apoyo sobre una sola pierna.",
+    "images": [
+      "assets/ilustraciones/fuerza/resisted_toe_p104.jpg",
+      "assets/ilustraciones/fuerza/resisted_toe_p105.jpg",
+      "assets/ilustraciones/fuerza/resisted_toe_p106.jpg",
+      "assets/ilustraciones/fuerza/resisted_toe_p107.jpg"
+    ]
+  },
+  {
+    "id": "heel_drop",
+    "name_es": "Descenso de talón en escalón",
+    "name_en": "Heel Drop",
+    "group": "foot_ankle",
+    "muscles": [
+      "Gastrocnemio",
+      "Sóleo",
+      "Flexor largo del dedo gordo",
+      "Peroneo largo",
+      "Abductor del quinto dedo",
+      "Tibial anterior"
+    ],
+    "equipment": [
+      "Escalón de ejercicio bajo (~15 cm / 6 in) o peldaño de escalera",
+      "Barandilla o respaldo de silla",
+      "Mancuernas o mochila con peso (progresión)",
+      "Barra y cojín (variante sentado) / Toalla enrollada (variante fascia plantar)"
+    ],
+    "prevents_injuries": [
+      "achilles_tendinopathy",
+      "plantar_heel_pain"
+    ],
+    "steps": [
+      "Colócate de pie sobre el borde del escalón apoyando solo los antepiés, con rodillas rectas, torso erguido y manos en una barandilla. Eleva los talones al máximo.",
+      "Desciende lentamente los talones (3 segundos) todo lo que puedas con control, manteniendo el arco medial activo.",
+      "Sube lentamente los talones (3 segundos) hasta la posición máxima, mantén 2 segundos arriba y repite."
+    ],
+    "dosage": {
+      "sets": "3",
+      "reps": "10-12",
+      "rest_sec": "120-180",
+      "notes": "Tempo: 3 s bajada, 3 s subida, 2 s arriba. Con carga: 3-4 series de 6-8 repeticiones. Precaución: en dolor insercional de Aquiles o bursitis, hacer en suelo plano hasta posición neutra."
+    },
+    "common_mistakes": [
+      "Dejar caer el tobillo hacia dentro colapsando el arco medial.",
+      "No sujetarse a un apoyo y perder estabilidad en el descenso excéntrico.",
+      "Llevar el tobillo a dorsiflexión profunda si se padece dolor insercional de Aquiles o bursitis."
+    ],
+    "variations": [
+      {
+        "name_es": "Descenso de talón sentado",
+        "name_en": "Seated Heel Drop",
+        "level": "variacion",
+        "description": "Sentado con antepiés en el escalón, rodillas a 90° y una barra sobre un cojín en los muslos para aislar el sóleo. 3x10-12 (progresar a 3-4x6-8 con más peso)."
+      },
+      {
+        "name_es": "Activación de la fascia plantar",
+        "name_en": "Plantar fascia activation",
+        "level": "variacion",
+        "description": "Colocar una toalla enrollada bajo los dedos para maximizar la dorsiflexión de los dedos arriba (mecanismo de molinete) y prevenir o rehabilitar dolor plantar del talón."
+      }
+    ],
+    "progression_notes": "1) 3x10-12 bilateral; 2) añadir peso y reducir a 3-4x6-8; 3) ejecutar a una pierna; 4) aumentar la velocidad del movimiento.",
+    "images": [
+      "assets/ilustraciones/fuerza/heel_drop_p108.jpg",
+      "assets/ilustraciones/fuerza/heel_drop_p109.jpg",
+      "assets/ilustraciones/fuerza/heel_drop_p110.jpg",
+      "assets/ilustraciones/fuerza/heel_drop_p111.jpg"
+    ]
+  },
+  {
+    "id": "ankle_turn_out",
+    "name_es": "Eversión de tobillo con banda",
+    "name_en": "Ankle Turn Out",
+    "group": "foot_ankle",
+    "muscles": [
+      "Peroneo largo",
+      "Peroneo corto",
+      "Iliopsoas",
+      "Aductor mayor",
+      "Transverso del abdomen",
+      "Extensores espinales"
+    ],
+    "equipment": [
+      "Banda de resistencia elástica anclada a la altura del tobillo",
+      "Silla",
+      "Escalón y mancuerna (para variación avanzada)"
+    ],
+    "prevents_injuries": [],
+    "steps": [
+      "Ancla la banda para que tire desde el lado medial. Siéntate con la rodilla foco ligeramente extendida, talón en el suelo, banda alrededor del antepié y tobillo en ligera flexión plantar; gira el tobillo a eversión completa.",
+      "Gira lentamente el tobillo (3 segundos) resistiendo la banda hacia inversión completa con un movimiento suave en forma de pala.",
+      "Tarda 2 segundos en devolver el pie a eversión completa sin mover la rodilla y repite."
+    ],
+    "dosage": {
+      "sets": "3",
+      "reps": "15-20",
+      "rest_sec": "120-180",
+      "notes": "Resistencia ligera inicialmente (tempo 3 s inversión / 2 s eversión). Con mayor resistencia: 3-4 series de 6-8 repeticiones. Previene esguinces laterales de tobillo e inestabilidad crónica."
+    },
+    "common_mistakes": [
+      "Rotar la rodilla o la cadera en lugar de aislar el movimiento en el tobillo.",
+      "Dorsiflexionar el tobillo activando el tibial anterior en lugar de mantener ligera flexión plantar."
+    ],
+    "variations": [
+      {
+        "name_es": "Eversión excéntrica en escalón",
+        "name_en": "Eccentric Eversion on Step",
+        "level": "avanzado",
+        "description": "De pie en un escalón con la mitad medial del pie fuera. Rueda en 3 s al borde lateral (mantén 2 s) y evierte en 3 s bajando el lado medial, luego vuelve a subir. 3x10-12 por pierna (progresar con mancuerna en mano contraria a 3-4x6-8)."
+      }
+    ],
+    "progression_notes": "Aumentar la resistencia de la banda y reducir a 3-4x6-8; después progresar a Eversión excéntrica en escalón.",
+    "images": []
+  },
+  {
+    "id": "ankle_turn_in",
+    "name_es": "Inversión de tobillo con banda",
+    "name_en": "Ankle Turn In",
+    "group": "foot_ankle",
+    "muscles": [
+      "Tibial posterior",
+      "Iliopsoas",
+      "Aductor mayor",
+      "Transverso del abdomen",
+      "Extensores espinales"
+    ],
+    "equipment": [
+      "Banda de resistencia elástica anclada a la altura del tobillo",
+      "Silla"
+    ],
+    "prevents_injuries": [
+      "plantar_heel_pain"
+    ],
+    "steps": [
+      "Ancla la banda para que tire desde el lado lateral. Siéntate con la rodilla foco ligeramente extendida, talón en el suelo, banda en el antepié y ligera flexión plantar; gira el tobillo a inversión completa.",
+      "Gira lentamente el tobillo (3 segundos) resistiendo la banda hacia eversión completa con un movimiento suave en forma de pala.",
+      "Tarda 2 segundos en volver a inversión completa sin mover la rodilla y repite."
+    ],
+    "dosage": {
+      "sets": "3",
+      "reps": "15-20",
+      "rest_sec": "120-180",
+      "notes": "Resistencia ligera inicialmente (tempo 3 s eversión / 2 s inversión). Con mayor resistencia: 3-4 series de 6-8 repeticiones. Ayuda a prevenir disfunción del tendón tibial posterior y esguinces."
+    },
+    "common_mistakes": [
+      "Mover la rodilla o la cadera durante el giro.",
+      "Activar el tibial anterior dorsiflexionando el pie en lugar de mantener ligera flexión plantar."
+    ],
+    "variations": [
+      {
+        "name_es": "Eversión excéntrica en escalón (progresión en carga)",
+        "name_en": "Eccentric Eversion on Step",
+        "level": "progresion",
+        "description": "Progresión en bipedestación sobre el borde de un escalón (p. 116-117) para controlar la pronación y carga del tobillo."
+      }
+    ],
+    "progression_notes": "Aumentar la resistencia de la banda y reducir a 3-4x6-8; después pasar a la progresión de pie en escalón (p. 117).",
+    "images": [
+      "assets/ilustraciones/fuerza/ankle_turn_in_p114.jpg",
+      "assets/ilustraciones/fuerza/ankle_turn_in_p115.jpg",
+      "assets/ilustraciones/fuerza/ankle_turn_in_p116.jpg",
+      "assets/ilustraciones/fuerza/ankle_turn_in_p117.jpg"
+    ]
+  },
+  {
+    "id": "hip_hike",
+    "name_es": "Elevación de cadera",
+    "name_en": "Hip Hike",
+    "group": "hip_knee",
+    "muscles": [
+      "Glúteo medio",
+      "Glúteo mayor",
+      "Tensor de la fascia lata",
+      "Aductor mayor",
+      "Extensores espinales"
+    ],
+    "equipment": [
+      "Peso corporal (nivel inicial)",
+      "Mancuerna o mochila con peso (progresión)"
+    ],
+    "prevents_injuries": [
+      "iliotibial_band_pain",
+      "patellofemoral_pain"
+    ],
+    "steps": [
+      "De pie erguido con manos en las caderas, flexiona una rodilla a 90° detrás de ti manteniendo las rodillas alineadas, caderas niveladas y rodilla de apoyo recta.",
+      "Eleva lentamente (3 segundos) la cadera libre para que la pelvis quede más baja en el lado de apoyo; mantén 2 segundos.",
+      "Desciende lentamente (3 segundos) la cadera elevada todo lo posible para que quede más alta en el lado de apoyo y repite."
+    ],
+    "dosage": {
+      "sets": "3",
+      "reps": "10-12",
+      "rest_sec": "120-180",
+      "notes": "Por lado. Con carga (mancuerna en el lado contrario a la pierna de apoyo): 3-4 series de 6-8 repeticiones."
+    },
+    "common_mistakes": [
+      "Usar los abdominales del lado libre para subir/bajar la cadera en lugar de los glúteos de la pierna de apoyo.",
+      "Flexionar la rodilla de apoyo o inclinar el torso."
+    ],
+    "variations": [
+      {
+        "name_es": "Hip Hike con mancuerna",
+        "name_en": "Weighted Hip Hike",
+        "level": "progresion",
+        "description": "Sostener una mancuerna en la mano contraria a la pierna de apoyo y realizar 3-4 series de 6-8 repeticiones."
+      }
+    ],
+    "progression_notes": "Una vez dominado el control pélvico en 3x10-12, añadir mancuerna en el lado opuesto y reducir a 3-4x6-8.",
+    "images": [
+      "assets/ilustraciones/fuerza/hip_hike_p118.jpg",
+      "assets/ilustraciones/fuerza/hip_hike_p119.jpg"
+    ]
+  },
+  {
+    "id": "step_down",
+    "name_es": "Bajada de escalón",
+    "name_en": "Step Down",
+    "group": "hip_knee",
+    "muscles": [
+      "Recto femoral",
+      "Vasto lateral",
+      "Glúteo mayor",
+      "Glúteo medio",
+      "Bíceps femoral cabeza larga",
+      "Tensor de la fascia lata",
+      "Gastrocnemio",
+      "Sóleo"
+    ],
+    "equipment": [
+      "Escalón de ejercicio de 10-15 cm (4-6 in)",
+      "Mancuernas o mochila con peso (progresión)"
+    ],
+    "prevents_injuries": [
+      "patellofemoral_pain",
+      "iliotibial_band_pain"
+    ],
+    "steps": [
+      "De pie sobre el escalón con el pie de apoyo completo sobre la superficie, manos en las caderas y caderas niveladas; adelanta la pierna libre sin apoyar.",
+      "Flexiona lentamente (3 segundos) la rodilla de apoyo hasta unos 45° para rozar el suelo con el talón libre sin transferir peso, manteniendo la rodilla alineada en el plano sagital.",
+      "Extiende lentamente (3 segundos) la pierna de apoyo hasta bloquearla arriba, mantén 2 segundos y repite."
+    ],
+    "dosage": {
+      "sets": "3",
+      "reps": "10-12",
+      "rest_sec": "120-180",
+      "notes": "Por lado (tempo 3 s bajada / 3 s subida / 2 s arriba). Con peso: 3-4x6-8. Consultar fisioterapeuta si aparece dolor anterior de rodilla."
+    },
+    "common_mistakes": [
+      "Permitir que la rodilla de apoyo se desvíe hacia dentro (valgo).",
+      "Transferir peso al talón que toca el suelo.",
+      "Dejar caer la pelvis hacia un lado."
+    ],
+    "variations": [
+      {
+        "name_es": "Sentadilla a una pierna",
+        "name_en": "Single Leg Squat",
+        "level": "variacion",
+        "description": "Sin escalón, con la pierna libre flexionada a 90° atrás, bajar en 3 s hasta ~45° de rodilla y subir en 2 s. 3x10-12 (con peso 3-4x6-8)."
+      }
+    ],
+    "progression_notes": "1) 3x10-12 peso corporal; 2) añadir peso y hacer 3-4x6-8; 3) avanzar a Single Leg Hop y luego a Box Jump.",
+    "images": []
+  },
+  {
+    "id": "step_up",
+    "name_es": "Subida a escalón",
+    "name_en": "Step Up",
+    "group": "hip_knee",
+    "muscles": [
+      "Glúteo mayor",
+      "Glúteo medio",
+      "Recto femoral",
+      "Vasto lateral",
+      "Bíceps femoral cabeza larga y corta",
+      "Iliopsoas",
+      "Gastrocnemio",
+      "Sóleo"
+    ],
+    "equipment": [
+      "Escalón de ejercicio de al menos 30 cm (12 in)",
+      "Mancuernas o mochila con peso (progresión)"
+    ],
+    "prevents_injuries": [
+      "patellofemoral_pain",
+      "iliotibial_band_pain"
+    ],
+    "steps": [
+      "De pie frente al escalón, apoya completamente el pie foco arriba y flexiona los codos a 90° en posición de carrera con el brazo contrario a la pierna foco elevado.",
+      "Empuja por el talón extendiendo cadera y rodilla de la pierna foco mientras impulsas la rodilla contraria arriba y coordinas el braceo opuesto; mantén 2 segundos arriba.",
+      "Desciende la pierna libre al suelo coordinando los brazos para volver al inicio y repite."
+    ],
+    "dosage": {
+      "sets": "3",
+      "reps": "10-12",
+      "rest_sec": "120-180",
+      "notes": "Por lado (mantener 2 s arriba). Con peso: 3-4x6-8. Consultar fisioterapeuta si aparece dolor anterior de rodilla."
+    },
+    "common_mistakes": [
+      "Impulsarse con la pierna trasera desde el suelo en lugar de empujar con la pierna del escalón.",
+      "Descoordinar el braceo o perder la nivelación de la pelvis."
+    ],
+    "variations": [
+      {
+        "name_es": "Step Up con carga",
+        "name_en": "Weighted Step Up",
+        "level": "progresion",
+        "description": "Añadir peso (mancuernas o mochila) y reducir a 3-4 series de 6-8 repeticiones por lado."
+      }
+    ],
+    "progression_notes": "Una vez dominado 3x10-12 con peso corporal y braceo fluido, añadir carga y bajar a 3-4x6-8.",
+    "images": [
+      "assets/ilustraciones/fuerza/step_up_p122.jpg",
+      "assets/ilustraciones/fuerza/step_up_p123.jpg",
+      "assets/ilustraciones/fuerza/step_up_p124.jpg",
+      "assets/ilustraciones/fuerza/step_up_p125.jpg"
+    ]
+  },
+  {
+    "id": "standing_hip_rotation",
+    "name_es": "Rotación de cadera de pie",
+    "name_en": "Standing Hip Rotation",
+    "group": "hip_knee",
+    "muscles": [
+      "Glúteo medio",
+      "Rotadores externos profundos de cadera (piriforme, obturadores, gemelos, cuadrado femoral)",
+      "Cuádriceps",
+      "Isquiotibiales",
+      "Transverso del abdomen"
+    ],
+    "equipment": [
+      "Ninguno (nivel principal)",
+      "Banda de resistencia elástica (variación asistida)"
+    ],
+    "prevents_injuries": [
+      "iliotibial_band_pain",
+      "patellofemoral_pain"
+    ],
+    "steps": [
+      "De pie erguido con manos en las caderas, eleva una rodilla al frente hasta que el muslo quede paralelo al suelo (90°), manteniendo caderas niveladas.",
+      "Usando los glúteos de la cadera de apoyo, gira lentamente pelvis y torso en bloque hacia el lado de la pierna elevada sin dejar que la pierna de apoyo gire hacia dentro.",
+      "Vuelve al centro manteniendo el torso y la pelvis alineados y repite."
+    ],
+    "dosage": {
+      "sets": "3",
+      "reps": "15-20",
+      "rest_sec": "120-180",
+      "notes": "Por lado."
+    },
+    "common_mistakes": [
+      "Girar la rodilla o el pie de apoyo hacia dentro en lugar de mantenerlos mirando al frente.",
+      "Rotar el pecho separado de la pelvis en lugar de moverlos como una unidad."
+    ],
+    "variations": [
+      {
+        "name_es": "Rotación de cadera asistida con banda",
+        "name_en": "Supported Hip Rotation",
+        "level": "regresion",
+        "description": "Si cuesta activar los glúteos, rodear la rodilla de apoyo con una banda elástica fijada lateralmente a altura de rodilla para tener resistencia contra la que empujar."
+      }
+    ],
+    "progression_notes": "Tras completar 3x15-20 por lado con control, avanzar a Single Leg Ball Squat con rotación pélvica (pp. 136-139).",
+    "images": [
+      "assets/ilustraciones/fuerza/standing_hip_rotation_p126.jpg",
+      "assets/ilustraciones/fuerza/standing_hip_rotation_p127.jpg",
+      "assets/ilustraciones/fuerza/standing_hip_rotation_p128.jpg",
+      "assets/ilustraciones/fuerza/standing_hip_rotation_p129.jpg"
+    ]
+  },
+  {
+    "id": "hip_extension",
+    "name_es": "Extensión de cadera con banda",
+    "name_en": "Hip Extension",
+    "group": "hip_knee",
+    "muscles": [
+      "Glúteo mayor",
+      "Glúteo medio",
+      "Bíceps femoral cabeza larga",
+      "Semitendinoso",
+      "Semimembranoso",
+      "Transverso del abdomen"
+    ],
+    "equipment": [
+      "Banda de resistencia elástica anclada delante a la altura del tobillo"
+    ],
+    "prevents_injuries": [
+      "iliotibial_band_pain"
+    ],
+    "steps": [
+      "Rodea el tobillo foco con la banda, colócate erguido frente al anclaje con pies a la anchura de las caderas, piernas rectas, core activo y manos en las caderas.",
+      "Manteniendo la pelvis neutra, extiende lentamente la cadera llevando el talón hacia atrás solo hasta el límite real de tu cadera sin arquear la zona lumbar.",
+      "Al llegar al final del rango, regresa lentamente a la posición inicial y repite."
+    ],
+    "dosage": {
+      "sets": "3",
+      "reps": "15-20",
+      "rest_sec": "120-180",
+      "notes": "Por lado. También ayuda a prevenir tendinopatía de isquiotibiales."
+    },
+    "common_mistakes": [
+      "Arquear la espalda baja o inclinar la pelvis hacia delante para ganar recorrido.",
+      "Flexionar las rodillas durante el movimiento."
+    ],
+    "variations": [],
+    "progression_notes": "Para progresar, acortar la banda para aumentar la tensión o utilizar una banda de mayor resistencia.",
+    "images": [
+      "assets/ilustraciones/fuerza/hip_extension_p130.jpg",
+      "assets/ilustraciones/fuerza/hip_extension_p131.jpg"
+    ]
+  },
+  {
+    "id": "traditional_deadlift",
+    "name_es": "Peso muerto tradicional",
+    "name_en": "Traditional Deadlift",
+    "group": "hip_knee",
+    "muscles": [
+      "Glúteo mayor",
+      "Glúteo medio",
+      "Vasto lateral",
+      "Bíceps femoral cabeza larga y corta",
+      "Semitendinoso",
+      "Semimembranoso",
+      "Extensores espinales",
+      "Transverso del abdomen"
+    ],
+    "equipment": [
+      "Barra con discos (barbell)",
+      "Mancuernas (para variación a una pierna)",
+      "Magnesio o guantes (opcional para agarre)"
+    ],
+    "prevents_injuries": [
+      "patellofemoral_pain"
+    ],
+    "steps": [
+      "Pies a la anchura de las caderas con la barra sobre el centro de los pies. Flexiona caderas y rodillas hasta que las espinillas toquen la barra, agárrala a la anchura de los hombros y eleva el pecho con columna neutra.",
+      "Inspira, activa espalda y core, empuja el suelo con los talones y sube la barra pegada al cuerpo impulsando las caderas al frente; mantén 2 segundos arriba.",
+      "Flexiona caderas y rodillas para bajar la barra lentamente en 3 segundos hasta el suelo con espalda neutra y repite."
+    ],
+    "dosage": {
+      "sets": "3",
+      "reps": "10-12",
+      "rest_sec": "120-180",
+      "notes": "Con peso ligero inicialmente (2 s arriba / 3 s bajada). Progresión: aumentar peso y bajar a 3x6-8. Realizar bajo supervisión si no hay experiencia previa."
+    },
+    "common_mistakes": [
+      "Redondear la espalda torácica o arquear en exceso la lumbar.",
+      "Tirar de la barra con la espalda en vez de empujar el suelo con las piernas."
+    ],
+    "variations": [
+      {
+        "name_es": "Peso muerto a una pierna",
+        "name_en": "Single Leg Deadlift",
+        "level": "variacion",
+        "description": "De pie con mancuernas, deslizar la pierna libre atrás inclinando el torso al frente hasta sentir estiramiento en isquiotibiales de apoyo y volver contrayendo glúteos e isquiotibiales. 3x10-12 por pierna."
+      },
+      {
+        "name_es": "Peso muerto rumano",
+        "name_en": "Romanian Deadlift",
+        "level": "variacion",
+        "description": "Desde caderas, llevar pelvis atrás bajando la barra pegada al cuerpo hasta la parte inferior de las rodillas (máximo estiramiento isquiotibial) y volver empujando caderas al frente. 3x10-12. Previene tendinopatía de isquiotibiales."
+      }
+    ],
+    "progression_notes": "Aumentar el peso de la barra y reducir de 3x10-12 a 3x6-8 repeticiones.",
+    "images": [
+      "assets/ilustraciones/fuerza/traditional_deadlift_p132.jpg",
+      "assets/ilustraciones/fuerza/traditional_deadlift_p133.jpg",
+      "assets/ilustraciones/fuerza/traditional_deadlift_p134.jpg",
+      "assets/ilustraciones/fuerza/traditional_deadlift_p135.jpg"
+    ]
+  },
+  {
+    "id": "single_leg_ball_squat",
+    "name_es": "Sentadilla unipodal con fitball",
+    "name_en": "Single Leg Ball Squat",
+    "group": "hip_knee",
+    "muscles": [
+      "Recto femoral",
+      "Vasto lateral",
+      "Glúteo mayor",
+      "Glúteo medio",
+      "Bíceps femoral cabeza larga",
+      "Transverso del abdomen",
+      "Oblicuos internos y externos",
+      "Gastrocnemio",
+      "Sóleo"
+    ],
+    "equipment": [
+      "Pelota de ejercicio / fitball (55-65 cm) contra pared",
+      "Mancuernas o mochila con peso (progresión)",
+      "Cuña de talón (opcional variación cuádriceps)"
+    ],
+    "prevents_injuries": [
+      "patellofemoral_pain",
+      "iliotibial_band_pain"
+    ],
+    "steps": [
+      "Coloca el fitball entre tu cadera y la pared. Flexiona la cadera y rodilla de la pierna cercana a la pared a 90° presionando el balón; pierna de apoyo ligeramente abducida y brazos cruzados en el pecho.",
+      "Flexiona lentamente (3 segundos) la rodilla de apoyo hasta 45° bajando recto con torso vertical, caderas niveladas y rodilla alineada al frente.",
+      "Empuja por el talón (2 segundos) extendiendo rodilla y cadera para volver al inicio sin rotar el tronco y repite."
+    ],
+    "dosage": {
+      "sets": "3",
+      "reps": "5-10",
+      "rest_sec": "120-180",
+      "notes": "Por lado (tempo 3 s bajada / 2 s subida). Con peso: 3-4x6-8. Consultar fisioterapeuta si hay dolor anterior de rodilla."
+    },
+    "common_mistakes": [
+      "Dejar que la rodilla de apoyo colapse hacia dentro (valgo).",
+      "Inclinar el torso desde la cintura o desnivelar la pelvis."
+    ],
+    "variations": [
+      {
+        "name_es": "Énfasis en cuádriceps con cuña",
+        "name_en": "Targeting the quads",
+        "level": "variacion",
+        "description": "Colocar una cuña bajo el talón para desplazar el peso al antepié, aumentando la demanda en cuádriceps (útil en tendinopatía rotuliana)."
+      },
+      {
+        "name_es": "Sentadilla unipodal con rotación de pecho o pelvis",
+        "name_en": "Adding chest or pelvic rotation",
+        "level": "progresion",
+        "description": "En el fondo de la sentadilla, rotar suavemente a un lado y al otro antes de subir: solo columna torácica (caderas fijas) o solo pelvis (pecho fijo al frente)."
+      }
+    ],
+    "progression_notes": "Dominada la alineación de rodilla en 3x5-10, añadir peso y hacer 3-4x6-8; progresar añadiendo rotación torácica o pélvica.",
+    "images": [
+      "assets/ilustraciones/fuerza/single_leg_ball_squat_p136.jpg",
+      "assets/ilustraciones/fuerza/single_leg_ball_squat_p137.jpg",
+      "assets/ilustraciones/fuerza/single_leg_ball_squat_p138.jpg",
+      "assets/ilustraciones/fuerza/single_leg_ball_squat_p139.jpg"
+    ]
+  },
+  {
+    "id": "hamstring_ball_roll_in",
+    "name_es": "Curl femoral con fitball",
+    "name_en": "Hamstring Ball Roll-In",
+    "group": "hip_knee",
+    "muscles": [
+      "Bíceps femoral cabeza larga",
+      "Isquiotibiales",
+      "Glúteo mayor",
+      "Glúteo medio",
+      "Oblicuos externos",
+      "Extensores espinales",
+      "Gastrocnemio"
+    ],
+    "equipment": [
+      "Pelota de ejercicio / fitball de 55-65 cm (21½-26 in)",
+      "Esterilla (opcional)"
+    ],
+    "prevents_injuries": [],
+    "steps": [
+      "Túmbate boca arriba con brazos a los lados y talones juntos sobre el fitball. Eleva las caderas formando una línea recta de hombros a tobillos con columna neutra.",
+      "Flexiona rodillas y caderas clavando los talones para acercar el balón hacia ti manteniendo las caderas altas; mantén 2 segundos.",
+      "Rueda lentamente el balón de vuelta hasta extender las piernas manteniendo las caderas elevadas y repite."
+    ],
+    "dosage": {
+      "sets": "3",
+      "reps": "10-12",
+      "rest_sec": "120-180",
+      "notes": "Mantener 2 s al acercar el balón. Ayuda a prevenir y rehabilitar tendinopatía y distensiones de isquiotibiales."
+    },
+    "common_mistakes": [
+      "Dejar caer las caderas al rodar el balón hacia dentro o hacia fuera.",
+      "Elevar las rodillas en lugar de traccionar con los talones."
+    ],
+    "variations": [
+      {
+        "name_es": "Sin apoyo de brazos",
+        "name_en": "Arms crossed over chest",
+        "level": "progresion",
+        "description": "Cruzar los brazos sobre el pecho para aumentar la exigencia sobre el core."
+      },
+      {
+        "name_es": "Curl femoral unipodal",
+        "name_en": "Single-leg Hamstring Ball Roll-In",
+        "level": "avanzado",
+        "description": "Flexionar la rodilla libre hacia el pecho y rodar el balón con una sola pierna."
+      }
+    ],
+    "progression_notes": "1) Brazos en el suelo; 2) brazos cruzados sobre el pecho; 3) ejecución a una sola pierna.",
+    "images": [
+      "assets/ilustraciones/fuerza/hamstring_ball_roll_in_p140.jpg",
+      "assets/ilustraciones/fuerza/hamstring_ball_roll_in_p141.jpg"
+    ]
+  },
+  {
+    "id": "lunge",
+    "name_es": "Zancada con braceo",
+    "name_en": "Lunge",
+    "group": "hip_knee",
+    "muscles": [
+      "Glúteo mayor",
+      "Glúteo medio",
+      "Recto femoral",
+      "Vasto lateral",
+      "Bíceps femoral cabeza larga",
+      "Gastrocnemio",
+      "Sóleo",
+      "Transverso del abdomen"
+    ],
+    "equipment": [
+      "Ninguno (nivel inicial)",
+      "Mancuerna (progresión)"
+    ],
+    "prevents_injuries": [
+      "patellofemoral_pain",
+      "iliotibial_band_pain"
+    ],
+    "steps": [
+      "De pie con pies a la anchura de las caderas, da un paso atrás apoyando los dedos del pie trasero. Reparte el peso por igual y eleva el brazo del mismo lado que la pierna adelantada.",
+      "Baja en vertical hasta que la rodilla trasera quede justo sobre el suelo, alineando hombro, cadera y rodilla trasera, mientras cambias los brazos en braceo de carrera; mantén 2 segundos.",
+      "Empuja por igual con ambos pies para volver al inicio invirtiendo los brazos y repite."
+    ],
+    "dosage": {
+      "sets": "3",
+      "reps": "8-12",
+      "rest_sec": "120-180",
+      "notes": "Por lado (mantener 2 s abajo). Consultar fisioterapeuta si aparece dolor anterior de rodilla."
+    },
+    "common_mistakes": [
+      "Desplazar el cuerpo hacia delante en lugar de bajar en vertical.",
+      "Cargar todo el peso en una pierna o perder la neutralidad lumbar."
+    ],
+    "variations": [
+      {
+        "name_es": "Zancada con mancuerna contralateral",
+        "name_en": "Contralateral Dumbbell Lunge",
+        "level": "progresion",
+        "description": "Sostener una mancuerna en la mano contraria a la pierna adelantada para aumentar la carga sobre los glúteos delanteros."
+      }
+    ],
+    "progression_notes": "Sostener una mancuerna en el lado opuesto a la pierna adelantada.",
+    "images": [
+      "assets/ilustraciones/fuerza/lunge_p142.jpg",
+      "assets/ilustraciones/fuerza/lunge_p143.jpg"
+    ]
+  },
+  {
+    "id": "front_plank_with_rotation",
+    "name_es": "Plancha frontal con rotación",
+    "name_en": "Front Plank with Rotation",
+    "group": "core",
+    "muscles": [
+      "Oblicuos externos",
+      "Oblicuos internos",
+      "Recto abdominal",
+      "Transverso del abdomen",
+      "Suelo pélvico",
+      "Extensores espinales",
+      "Flexores de cadera",
+      "Cuádriceps"
+    ],
+    "equipment": [
+      "Ninguno (esterilla opcional)"
+    ],
+    "prevents_injuries": [],
+    "steps": [
+      "Apóyate sobre los antebrazos (codos bajo los hombros) y dedos de los pies, elevando las caderas hasta formar una línea recta de cabeza a tobillos.",
+      "Despega un pie, flexiona la rodilla a 90° y crúzala por debajo del cuerpo hacia el lado opuesto rotando la pelvis mientras mantienes el core firme; vuelve al inicio.",
+      "Repite con la pierna contraria hacia el lado opuesto alternando ambos lados."
+    ],
+    "dosage": {
+      "sets": "3",
+      "reps": "10-15",
+      "rest_sec": "120-180",
+      "notes": "Respirar de forma continua sin aguantar el aire. Consultar fisioterapeuta si aparece dolor lumbar."
+    },
+    "common_mistakes": [
+      "Contener la respiración (aumenta la presión intraabdominal y bloquea la rotación).",
+      "Dejar caer la cadera o arquear la zona lumbar.",
+      "Rotar desde la columna lumbar en lugar de la región torácica y caderas."
+    ],
+    "variations": [],
+    "progression_notes": "Aumentar progresivamente el número de repeticiones manteniendo la respiración fluida.",
+    "images": [
+      "assets/ilustraciones/fuerza/front_plank_with_rotation_p144.jpg",
+      "assets/ilustraciones/fuerza/front_plank_with_rotation_p145.jpg",
+      "assets/ilustraciones/fuerza/front_plank_with_rotation_p146.jpg",
+      "assets/ilustraciones/fuerza/front_plank_with_rotation_p147.jpg"
+    ]
+  },
+  {
+    "id": "side_plank_with_rotation",
+    "name_es": "Plancha lateral con rotación",
+    "name_en": "Side Plank with Rotation",
+    "group": "core",
+    "muscles": [
+      "Oblicuos externos",
+      "Oblicuos internos",
+      "Recto abdominal",
+      "Extensores espinales",
+      "Glúteo medio",
+      "Aductor mayor",
+      "Glúteo mayor"
+    ],
+    "equipment": [
+      "Ninguno (esterilla opcional)"
+    ],
+    "prevents_injuries": [],
+    "steps": [
+      "Túmbate de lado con pies juntos, antebrazo apoyado (codo bajo el hombro) y brazo libre cruzado en el pecho. Eleva las caderas formando una línea recta.",
+      "Gira las caderas hacia el techo manteniendo el pecho y las rodillas cuadrados mirando al frente.",
+      "Gira las caderas hacia el suelo manteniendo pecho y rodillas mirando al frente, alternando de forma fluida y continua."
+    ],
+    "dosage": {
+      "sets": "3",
+      "reps": "10-15",
+      "rest_sec": "120-180",
+      "notes": "Por lado. Consultar fisioterapeuta si aparece dolor lumbar."
+    },
+    "common_mistakes": [
+      "Rotar el pecho o las rodillas junto con las caderas.",
+      "Dejar caer la pelvis o el tobillo inferior hacia el suelo."
+    ],
+    "variations": [],
+    "progression_notes": "Priorizar la disociación limpia entre pelvis y tórax a lo largo de las 3x10-15 repeticiones.",
+    "images": [
+      "assets/ilustraciones/fuerza/side_plank_with_rotation_p148.jpg",
+      "assets/ilustraciones/fuerza/side_plank_with_rotation_p149.jpg"
+    ]
+  },
+  {
+    "id": "box_jump",
+    "name_es": "Salto al cajón",
+    "name_en": "Box Jump",
+    "group": "core",
+    "muscles": [
+      "Glúteo mayor",
+      "Bíceps femoral cabeza larga",
+      "Recto femoral",
+      "Vasto medial",
+      "Gastrocnemio",
+      "Sóleo",
+      "Peroneo largo",
+      "Recto abdominal",
+      "Oblicuos externos"
+    ],
+    "equipment": [
+      "Cajón pliométrico de 30 cm (12 in) inicial",
+      "Mancuernas o mochila con peso (opcional en variación)"
+    ],
+    "prevents_injuries": [
+      "stress_fracture",
+      "patellofemoral_pain",
+      "iliotibial_band_pain"
+    ],
+    "steps": [
+      "De pie frente al cajón, flexiona rodillas a ~45° sobre los dedos de los pies y lleva los codos atrás.",
+      "Impúlsate con fuerza extendiendo tobillos, rodillas y caderas mientras balanceas los brazos adelante y arriba.",
+      "Aterriza suave y silenciosamente en el centro del cajón con antepié primero y rodillas flexionadas a ~45°.",
+      "Extiéndete erguido sobre el cajón y baja caminando para la siguiente repetición."
+    ],
+    "dosage": {
+      "sets": "3",
+      "reps": "10-12",
+      "rest_sec": "120-180",
+      "notes": "Ejercicio avanzado: dominar Step Down y Single Leg Hop antes. Con cajón más alto: 3-4x6-8. Detener si hay dolor anterior de rodilla."
+    },
+    "common_mistakes": [
+      "Aterrizar rígido o ruidoso sin amortiguar con flexión de ~45°.",
+      "Intentar sin haber dominado Step Down y Single Leg Hop."
+    ],
+    "variations": [
+      {
+        "name_es": "Salto al cajón a una pierna",
+        "name_en": "Single Leg Box Jump",
+        "level": "progresion",
+        "description": "Despegar y aterrizar en el cajón (30 cm) sobre una sola pierna manteniendo la pelvis nivelada y bajar caminando. 3x10-12 (cajón más alto: 3-4x6-8)."
+      },
+      {
+        "name_es": "Saltar desde el cajón",
+        "name_en": "Jumping off the box",
+        "level": "variacion",
+        "description": "Saltar desde arriba del cajón al suelo aterrizando suave en sentadilla para enfatizar la fase excéntrica de carga. 3x10-12 (con peso 3x6-8, luego a una pierna)."
+      }
+    ],
+    "progression_notes": "Aumentar altura del cajón y bajar a 3-4x6-8; progresar a Single Leg Box Jump o Jumping off the box con peso/unipodal.",
+    "images": [
+      "assets/ilustraciones/fuerza/box_jump_p150.jpg",
+      "assets/ilustraciones/fuerza/box_jump_p151.jpg",
+      "assets/ilustraciones/fuerza/box_jump_p152.jpg",
+      "assets/ilustraciones/fuerza/box_jump_p153.jpg"
+    ]
+  },
+  {
+    "id": "single_leg_hop",
+    "name_es": "Salto unipodal continuo",
+    "name_en": "Single Leg Hop",
+    "group": "core",
+    "muscles": [
+      "Glúteo mayor",
+      "Glúteo medio",
+      "Recto femoral",
+      "Vasto lateral",
+      "Bíceps femoral cabeza larga",
+      "Gastrocnemio",
+      "Sóleo",
+      "Transverso del abdomen"
+    ],
+    "equipment": [
+      "Marca o diana en el suelo (cinta adhesiva)",
+      "Mancuernas o mochila con peso (progresión)"
+    ],
+    "prevents_injuries": [
+      "patellofemoral_pain",
+      "achilles_tendinopathy",
+      "plantar_heel_pain"
+    ],
+    "steps": [
+      "De pie sobre la pierna foco encima de la marca, manos en caderas, otra rodilla flexionada a 90° y rodilla de apoyo a ~45°.",
+      "Empuja con fuerza hacia arriba extendiendo tobillo, rodilla y cadera.",
+      "Aterriza en el centro de la marca flexionando la rodilla a ~45° (tocando brevemente el suelo con el talón) y rebota de inmediato minimizando el tiempo en el suelo."
+    ],
+    "dosage": {
+      "sets": "3",
+      "reps": "30 s continuos",
+      "rest_sec": "120-180",
+      "notes": "Por pierna. Previene también esguinces de tobillo. Consultar fisioterapeuta si aparece dolor anterior de rodilla."
+    },
+    "common_mistakes": [
+      "Dejar que la rodilla de apoyo colapse hacia dentro (valgo).",
+      "Inclinar la pelvis hacia delante o rotar el tronco."
+    ],
+    "variations": [],
+    "progression_notes": "Aumentar el tiempo de salto y/o añadir peso; después avanzar a Box Jump (pp. 150-151).",
+    "images": [
+      "assets/ilustraciones/fuerza/single_leg_hop_p154.jpg",
+      "assets/ilustraciones/fuerza/single_leg_hop_p155.jpg"
+    ]
+  }
+]
