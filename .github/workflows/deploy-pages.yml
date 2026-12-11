@@ -1,0 +1,54 @@
+name: Deploy RunFuel to GitHub Pages
+
+on:
+  push:
+    branches: [main, master]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Install and build
+        run: |
+          if [ -f "package.json" ]; then
+            npm ci || npm install
+            npm run build
+            echo "DIST_DIR=./dist" >> "$GITHUB_ENV"
+          elif [ -f "app/package.json" ]; then
+            cd app
+            npm ci || npm install
+            npm run build
+            echo "DIST_DIR=./app/dist" >> "$GITHUB_ENV"
+          else
+            echo "package.json not found" >&2
+            exit 1
+          fi
+      - name: Upload artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: ${{ env.DIST_DIR }}
+
+  deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    needs: build
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

@@ -1,0 +1,58 @@
+import type { AppState, DailyLog } from '../types';
+import { createInitialAppState } from './demoData';
+
+const STORAGE_KEY = 'runfuel_state_v1';
+
+export function loadAppState(): AppState {
+  const fallback = createInitialAppState();
+  try {
+    const raw = window.localStorage.getItem(STORAGE_KEY);
+    if (!raw) return fallback;
+    const parsed = JSON.parse(raw) as Partial<AppState>;
+    return {
+      profile: { ...fallback.profile, ...(parsed.profile || {}) },
+      strava: { ...fallback.strava, ...(parsed.strava || {}) },
+      activities: Array.isArray(parsed.activities) ? parsed.activities : fallback.activities,
+      dailyLogs: parsed.dailyLogs && typeof parsed.dailyLogs === 'object' ? parsed.dailyLogs : fallback.dailyLogs
+    };
+  } catch {
+    return fallback;
+  }
+}
+
+export function saveAppState(state: AppState): void {
+  try {
+    window.localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+  } catch {
+    // Ignore storage quota issues gracefully
+  }
+}
+
+export function ensureDailyLog(dailyLogs: Record<string, DailyLog>, date: string): DailyLog {
+  return (
+    dailyLogs[date] || {
+      date,
+      meals: [],
+      waterMl: 0,
+      clearUrineCount: 0
+    }
+  );
+}
+
+export function exportStateJson(state: AppState): string {
+  return JSON.stringify(state, null, 2);
+}
+
+export function importStateJson(jsonText: string): AppState {
+  const parsed = JSON.parse(jsonText) as Partial<AppState>;
+  if (!parsed || typeof parsed !== 'object' || !parsed.profile) {
+    throw new Error('El archivo JSON no tiene el formato válido de RunFuel.');
+  }
+  const fallback = createInitialAppState();
+  return {
+    profile: { ...fallback.profile, ...parsed.profile },
+    strava: { ...fallback.strava, ...(parsed.strava || {}) },
+    activities: Array.isArray(parsed.activities) ? parsed.activities : [],
+    dailyLogs: parsed.dailyLogs && typeof parsed.dailyLogs === 'object' ? parsed.dailyLogs : {}
+  };
+}

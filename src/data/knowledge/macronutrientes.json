@@ -1,0 +1,314 @@
+{
+  "id": "macronutrients",
+  "title": "Macronutrientes y cálculo de macros",
+  "pyramid_level": 3,
+  "book_pages": [61, 78],
+  "pdf_pages": [60, 77],
+  "kcal_per_gram": {
+    "protein": 4,
+    "fat": 9,
+    "carbohydrates": 4,
+    "alcohol": 7
+  },
+  "macronutrients": {
+    "protein": {
+      "id": "protein",
+      "name": "Proteína",
+      "kcal_per_gram": 4,
+      "essential": true,
+      "functions": [
+        "Aporta los bloques constructores (aminoácidos) para reparación, mantenimiento y crecimiento muscular",
+        "Preserva la masa muscular durante fases de déficit calórico",
+        "Ofrece el mayor efecto sobre la saciedad entre todos los macronutrientes"
+      ],
+      "ranges_by_goal": {
+        "fat_loss": {
+          "goal_id": "fat_loss",
+          "g_per_lb": [1.0, 1.2],
+          "g_per_kg": [2.2, 2.6],
+          "recommended_simple_g_per_lb": 1.0,
+          "recommended_simple_g_per_kg": 2.2,
+          "daily_minimum_g_per_lb": 1.0,
+          "daily_minimum_g_per_kg": 2.2,
+          "notes": "En la tabla resumen final del libro (pág. 77) las etiquetas de mínimo diario entre definición y volumen aparecen intercambiadas respecto a las págs. 63-64; el rango base en definición es 1,0–1,2 g/lb (2,2–2,6 g/kg)."
+        },
+        "muscle_gain": {
+          "goal_id": "muscle_gain",
+          "g_per_lb": [0.7, 1.0],
+          "g_per_kg": [1.6, 2.2],
+          "recommended_simple_g_per_lb": 1.0,
+          "recommended_simple_g_per_kg": 2.2,
+          "daily_minimum_g_per_lb": 0.7,
+          "daily_minimum_g_per_kg": 1.6,
+          "notes": "Aplica igualmente a fases de mantenimiento y recomposición corporal."
+        },
+        "body_recomposition": {
+          "goal_id": "body_recomposition",
+          "g_per_lb": [0.7, 1.0],
+          "g_per_kg": [1.6, 2.2],
+          "recommended_simple_g_per_lb": 1.0,
+          "recommended_simple_g_per_kg": 2.2,
+          "daily_minimum_g_per_lb": 0.7,
+          "daily_minimum_g_per_kg": 1.6,
+          "notes": "Noobie Natalie usa la regla simplificada de 1,0 g/lb (2,2 g/kg)."
+        }
+      },
+      "overweight_or_obesity_rule": {
+        "applies_when": "Personas con sobrepeso u obesidad (mucha grasa corporal que perder), donde 1 g/lb sobre el peso total sobrestima la necesidad proteica.",
+        "rationale": "Una reserva abundante de grasa actúa como factor protector frente a la degradación muscular en déficit; sustituir el exceso proteico por carbohidratos mejora saciedad, variedad dietética y calidad del entrenamiento.",
+        "method": "height_based_chart",
+        "chart_reference_points": [
+          { "height_ft_in": "5'2\"", "height_cm": 157.5, "protein_g_approx": 120 },
+          { "height_ft_in": "5'4\"", "height_cm": 162.5, "protein_g_approx": 131, "book_example": "Thicc Thelma (1,65 m): 130 g" },
+          { "height_ft_in": "5'6\"", "height_cm": 167.5, "protein_g_approx": 143 },
+          { "height_ft_in": "5'8\"", "height_cm": 172.5, "protein_g_approx": 155 },
+          { "height_ft_in": "5'10\"", "height_cm": 177.5, "protein_g_approx": 167 },
+          { "height_ft_in": "6'0\"", "height_cm": 182.5, "protein_g_approx": 180, "book_example": "Sujeto de 260 lb (118 kg) y 182 cm: 180 g" },
+          { "height_ft_in": "6'2\"", "height_cm": 187.5, "protein_g_approx": 190 },
+          { "height_ft_in": "6'4\"", "height_cm": 192.5, "protein_g_approx": 203 }
+        ]
+      },
+      "food_vs_supplements": {
+        "fat_loss": "Priorizar comida real sólida (carne, pescado, huevos, lácteos) para maximizar la saciedad.",
+        "muscle_gain": "Se pueden usar opciones líquidas (batidos de proteína) y alimentos densos calóricamente si cuesta alcanzar las calorías sin sentirse hinchado."
+      }
+    },
+    "fat": {
+      "id": "fat",
+      "name": "Grasas",
+      "kcal_per_gram": 9,
+      "essential": true,
+      "functions": [
+        "Nutriente esencial que el cuerpo no puede sintetizar",
+        "Necesaria para la función hormonal normal; nunca debe eliminarse de la dieta"
+      ],
+      "percentage_of_calories_by_goal": {
+        "fat_loss": [15, 25],
+        "muscle_gain": [20, 30],
+        "body_recomposition": [20, 30],
+        "maintenance": [20, 30]
+      },
+      "daily_minimum": {
+        "g_per_lb": 0.25,
+        "g_per_kg": 0.5,
+        "notes": "Mínimo diario relevante especialmente tras varios meses de déficit al realizar recortes calóricos."
+      }
+    },
+    "carbohydrates": {
+      "id": "carbohydrates",
+      "name": "Carbohidratos",
+      "kcal_per_gram": 4,
+      "essential": false,
+      "functions": [
+        "Macronutriente principal para el rendimiento deportivo",
+        "Reponen el glucógeno muscular, fuente primaria de combustible en entrenamientos de fuerza",
+        "Impacto positivo en la función hormonal y en sostener la calidad del entrenamiento en déficit"
+      ],
+      "allocation_rule": "Calorías restantes del presupuesto diario tras asignar proteína y grasa.",
+      "daily_minimum": {
+        "g_per_lb": 0.5,
+        "g_per_kg": 1.0,
+        "notes": "Mínimo diario de referencia para proteger el rendimiento cuando se ajustan calorías tras meses de dieta."
+      }
+    },
+    "alcohol": {
+      "id": "alcohol",
+      "name": "Alcohol",
+      "kcal_per_gram": 7,
+      "essential": false,
+      "recommendation": "Preferiblemente, ninguno.",
+      "impacts": [
+        "Empeora la calidad del descanso, aumentando el hambre posterior y reduciendo estado de ánimo, entrenamiento y recuperación",
+        "Impacto desfavorable en la respuesta de crecimiento muscular",
+        "Si no se contabiliza en el presupuesto calórico, frena la pérdida de grasa en definición o aumenta la ganancia de grasa en volumen",
+        "Si se contabiliza restando otros macronutrientes, merma la capacidad de recuperación"
+      ],
+      "accounting_rules": {
+        "must_count_in_calorie_budget": true,
+        "subtract_from": ["carbohydrates", "fat"],
+        "never_subtract_from": ["protein"],
+        "social_alternative": "Cerveza sin alcohol y sin calorías."
+      },
+      "deficit_impact_examples": [
+        { "drink": "2 vasos de whisky/noche", "approx_kcal": 250, "percent_of_500_kcal_deficit": 50 },
+        { "drink": "2 pintas de cerveza/noche", "approx_kcal": 300, "percent_of_500_kcal_deficit": 60 },
+        { "drink": "2 vasos de vino/noche", "approx_kcal": 400, "percent_of_500_kcal_deficit": 80 }
+      ]
+    }
+  },
+  "calculation_algorithm": {
+    "description": "Algoritmo paso a paso para calcular los macronutrientes diarios a partir de las calorías objetivo.",
+    "steps": [
+      {
+        "step": 1,
+        "name": "Definir calorías objetivo",
+        "formula": "target_calories obtenidas del nivel 2 (balance energético según objetivo)."
+      },
+      {
+        "step": 2,
+        "name": "Calcular proteína",
+        "standard_formula": "protein_g = weight_lb * 1.0 (o weight_kg * 2.2); protein_kcal = protein_g * 4",
+        "obesity_override": "Si hay sobrepeso u obesidad severa, obtener protein_g desde la gráfica por estatura (height_cm)."
+      },
+      {
+        "step": 3,
+        "name": "Calcular grasas",
+        "formula": "fat_pct en [15, 25]% si fat_loss, o [20, 30]% si muscle_gain/maintenance/body_recomposition; fat_kcal = target_calories * (fat_pct / 100); fat_g = fat_kcal / 9",
+        "validation": "Verificar fat_g >= weight_lb * 0.25 (aprox. weight_kg * 0.5)."
+      },
+      {
+        "step": 4,
+        "name": "Calcular carbohidratos con las calorías restantes",
+        "formula": "carb_kcal = target_calories - protein_kcal - fat_kcal; carb_g = carb_kcal / 4",
+        "validation": "Verificar carb_g >= weight_lb * 0.5 (aprox. weight_kg * 1.0)."
+      },
+      {
+        "step": 5,
+        "name": "Redondeo práctico",
+        "formula": "Redondear gramos (p. ej. a múltiplos de 5 g) para simplificar el seguimiento diario."
+      }
+    ]
+  },
+  "book_examples": [
+    {
+      "name": "Fat Freddie",
+      "goal_id": "fat_loss",
+      "target_calories": 1824,
+      "weight_lb": 180,
+      "weight_kg": 81.6,
+      "protein_g": 180,
+      "protein_kcal": 720,
+      "fat_pct": 20,
+      "fat_kcal": 365,
+      "fat_g_calculated": 41,
+      "fat_g_rounded_graphic": 40,
+      "carbs_kcal": 740,
+      "carbs_g": 185,
+      "notes": "Sobrepeso pero no obesidad; usa regla estándar de 1 g/lb."
+    },
+    {
+      "name": "Shredded Sam",
+      "goal_id": "muscle_gain",
+      "target_calories": 3107,
+      "weight_lb": 175,
+      "weight_kg": 79.4,
+      "protein_g": 175,
+      "protein_kcal": 700,
+      "fat_pct": 30,
+      "fat_kcal": 932,
+      "fat_g_calculated": 104,
+      "fat_g_rounded_graphic": 105,
+      "carbs_kcal": 1475,
+      "carbs_g": 370,
+      "notes": "La imagen p071_fig1.jpg muestra 310G HC por errata gráfica; el texto (págs. 72 y 122) y el cálculo calórico confirman 370 g."
+    },
+    {
+      "name": "Thicc Thelma",
+      "goal_id": "fat_loss",
+      "target_calories": 1397,
+      "weight_lb": 190,
+      "weight_kg": 86.2,
+      "height_ft_in": "5'4\"",
+      "height_cm": 165,
+      "protein_g": 130,
+      "protein_kcal": 520,
+      "fat_pct": 25,
+      "fat_kcal": 349,
+      "fat_g_calculated": 39,
+      "fat_g_rounded_graphic": 40,
+      "carbs_kcal": 510,
+      "carbs_g_calculated": 127.5,
+      "carbs_g_rounded_graphic": 130,
+      "notes": "Con obesidad; fija la proteína usando la gráfica por estatura."
+    },
+    {
+      "name": "Noobie Natalie",
+      "goal_id": "body_recomposition",
+      "target_calories": 2254,
+      "weight_lb": 135,
+      "weight_kg": 61.2,
+      "protein_g": 135,
+      "protein_kcal": 540,
+      "fat_pct": 20,
+      "fat_kcal": 451,
+      "fat_g": 50,
+      "carbs_kcal": 1263,
+      "carbs_g": 315,
+      "notes": "Elige el umbral inferior de grasa (20%) para maximizar su ingesta de carbohidratos."
+    }
+  ],
+  "images": [
+    {
+      "path": "assets/ilustraciones/nutricion/macros/p061_fig1.jpg",
+      "pdf_page": 61,
+      "book_page": 62,
+      "description": "Fuentes principales de proteína alimentaria."
+    },
+    {
+      "path": "assets/ilustraciones/nutricion/macros/p062_fig1.jpg",
+      "pdf_page": 62,
+      "book_page": 63,
+      "description": "Tabla de pautas de ingesta proteica en déficit (1,0–1,2 g/lb) y mantenimiento o volumen (0,7–1,0 g/lb)."
+    },
+    {
+      "path": "assets/ilustraciones/nutricion/macros/p063_fig1.jpg",
+      "pdf_page": 63,
+      "book_page": 64,
+      "description": "Gráfica del punto óptimo de ingesta de proteínas en 1,0 g/lb (2,2 g/kg)."
+    },
+    {
+      "path": "assets/ilustraciones/nutricion/macros/p064_fig1.jpg",
+      "pdf_page": 64,
+      "book_page": 65,
+      "description": "Gráfica de proteína recomendada según estatura en sujetos con sobrepeso u obesidad."
+    },
+    {
+      "path": "assets/ilustraciones/nutricion/macros/p067_fig1.jpg",
+      "pdf_page": 67,
+      "book_page": 68,
+      "description": "Fuentes de carbohidratos y grasas dietéticas."
+    },
+    {
+      "path": "assets/ilustraciones/nutricion/macros/p069_fig1.jpg",
+      "pdf_page": 69,
+      "book_page": 70,
+      "description": "Tabla resumen de porcentajes y mínimos diarios de grasas y carbohidratos."
+    },
+    {
+      "path": "assets/ilustraciones/nutricion/macros/p070_fig1.jpg",
+      "pdf_page": 70,
+      "book_page": 71,
+      "description": "Ejemplo numérico de macros: Fat Freddie (definición)."
+    },
+    {
+      "path": "assets/ilustraciones/nutricion/macros/p071_fig1.jpg",
+      "pdf_page": 71,
+      "book_page": 72,
+      "description": "Ejemplo numérico de macros: Shredded Sam (volumen)."
+    },
+    {
+      "path": "assets/ilustraciones/nutricion/macros/p072_fig1.jpg",
+      "pdf_page": 72,
+      "book_page": 73,
+      "description": "Ejemplo numérico de macros: Thicc Thelma (definición con ajuste por estatura)."
+    },
+    {
+      "path": "assets/ilustraciones/nutricion/macros/p073_fig1.jpg",
+      "pdf_page": 73,
+      "book_page": 74,
+      "description": "Ejemplo numérico de macros: Noobie Natalie (recomposición corporal)."
+    },
+    {
+      "path": "assets/ilustraciones/nutricion/macros/p074_fig1.jpg",
+      "pdf_page": 74,
+      "book_page": 75,
+      "description": "Ilustración introductoria sobre consideraciones del alcohol."
+    },
+    {
+      "path": "assets/ilustraciones/nutricion/macros/p076_fig1.jpg",
+      "pdf_page": 76,
+      "book_page": 77,
+      "description": "Tabla resumen final de ingesta de macronutrientes."
+    }
+  ]
+}

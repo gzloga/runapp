@@ -1,0 +1,298 @@
+[
+  {
+    "id": "E",
+    "name_es": "Ritmo suave",
+    "name_en": "Easy pace",
+    "category": "effort_based",
+    "rpe": 2,
+    "rpe_descriptor_es": "Suave",
+    "hrr_percent_range": {
+      "min": 50,
+      "max": 70,
+      "rule_es": "No superar el 70 % de la reserva de frecuencia cardiaca (HRR)"
+    },
+    "pace_relation": {
+      "formula_es": "Al menos un 20 % más lento que el ritmo de umbral de lactato (LT en segundos × 1,2)",
+      "formula_code": "pace_E_sec >= pace_LT_sec * 1.2"
+    },
+    "talk_test_and_feel_es": "Esfuerzo bajo, cómodo y relajado, manteniendo buena técnica durante toda la sesión; permite recuperarse antes de la siguiente sesión clave.",
+    "physiological_target_es": "Construcción de base aeróbica, resistencia general, densidad capilar, mitocondrias, oxidación de grasas (60–70 % HRR) y recuperación activa (50–60 % HRR).",
+    "sample_paces_per_km": null
+  },
+  {
+    "id": "S",
+    "name_es": "Ritmo sostenido (recuperación activa)",
+    "name_en": "Steady pace",
+    "category": "effort_based",
+    "rpe": null,
+    "rpe_descriptor_es": "Controlado (más rápido que suave, más lento que el tramo rápido previo)",
+    "hrr_percent_range": null,
+    "pace_relation": {
+      "formula_es": "Lo más cerca posible del ritmo del tramo rápido en carreras con cambios de ritmo; idealmente menos de 30 s/km más lento que el tramo rápido precedente",
+      "formula_code": "pace_S_sec < pace_fast_sec + 30"
+    },
+    "talk_test_and_feel_es": "Recuperación activa controlada sin detenerse ni caminar, manteniendo el reclutamiento de fibras lentas para aclarar el lactato acumulado.",
+    "physiological_target_es": "Aclaramiento de lactato y capacidad de utilizarlo como combustible durante los tramos de recuperación de una carrera con cambios de ritmo.",
+    "sample_paces_per_km": null
+  },
+  {
+    "id": "LT",
+    "name_es": "Ritmo de umbral de lactato",
+    "name_en": "Lactate threshold pace",
+    "category": "effort_based",
+    "rpe": 4.3,
+    "rpe_descriptor_es": "Algo duro (cómodamente duro)",
+    "hrr_percent_range": {
+      "min": 70,
+      "max": 85,
+      "rule_es": "Justo dentro del rango aeróbico alto; corresponde a RPE 4,3"
+    },
+    "pace_relation": {
+      "formula_es": "Ritmo máximo sostenible sin acumulación neta de lactato (~ritmo de carrera de 1 hora); en test de 30 min = 30 min / distancia en km",
+      "formula_code": "pace_LT_min_per_km = 30 / distance_30min_km"
+    },
+    "talk_test_and_feel_es": "Cómodamente duro: correr tan rápido como sea posible sin tener que respirar con dificultad ni sentir la quemazón muscular del lactato; si la respiración se vuelve jadeante, bajar el ritmo.",
+    "physiological_target_es": "Elevar el umbral de lactato y mejorar la respiración celular aeróbica para aclarar lactato a velocidades mayores.",
+    "sample_paces_per_km": {
+      "beginner_marathon_04_30": "5:46/km",
+      "improving_marathon_03_45": "4:53/km",
+      "advanced_marathon_03_00": "3:58/km",
+      "elite_wr_02_01_39": "2:45/km"
+    }
+  },
+  {
+    "id": "MP",
+    "name_es": "Ritmo de maratón",
+    "name_en": "Marathon pace",
+    "category": "distance_based",
+    "rpe": 3,
+    "rpe_descriptor_es": "Moderado",
+    "hrr_percent_range": null,
+    "pace_relation": {
+      "formula_es": "Ritmo objetivo estimado para completar 42,195 km; más lento que HMP y LT",
+      "formula_code": "goal_marathon_time / 42.195"
+    },
+    "talk_test_and_feel_es": "Esfuerzo moderado y sostenible durante larga duración con control de ritmo.",
+    "physiological_target_es": "Eficiencia aeróbica, economía de carrera y resistencia específica para maratón.",
+    "sample_paces_per_km": {
+      "beginner_marathon_04_30": "6:24/km",
+      "improving_marathon_03_45": "5:20/km",
+      "advanced_marathon_03_00": "4:16/km",
+      "elite_wr_02_01_39": "2:53/km"
+    }
+  },
+  {
+    "id": "HMP",
+    "name_es": "Ritmo de media maratón",
+    "name_en": "Half marathon pace",
+    "category": "distance_based",
+    "rpe": {
+      "recreational": 3,
+      "elite": 4
+    },
+    "rpe_descriptor_es": "Moderado (recreativo) a Algo duro (élite)",
+    "hrr_percent_range": null,
+    "pace_relation": {
+      "formula_es": "Ritmo objetivo para 21,0975 km; más rápido que MP y más lento que LT (salvo en élite)",
+      "formula_code": "goal_half_marathon_time / 21.0975"
+    },
+    "talk_test_and_feel_es": "Esfuerzo controlado entre moderado y algo duro, más exigente en corredores élite por su menor duración.",
+    "physiological_target_es": "Capacidad aeróbica sostenida, aclaramiento de lactato y resistencia específica de media maratón.",
+    "sample_paces_per_km": {
+      "beginner_marathon_04_30": "6:05/km",
+      "improving_marathon_03_45": "5:04/km",
+      "advanced_marathon_03_00": "4:03/km",
+      "elite_wr_02_01_39": "2:44/km"
+    }
+  },
+  {
+    "id": "10km",
+    "name_es": "Ritmo de 10 km",
+    "name_en": "10-km pace",
+    "category": "distance_based",
+    "rpe": {
+      "recreational": 4,
+      "elite": 5
+    },
+    "rpe_descriptor_es": "Algo duro (recreativo) a Duro (élite)",
+    "hrr_percent_range": null,
+    "pace_relation": {
+      "formula_es": "Ritmo objetivo de competición de 10 km; ligeramente más rápido que LT",
+      "formula_code": "goal_10k_time / 10"
+    },
+    "talk_test_and_feel_es": "Esfuerzo exigente, cercano o ligeramente por encima del umbral de lactato.",
+    "physiological_target_es": "Aclaramiento de lactato, potencia aeróbica y ritmo específico de 10 km.",
+    "sample_paces_per_km": {
+      "beginner_marathon_04_30": "5:45/km",
+      "improving_marathon_03_45": "4:47/km",
+      "advanced_marathon_03_00": "3:49/km",
+      "elite_wr_02_01_39": "2:35/km"
+    }
+  },
+  {
+    "id": "5km",
+    "name_es": "Ritmo de 5 km",
+    "name_en": "5-km pace",
+    "category": "distance_based",
+    "rpe": 6,
+    "rpe_descriptor_es": "Más duro",
+    "hrr_percent_range": {
+      "min": 91,
+      "max": 94,
+      "rule_es": "Usado en intervalos de VO2 máx (91–94 % HRR)"
+    },
+    "pace_relation": {
+      "formula_es": "Ritmo objetivo de competición de 5 km",
+      "formula_code": "goal_5k_time / 5"
+    },
+    "talk_test_and_feel_es": "Esfuerzo duro y sostenido en repeticiones de VO2 máx; respiración intensa.",
+    "physiological_target_es": "Mejora del VO2 máx, capacidad de bombeo cardiaco y captación muscular de oxígeno.",
+    "sample_paces_per_km": {
+      "beginner_marathon_04_30": "5:32/km",
+      "improving_marathon_03_45": "4:37/km",
+      "advanced_marathon_03_00": "3:41/km",
+      "elite_wr_02_01_39": "2:29/km"
+    }
+  },
+  {
+    "id": "3km",
+    "name_es": "Ritmo de 3 km",
+    "name_en": "3-km pace",
+    "category": "distance_based",
+    "rpe": 7,
+    "rpe_descriptor_es": "Muy duro",
+    "hrr_percent_range": {
+      "min": 91,
+      "max": 94,
+      "rule_es": "Usado en intervalos de VO2 máx (91–94 % HRR)"
+    },
+    "pace_relation": {
+      "formula_es": "Ritmo objetivo de competición de 3 km",
+      "formula_code": "goal_3k_time / 3"
+    },
+    "talk_test_and_feel_es": "Esfuerzo muy duro en repeticiones largas de VO2 máx.",
+    "physiological_target_es": "Incremento del VO2 máx y velocidad específica para 5 km y 10 km.",
+    "sample_paces_per_km": {
+      "beginner_marathon_04_30": "5:15/km",
+      "improving_marathon_03_45": "4:22/km",
+      "advanced_marathon_03_00": "3:30/km",
+      "elite_wr_02_01_39": "2:22/km"
+    }
+  },
+  {
+    "id": "1500m",
+    "name_es": "Ritmo de 1500 m",
+    "name_en": "1500-m pace",
+    "category": "distance_based",
+    "rpe": 8,
+    "rpe_descriptor_es": "Muy, muy duro",
+    "hrr_percent_range": {
+      "min": 90,
+      "max": 100,
+      "rule_es": "Zona anaeróbica alta (cercana al 100 % al final de la sesión)"
+    },
+    "pace_relation": {
+      "formula_es": "Ritmo objetivo de competición de 1500 m",
+      "formula_code": "goal_1500m_time / 1.5"
+    },
+    "talk_test_and_feel_es": "Muy, muy duro; alta acumulación de lactato muscular, requiere recuperaciones largas.",
+    "physiological_target_es": "Capacidad anaeróbica y tolerancia/aclaramiento de altos niveles de lactato.",
+    "sample_paces_per_km": {
+      "beginner_marathon_04_30": "4:55/km",
+      "improving_marathon_03_45": "4:06/km",
+      "advanced_marathon_03_00": "3:16/km",
+      "elite_wr_02_01_39": "2:12/km"
+    }
+  },
+  {
+    "id": "800m",
+    "name_es": "Ritmo de 800 m",
+    "name_en": "800-m pace",
+    "category": "distance_based",
+    "rpe": 9,
+    "rpe_descriptor_es": "Extremadamente duro",
+    "hrr_percent_range": {
+      "min": 95,
+      "max": 100,
+      "rule_es": "Frecuencia cardiaca cercana al 100 % al final de la sesión"
+    },
+    "pace_relation": {
+      "formula_es": "Ritmo objetivo de competición de 800 m",
+      "formula_code": "goal_800m_time / 0.8"
+    },
+    "talk_test_and_feel_es": "Extremadamente duro; ritmo máximo sostenible en repeticiones cortas sin decaer.",
+    "physiological_target_es": "Capacidad anaeróbica máxima y velocidad pura en distancias cortas.",
+    "sample_paces_per_km": {
+      "beginner_marathon_04_30": "4:28/km",
+      "improving_marathon_03_45": "3:43/km",
+      "advanced_marathon_03_00": "2:59/km",
+      "elite_wr_02_01_39": "2:01/km"
+    }
+  },
+  {
+    "id": "VO2",
+    "name_es": "Esfuerzo de VO2 máx",
+    "name_en": "VO2 max effort",
+    "category": "effort_based",
+    "rpe": {
+      "min": 6,
+      "max": 7
+    },
+    "rpe_descriptor_es": "Más duro a Muy duro",
+    "hrr_percent_range": {
+      "min": 91,
+      "max": 94,
+      "rule_es": "91–94 % de la reserva de frecuencia cardiaca (HRR)"
+    },
+    "pace_relation": {
+      "formula_es": "Equivalente al ritmo de carrera de 3 km a 5 km en llano; por esfuerzo en cuestas",
+      "formula_code": "pace_3km to pace_5km"
+    },
+    "talk_test_and_feel_es": "Esfuerzo intenso superior al umbral de lactato y menor que capacidad anaeróbica; respiración muy exigente.",
+    "physiological_target_es": "Aumentar el VO2 máx: volumen sistólico cardiaco y captación de oxígeno muscular.",
+    "sample_paces_per_km": null
+  },
+  {
+    "id": "AC",
+    "name_es": "Esfuerzo de capacidad anaeróbica",
+    "name_en": "Anaerobic capacity effort",
+    "category": "effort_based",
+    "rpe": {
+      "min": 8,
+      "max": 9
+    },
+    "rpe_descriptor_es": "Muy, muy duro a Extremadamente duro",
+    "hrr_percent_range": {
+      "min": 95,
+      "max": 100,
+      "rule_es": "Frecuencia cardiaca cercana al 100 % al final de la sesión"
+    },
+    "pace_relation": {
+      "formula_es": "Ritmo más rápido sostenible sin ralentizar a lo largo de las series (equivale a 800m–1500m en llano)",
+      "formula_code": "pace_800m to pace_1500m"
+    },
+    "talk_test_and_feel_es": "Esfuerzo casi máximo (solo superado por el sprint puro y el remate final de carrera); genera niveles muy altos de lactato.",
+    "physiological_target_es": "Aumentar la producción de energía por vía anaeróbica y la tolerancia/aclaramiento rápido de lactato.",
+    "sample_paces_per_km": null
+  },
+  {
+    "id": "100i",
+    "name_es": "Intensidad del 100 % (sprint máximo)",
+    "name_en": "100 per cent intensity",
+    "category": "effort_based",
+    "rpe": 10,
+    "rpe_descriptor_es": "Esfuerzo máximo",
+    "hrr_percent_range": {
+      "min": 100,
+      "max": 100,
+      "rule_es": "Esfuerzo máximo en sprints cortos (8–15 s); recuperación completa"
+    },
+    "pace_relation": {
+      "formula_es": "Sprint máximo con alta cadencia o aceleración progresiva hasta el 100 %",
+      "formula_code": "max_sprint_effort"
+    },
+    "talk_test_and_feel_es": "Esfuerzo máximo absoluto (sprint o remate final de carrera), con recuperación completa entre repeticiones.",
+    "physiological_target_es": "Potencia neuromuscular, reclutamiento máximo de fibras, cadencia y aumento del volumen sistólico en cuestas.",
+    "sample_paces_per_km": null
+  }
+]

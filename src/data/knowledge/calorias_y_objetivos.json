@@ -1,0 +1,443 @@
+{
+  "metadata": {
+    "source_book": "La guía definitiva para dominar tu nutrición (Andrew John Morgan / RippedBody, 2020)",
+    "chapter": "#1: Cómo establecer tu ingesta de calorías",
+    "pdf_pages": [24, 59],
+    "book_pages": [25, 60],
+    "pyramid_level": "energy_balance"
+  },
+  "energy_balance_principles": {
+    "cico_outcomes": {
+      "surplus": "Ingesta calórica > Gasto energético -> ganancia de peso",
+      "maintenance": "Ingesta calórica = Gasto energético -> mantenimiento de peso",
+      "deficit": "Ingesta calórica < Gasto energético -> pérdida de peso"
+    },
+    "intake_regulation": {
+      "annual_calorie_intake_approx": 1000000,
+      "annual_weight_fluctuation_kg": [0.5, 1.0],
+      "annual_weight_fluctuation_lb": [1.0, 2.0],
+      "drivers": [
+        "Elección de alimentos y horarios (saciedad, plenitud, niveles 2, 3 y 4 de la pirámide)",
+        "Autorregulación adaptativa del hambre (aumenta en déficit, disminuye en superávit)",
+        "Entorno alimentario (disponibilidad en casa y entorno laboral/social)"
+      ]
+    },
+    "diet_over_extra_exercise": [
+      "Es más eficiente crear el déficit o superávit ajustando la dieta que aumentando el movimiento.",
+      "Añadir entrenamiento extra interfiere con la recuperación y eleva el riesgo de lesión.",
+      "El ejercicio cardiovascular debe usarse con moderación, si se usa; depender de él es insostenible."
+    ],
+    "carbohydrate_insulin_model_critique": {
+      "is_valid": false,
+      "summary": "Con las calorías igualadas, las dietas altas y bajas en carbohidratos producen la misma pérdida de grasa; las dietas bajas en carbohidratos funcionan cuando reducen la ingesta calórica total.",
+      "key_points": [
+        "Las proteínas (suero de leche, lácteos, proteína animal) también elevan la insulina tanto como el azúcar.",
+        "Estudios con calorías igualadas no muestran ventaja de pérdida de grasa entre dietas bajas y altas en carbohidratos.",
+        "El azúcar no es inherentemente malo, pero conviene limitar alimentos azucarados en déficit porque facilitan comer en exceso."
+      ]
+    }
+  },
+  "energy_expenditure_components": {
+    "bmr": {
+      "name_es": "Tasa Metabólica Basal (BMR / TMB)",
+      "name_en": "Basal Metabolic Rate",
+      "explicit_in_chapter": true,
+      "description": "Energía mínima necesaria para mantener las funciones vitales en reposo; se estima mediante la ecuación de Harris-Benedict.",
+      "individual_variance_pct": 15,
+      "adaptive_behavior": "Desciende durante un déficit calórico (adaptación metabólica) y vuelve a la normalidad al regresar al mantenimiento."
+    },
+    "tef": {
+      "name_es": "Efecto Térmico de los Alimentos (TEF)",
+      "name_en": "Thermic Effect of Food",
+      "explicit_in_chapter": false,
+      "description": "Energía empleada en digerir, absorber y procesar los alimentos ingeridos; en el método del libro queda integrada dentro del cálculo global del TDEE mediante el multiplicador de actividad.",
+      "adaptive_behavior": "Aumenta o disminuye proporcionalmente a la ingesta total de energía y la composición de macronutrientes."
+    },
+    "eat": {
+      "name_es": "Termogénesis por Actividad con Ejercicio (EAT)",
+      "name_en": "Exercise Activity Thermogenesis",
+      "explicit_in_chapter": true,
+      "description": "Gasto energético derivado de la actividad física consciente y programada (en el libro, típicamente 3–6 días/semana de levantamiento de pesas y cardio moderado).",
+      "adaptive_behavior": "Parcialmente bajo control consciente; el libro desaconseja abusar del entrenamiento o cardio extra para no comprometer la recuperación."
+    },
+    "neat": {
+      "name_es": "Termogénesis por Actividad sin Ejercicio (NEAT)",
+      "name_en": "Non-Exercise Activity Thermogenesis",
+      "explicit_in_chapter": true,
+      "description": "Energía gastada en movimiento cotidiano no programado: caminar al trabajo, escribir mensajes, agitar un batido de proteínas, jardinería o inquietud motora.",
+      "adaptive_behavior": "Mayormente inconsciente y altamente variable entre individuos; tiende a bajar (aletargamiento) en déficit y a subir en superávit (motivando el ajuste +50% en la fórmula de volumen)."
+    },
+    "real_world_maintenance_variance_kcal": 700
+  },
+  "maintenance_calculation": {
+    "formula_name": "Harris-Benedict",
+    "steps": [
+      "Paso 1: Estimar la Tasa Metabólica Basal (BMR).",
+      "Paso 2: Multiplicar el BMR por el factor de actividad diaria para obtener el TDEE (o GET).",
+      "Paso 3: Ajustar el TDEE según el objetivo para obtener la Ingesta Calórica Diaria Objetivo (TDCI)."
+    ],
+    "bmr_formulas": {
+      "metric": {
+        "units": {
+          "weight": "kg",
+          "height": "cm",
+          "age": "years"
+        },
+        "male": {
+          "expression": "66 + (13.7 * weight_kg) + (5 * height_cm) - (6.8 * age)",
+          "intercept": 66,
+          "weight_coeff": 13.7,
+          "height_coeff": 5.0,
+          "age_coeff": -6.8
+        },
+        "female": {
+          "expression": "655 + (9.6 * weight_kg) + (1.8 * height_cm) - (4.7 * age)",
+          "intercept": 655,
+          "weight_coeff": 9.6,
+          "height_coeff": 1.8,
+          "age_coeff": -4.7
+        }
+      },
+      "imperial": {
+        "units": {
+          "weight": "lb",
+          "height": "in",
+          "age": "years"
+        },
+        "male": {
+          "expression": "66 + (6.2 * weight_lb) + (12.7 * height_in) - (6.8 * age)",
+          "intercept": 66,
+          "weight_coeff": 6.2,
+          "height_coeff": 12.7,
+          "age_coeff": -6.8
+        },
+        "female": {
+          "expression": "655 + (4.4 * weight_lb) + (4.6 * height_in) - (4.7 * age)",
+          "intercept": 655,
+          "weight_coeff": 4.4,
+          "height_coeff": 4.6,
+          "age_coeff": -4.7
+        }
+      }
+    },
+    "activity_multipliers": [
+      {
+        "id": "sedentary",
+        "level": 1,
+        "label": "Sedentario/a",
+        "description": "Poco o nada de ejercicio",
+        "multiplier": 1.15
+      },
+      {
+        "id": "mostly_sedentary",
+        "level": 2,
+        "label": "Mayormente sedentario/a",
+        "description": "Trabajo de oficina y entre 3–6 días/semana de levantamiento de pesas",
+        "multiplier": 1.35,
+        "recommended_default_for_office_lifters": true
+      },
+      {
+        "id": "lightly_active",
+        "level": 3,
+        "label": "Ligeramente activo/a",
+        "description": "Actividad diaria ligera y entre 3–6 días/semana de levantamiento de pesas",
+        "multiplier": 1.55
+      },
+      {
+        "id": "very_active",
+        "level": 4,
+        "label": "Muy activo/a",
+        "description": "Actividad diaria muy intensa y entre 3–6 días/semana de levantamiento de pesas",
+        "multiplier": 1.75
+      }
+    ],
+    "book_examples": [
+      {
+        "avatar": "Fat Freddie",
+        "sex": "male",
+        "age": 31,
+        "height_cm": 179,
+        "weight_lb": 180,
+        "weight_kg_rounded": 82,
+        "weight_kg_calc": 81.6,
+        "activity_id": "mostly_sedentary",
+        "activity_multiplier": 1.35,
+        "tdee_kcal": 2499,
+        "goal_id": "fat_loss",
+        "target_tdci_kcal": 1824
+      },
+      {
+        "avatar": "Shredded Sam",
+        "sex": "male",
+        "age": 37,
+        "height_cm": 185,
+        "weight_lb": 175,
+        "weight_kg_rounded": 79,
+        "weight_kg_calc": 79.4,
+        "activity_id": "lightly_active",
+        "activity_multiplier": 1.55,
+        "tdee_kcal": 2844,
+        "goal_id": "muscle_gain",
+        "target_tdci_kcal": 3107
+      },
+      {
+        "avatar": "Thicc Thelma",
+        "sex": "female",
+        "age": 44,
+        "height_cm": 164,
+        "weight_lb": 190,
+        "weight_kg_rounded": 86,
+        "weight_kg_calc": 86.2,
+        "activity_id": "mostly_sedentary",
+        "activity_multiplier": 1.35,
+        "tdee_kcal": 2109,
+        "goal_id": "fat_loss",
+        "target_tdci_kcal": 1397
+      },
+      {
+        "avatar": "Noobie Natalie",
+        "sex": "female",
+        "age": 21,
+        "height_cm": 173,
+        "weight_lb": 135,
+        "weight_kg_rounded": 61,
+        "weight_kg_calc": 61.2,
+        "activity_id": "lightly_active",
+        "activity_multiplier": 1.55,
+        "tdee_kcal": 2254,
+        "goal_id": "body_recomposition",
+        "target_tdci_kcal": 2254
+      }
+    ]
+  },
+  "goals": {
+    "female_body_fat_offset_pct": 7,
+    "bulk_cut_cycle_body_fat_range_pct": {
+      "male": [10, 20],
+      "female": [17, 27],
+      "physique_focused_end_cut_pct": {
+        "male": [9, 10],
+        "female": [16, 17]
+      },
+      "physique_focused_end_bulk_pct": {
+        "male": 15,
+        "female": 22
+      }
+    },
+    "fat_loss": {
+      "id": "fat_loss",
+      "name_es": "Definición / Pérdida de grasa",
+      "objective": "Maximizar la retención de masa muscular magra mientras se pierde grasa corporal mediante un déficit calórico.",
+      "selection_criteria": {
+        "body_weight_status": ["overweight", "normal_above_threshold"],
+        "body_fat_threshold_pct": {
+          "experienced_recommended_above_male": 16,
+          "experienced_recommended_above_female": 23,
+          "experienced_optional_below_male": 16,
+          "experienced_optional_below_female": 23,
+          "end_bulk_switch_to_cut_male": 20,
+          "end_bulk_switch_to_cut_female": 27
+        },
+        "experience_notes": "Recomendado para cualquier nivel si hay sobrepeso. Principiantes con sobrepeso pueden ganar algo de músculo durante el déficit, pero se clasifica como definición al haber descenso de peso total."
+      },
+      "weekly_loss_rate_pct": {
+        "recommended_range": [0.5, 0.75],
+        "optimal_for_most": 0.5,
+        "initial_calculator_setting": 0.75,
+        "high_overweight_max": 1.0,
+        "lean_end_phase": "< 0.5",
+        "warning_threshold_above": 1.0
+      },
+      "initial_calorie_adjustment": {
+        "energy_per_lb_fat_kcal": 3500,
+        "energy_per_kg_fat_kcal": 7700,
+        "daily_deficit_per_lb_weekly_kcal": 500,
+        "daily_deficit_per_kg_weekly_kcal": 1100,
+        "formula_metric": "TDCI = TDEE - (weight_kg * weekly_loss_rate_decimal * 1100)",
+        "formula_imperial": "TDCI = TDEE - (weight_lb * weekly_loss_rate_decimal * 500)",
+        "default_weekly_rate_decimal": 0.0075,
+        "rationale": "Se usa 0.75% inicial para compensar la adaptación metabólica esperada y alcanzar en la práctica ~0.5% semanal real."
+      },
+      "examples": [
+        {
+          "avatar": "Fat Freddie",
+          "tdee_kcal": 2499,
+          "deficit_kcal": 675,
+          "tdci_kcal": 1824
+        },
+        {
+          "avatar": "Thicc Thelma",
+          "tdee_kcal": 2109,
+          "deficit_kcal": 712.5,
+          "tdci_kcal": 1397
+        }
+      ]
+    },
+    "muscle_gain": {
+      "id": "muscle_gain",
+      "name_es": "Volumen / Ganancia muscular",
+      "objective": "Maximizar la tasa de ganancia muscular ganando la menor cantidad de grasa posible mediante un superávit controlado.",
+      "expected_tissue_ratio": "1:1 aproximado (50% músculo, 50% grasa)",
+      "selection_criteria": {
+        "body_weight_status": ["underweight", "lean_enough_to_see_abs"],
+        "body_fat_threshold_pct": {
+          "recommended_start_after_cut_male": [9, 10],
+          "recommended_start_after_cut_female": [16, 17],
+          "do_not_start_above_male": 16,
+          "do_not_start_above_female": 23,
+          "hard_upper_limit_male": 20,
+          "hard_upper_limit_female": 27
+        },
+        "experience_notes": "No iniciar por debajo del 10% en hombres (17% mujeres) salvo transición controlada, ni superar el 20% (27% mujeres) por riesgo de salud y necesidad de definición temprana."
+      },
+      "monthly_gain_rate_pct_by_experience": {
+        "beginner": {
+          "label_es": "Principiante",
+          "definition_es": "Totalmente nuevo/a en el entrenamiento",
+          "monthly_rate_pct": 2.0,
+          "monthly_rate_decimal": 0.02,
+          "weekly_rate_pct_approx": 0.5
+        },
+        "novice": {
+          "label_es": "Novato/a",
+          "definition_es": "Aún puede progresar la mayoría de cargas semana a semana",
+          "monthly_rate_pct": 1.5,
+          "monthly_rate_decimal": 0.015,
+          "weekly_rate_pct_approx": 0.375
+        },
+        "intermediate": {
+          "label_es": "Intermedio/a",
+          "definition_es": "Capaz de progresar la mayor parte de cargas sobre una base mensual",
+          "monthly_rate_pct": 1.0,
+          "monthly_rate_decimal": 0.01,
+          "weekly_rate_pct_approx": 0.25
+        },
+        "advanced": {
+          "label_es": "Avanzado/a",
+          "definition_es": "El progreso es evidente solo a lo largo de varios meses o un año",
+          "monthly_rate_pct": 0.5,
+          "monthly_rate_decimal": 0.005,
+          "weekly_rate_pct_approx": 0.125
+        }
+      },
+      "initial_calorie_adjustment": {
+        "muscle_tissue_cost_per_lb_kcal": 2500,
+        "fat_tissue_cost_per_lb_kcal": 3500,
+        "base_daily_surplus_per_lb_monthly_kcal": 100,
+        "base_daily_surplus_per_kg_monthly_kcal": 220,
+        "neat_compensation_multiplier": 1.5,
+        "adjusted_daily_surplus_per_lb_monthly_kcal": 150,
+        "adjusted_daily_surplus_per_kg_monthly_kcal": 330,
+        "formula_metric": "TDCI = TDEE + (weight_kg * monthly_gain_rate_decimal * 330)",
+        "formula_imperial": "TDCI = TDEE + (weight_lb * monthly_gain_rate_decimal * 150)",
+        "rationale": "Se suma un +50% al excedente teórico porque parte del superávit calórico es disipado por un aumento del NEAT."
+      },
+      "examples": [
+        {
+          "avatar": "Shredded Sam",
+          "experience": "intermediate",
+          "monthly_rate_decimal": 0.01,
+          "tdee_kcal": 2844,
+          "surplus_kcal": 263,
+          "tdci_kcal": 3107
+        }
+      ]
+    },
+    "body_recomposition": {
+      "id": "body_recomposition",
+      "name_es": "Recomposición corporal lenta",
+      "objective": "Ganancia muscular y pérdida de grasa simultáneas manteniendo estable el peso corporal.",
+      "selection_criteria": {
+        "body_weight_status": ["normal_weight"],
+        "body_fat_threshold_pct": {
+          "unexperienced_range_male": [13, 18],
+          "unexperienced_range_female": [20, 25]
+        },
+        "experience_notes": "Recomendado solo para principiantes, personas relativamente nuevas o quienes regresan tras un largo parón sin entrenar. No recomendado en bajo peso o sobrepeso."
+      },
+      "weekly_rate_pct": 0.0,
+      "initial_calorie_adjustment": {
+        "formula": "TDCI = TDEE",
+        "surplus_or_deficit_kcal": 0
+      },
+      "examples": [
+        {
+          "avatar": "Noobie Natalie",
+          "tdee_kcal": 2254,
+          "tdci_kcal": 2254
+        }
+      ]
+    }
+  },
+  "adjustment_rules": {
+    "tracking_protocol": {
+      "weigh_in_frequency": "Diaria",
+      "weigh_in_conditions": "Cada mañana, inmediatamente después de ir al baño; calcular el promedio semanal al final de la semana.",
+      "waist_measurement_frequency": "Semanal",
+      "waist_measurement_sites": [
+        "A la altura del ombligo",
+        "3 dedos de ancho por encima del ombligo",
+        "3 dedos de ancho por debajo del ombligo"
+      ],
+      "ignore_first_week": true,
+      "ignore_first_week_reason": "Fluctuaciones iniciales bruscas debidas a cambios en contenido intestinal, agua corporal y glucógeno muscular.",
+      "minimum_observation_weeks_before_adjustment": [3, 4]
+    },
+    "iterative_calorie_adjustments": {
+      "fat_loss": {
+        "losing_too_fast": {
+          "condition": "Tasa semanal de pérdida supera significativamente el objetivo (riesgo de pérdida muscular)",
+          "action": "increase_calories",
+          "delta_kcal_per_day": [200, 250]
+        },
+        "losing_too_slow_or_gradual_plateau": {
+          "condition": "Tasa semanal de pérdida es inferior al objetivo o disminuye gradualmente tras 3–4 semanas",
+          "action": "decrease_calories",
+          "delta_kcal_per_day": [-250, -200]
+        }
+      },
+      "muscle_gain": {
+        "gaining_too_slow": {
+          "condition": "Tasa de ganancia inferior al objetivo mensual por experiencia tras 3–4 semanas",
+          "action": "increase_calories",
+          "delta_kcal_per_day": [100, 150]
+        },
+        "gaining_too_fast": {
+          "condition": "Tasa de ganancia supera el objetivo mensual (acumulación excesiva de grasa)",
+          "action": "decrease_calories",
+          "delta_kcal_per_day": [-150, -100]
+        }
+      }
+    },
+    "plateau_and_whoosh_handling": {
+      "gradual_slowdown": {
+        "cause": "Adaptación metabólica progresiva y descenso del peso corporal",
+        "action": "Aplicar ajuste calórico de -200 a -250 kcal/día tras validar 3–4 semanas."
+      },
+      "sudden_plateau_whoosh": {
+        "name_es": "Efecto whoosh o zasss (retención hídrica)",
+        "cause": "Retención de agua temporal en los adipocitos vaciados, potencialmente ligada a elevación de cortisol por el estrés del déficit y del entrenamiento.",
+        "distinguishing_sign": "Detención repentina del peso durante varias semanas pese a déficit real mantenido.",
+        "expected_resolution_kg": [1.0, 2.0],
+        "more_common_in": "Mujeres (aunque ocurre en ambos sexos)",
+        "action": "No recortar calorías precipitadamente; priorizar sueño, reducir otras fuentes de estrés y esperar."
+      }
+    }
+  },
+  "images": [
+    "assets/ilustraciones/nutricion/calorias/p025_fig1.jpg",
+    "assets/ilustraciones/nutricion/calorias/p026_fig1.jpg",
+    "assets/ilustraciones/nutricion/calorias/p028_fig1.jpg",
+    "assets/ilustraciones/nutricion/calorias/p031_fig1.jpg",
+    "assets/ilustraciones/nutricion/calorias/p033_fig1.jpg",
+    "assets/ilustraciones/nutricion/calorias/p036_fig1.jpg",
+    "assets/ilustraciones/nutricion/calorias/p038_fig1.jpg",
+    "assets/ilustraciones/nutricion/calorias/p041_fig1.jpg",
+    "assets/ilustraciones/nutricion/calorias/p042_fig1.jpg",
+    "assets/ilustraciones/nutricion/calorias/p043_fig1.jpg",
+    "assets/ilustraciones/nutricion/calorias/p045_fig1.jpg",
+    "assets/ilustraciones/nutricion/calorias/p046_fig1.jpg",
+    "assets/ilustraciones/nutricion/calorias/p051_fig1.jpg",
+    "assets/ilustraciones/nutricion/calorias/p055_fig1.jpg"
+  ]
+}

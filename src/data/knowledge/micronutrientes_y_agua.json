@@ -1,0 +1,168 @@
+{
+  "id": "micronutrients",
+  "title": "Micronutrientes, fibra e hidratación",
+  "pyramid_level": 4,
+  "book_pages": [79, 87],
+  "pdf_pages": [78, 86],
+  "micronutrient_fundamentals": {
+    "vitamins": {
+      "fat_soluble": {
+        "list": ["A", "D", "E", "K"],
+        "notes": "Se absorben en el intestino; tanto las deficiencias como los excesos se acumulan con el tiempo."
+      },
+      "water_soluble": {
+        "notes": "Difíciles de sobredosificar porque se excretan por la orina, pero requieren consumo diario."
+      }
+    },
+    "minerals": {
+      "macrominerals": ["calcium", "sodium", "potassium", "magnesium"],
+      "trace_minerals": ["iron", "copper", "zinc"],
+      "deficiency_impacts": [
+        { "mineral_id": "zinc", "impact": "Afecta negativamente al metabolismo." },
+        { "mineral_id": "iron", "impact": "Impacta negativamente en la fuerza." },
+        { "mineral_id": "calcium", "impact": "Impacta negativamente en la salud ósea." }
+      ]
+    },
+    "bioactive_compounds": {
+      "names": ["fitonutrientes (alimentos vegetales)", "zoonutrientes (alimentos animales)"],
+      "multivitamin_role": "Póliza de seguros de una buena dieta; nunca compensa una dieta pobre porque muchos compuestos no se pueden encapsular."
+    },
+    "performance_benefit_nitrates": {
+      "sources": ["espinacas", "rúcula", "remolacha"],
+      "mechanism": "Elevan el óxido nítrico plasmático (efecto vasodilatador), aumentando el aporte de oxígeno al tejido muscular, reduciendo la fatiga y mejorando la tolerancia al ejercicio y el rendimiento."
+    }
+  },
+  "fruits_and_vegetables_guidelines": {
+    "baseline_rule": {
+      "min_fruits_pieces_per_day": 2,
+      "vegetables_per_meal": "1 porción del tamaño de un puño de verduras fibrosas con cada comida",
+      "variety": "Variar la elección de alimentos día a día"
+    },
+    "cup_definition_ml": 250,
+    "cup_reference": "Taza EE.UU. (~250 ml o tazón de café típico).",
+    "servings_by_calorie_intake": [
+      {
+        "calorie_range": [1200, 2000],
+        "fruit_cups_per_day": 2,
+        "vegetable_cups_per_day": 2,
+        "total_cups_per_day": 4
+      },
+      {
+        "calorie_range": [2000, 3000],
+        "fruit_cups_per_day": 3,
+        "vegetable_cups_per_day": 3,
+        "total_cups_per_day": 6
+      },
+      {
+        "calorie_range": [3000, 4000],
+        "fruit_cups_per_day": 4,
+        "vegetable_cups_per_day": 4,
+        "total_cups_per_day": 8
+      }
+    ]
+  },
+  "fiber_guidelines": {
+    "role": "Importante para la salud intestinal, la absorción de nutrientes y la saciedad.",
+    "us_recommendation_g_per_1000_kcal": 14,
+    "sufficient_practical_g_per_1000_kcal": 10,
+    "max_percent_of_total_carbohydrates": 20,
+    "digestive_signals": {
+      "too_little_fiber": "Estreñimiento",
+      "too_much_fiber": "Heces muy sueltas"
+    },
+    "excess_risk_note": "Alcanzar los carbohidratos diarios con grandes cantidades de legumbres, avena o cereales ricos en fibra puede causar exceso de fibra; con vegetales fibrosos es muy improbable.",
+    "food_comparison_per_100g": [
+      {
+        "food_group": "Vegetales fibrosos",
+        "examples": [
+          "espárragos",
+          "brócoli",
+          "repollo",
+          "coliflor",
+          "apio",
+          "berenjena",
+          "kale",
+          "lechuga",
+          "cebolla",
+          "espinacas",
+          "calabacín"
+        ],
+        "fiber_g_per_100g": [1.3, 2.9]
+      },
+      {
+        "food_group": "Frijoles / Judías",
+        "examples": ["frijoles", "judías"],
+        "fiber_g_per_100g_raw_text": "~5-1 g",
+        "notes": "Valor impreso literalmente como '~5-1 g' en la tabla de la pág. 84 del libro (probable errata tipográfica de edición)."
+      },
+      {
+        "food_group": "Copos de salvado de cereal",
+        "examples": ["copos de salvado de cereal"],
+        "fiber_g_per_100g": 18
+      },
+      {
+        "food_group": "Avena",
+        "examples": ["avena"],
+        "fiber_g_per_100g": 11
+      }
+    ]
+  },
+  "deficit_deficiency_risk": {
+    "why_risk_increases": "Al bajar calorías y macronutrientes en déficit calórico, resulta más difícil cubrir todos los micronutrientes.",
+    "at_risk_micronutrients": ["calcium", "zinc", "magnesium", "iron", "vitamin_d3"],
+    "prevention_strategies": [
+      "Mantener el consumo de lácteos",
+      "Mantener el consumo de carnes rojas magras (sin grasa visible, encajan en casi cualquier dieta hipocalórica)",
+      "Exposición solar regular directa (no a través de ventanas)",
+      "Considerar suplementación específica en personas que no consumen carne o lácteos"
+    ]
+  },
+  "hydration_protocol": {
+    "avoids_fixed_weight_formula": true,
+    "rationale": "La necesidad hídrica varía demasiado según sudoración individual, clima y nivel de actividad.",
+    "rules": [
+      {
+        "step": 1,
+        "rule": "Trata de tener una orina clara ya hacia el mediodía."
+      },
+      {
+        "step": 2,
+        "rule": "Orinar de forma clara (por coloración) 5 veces al día."
+      },
+      {
+        "step": 3,
+        "rule": "Asegúrate de no estar deshidratado en el momento de tus entrenamientos para no perjudicar el rendimiento."
+      },
+      {
+        "step": 4,
+        "rule": "Reduce la ingesta de agua al final del día según sea necesario para evitar levantarte a orinar durante la noche."
+      }
+    ]
+  },
+  "images": [
+    {
+      "path": "assets/ilustraciones/nutricion/micronutrientes/p080_fig1.jpg",
+      "pdf_page": 80,
+      "book_page": 81,
+      "description": "Ilustración sobre atajos micronutricionales (batidos y pastillas) frente a la comida real."
+    },
+    {
+      "path": "assets/ilustraciones/nutricion/micronutrientes/p081_fig1.jpg",
+      "pdf_page": 81,
+      "book_page": 82,
+      "description": "Tabla de recomendaciones de tazas diarias de frutas y verduras según ingesta calórica."
+    },
+    {
+      "path": "assets/ilustraciones/nutricion/micronutrientes/p083_fig1.jpg",
+      "pdf_page": 83,
+      "book_page": 84,
+      "description": "Tabla comparativa de contenido de fibra por 100 g en vegetales fibrosos vs. legumbres, salvado y avena."
+    },
+    {
+      "path": "assets/ilustraciones/nutricion/micronutrientes/p083_fig2.jpg",
+      "pdf_page": 83,
+      "book_page": 84,
+      "description": "Ilustración de Sam priorizando vegetales reales frente a batidos y cápsulas."
+    }
+  ]
+}
